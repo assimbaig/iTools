@@ -218,3 +218,12 @@ formula('Survey grid bearing','Start easting (m)|Start northing (m)|End easting 
 formula('Map scale distance','Map length (cm)|Scale denominator',(l,s)=>nonnegative(l)*positive(s)/100,[4,2500],100,'Ground distance in metres.');
 formula('Material bulk density','Mass (kg)|Volume (m³)',(m,v)=>nonnegative(m)/positive(v),[120,0.05],2400,'Bulk density in kg/m³.');
 formula('Circular plate mass','Diameter (m)|Thickness (mm)|Density (kg/m³)',(d,t,p)=>Math.PI*(positive(d)/2)**2*positive(t)*positive(p)/1000,[2,10,7850],78.5*Math.PI,'Theoretical plate mass in kg.');
+
+catalog.push({
+  name:'Construction BOQ builder',
+  slug:'construction-boq-builder',
+  category:'Construction estimates',
+  subcategory:'Bills of quantities',
+  help:'Measure excavation, concrete and rebar, price each item, and export the estimate.',
+  href:'./boq.html'
+});

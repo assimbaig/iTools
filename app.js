@@ -69,11 +69,12 @@ function categoryIcon(category, className) {
 
 function toolLink(tool) {
   const link = element('a','','tool-link');
-  link.href = '#'+tool.slug;
+  link.href = tool.href || '#'+tool.slug;
   const arrow = element('span','','tool-arrow');
   arrow.setAttribute('aria-hidden','true');
   link.append(categoryIcon(tool.category,'tool-icon'),element('span',tool.name),arrow);
   link.addEventListener('click',event=>{
+    if (tool.href) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     opener = link;
@@ -84,7 +85,7 @@ function toolLink(tool) {
 }
 
 const featured = document.querySelector('#featured-tools');
-for (const slug of ['standard-calculator','concrete-volume-calculator','live-currency-converter','scanned-pdf-to-text-ocr']) {
+for (const slug of ['construction-boq-builder','standard-calculator','live-currency-converter','scanned-pdf-to-text-ocr']) {
   featured.append(toolLink(catalog.find(item=>item.slug === slug)));
 }
 
@@ -324,6 +325,10 @@ function renderKeypad(tool) {
 
 function syncHash() {
   const match = catalog.find(tool=>'#'+tool.slug === location.hash);
+  if (match?.href) {
+    location.replace(match.href);
+    return;
+  }
   if (match) {
     if (active !== match || !dialog.open) openTool(match);
   } else if (dialog.open) dialog.close();
