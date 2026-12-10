@@ -38,6 +38,17 @@ function documentTool(name,subcategory,fields,calculate,help = '') {
 }
 const images = '.png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff';
 documentTool('Free image OCR','Text recognition',[fileField('Image',images),['Language',['English','Arabic','Urdu','English + Arabic']]],async (file,language)=>{
+  const worker = await startOcr(language);
+  try {
+    const scan = await worker.recognize(file);
+    const result = scan.data.text.trim();
+    return result ? {...textFile('ocr-result.txt',result),text:result} : 'No text was recognized. Try a clearer image.';
+  } finally {
+    await worker.terminate();
+  }
+},'Extract text from an image. Internet is required to load the OCR engine and language files. The selected image is processed on your device.');
+
+async function startOcr(language) {
   const {createWorker} = await library('ocr');
   const languages = {English:'eng',Arabic:'ara',Urdu:'urd','English + Arabic':['eng','ara']};
   let expire;
@@ -52,15 +63,8 @@ documentTool('Free image OCR','Text recognition',[fileField('Image',images),['La
     if (expired) await worker.terminate();
     return worker;
   });
-  const worker = await Promise.race([pending,workerBoot]).finally(()=>clearTimeout(expire));
-  try {
-    const scan = await worker.recognize(file);
-    const result = scan.data.text.trim();
-    return result ? {...textFile('ocr-result.txt',result),text:result} : 'No text was recognized. Try a clearer image.';
-  } finally {
-    await worker.terminate();
-  }
-},'Extract text from an image. Internet is required to load the OCR engine and language files. The selected image is processed on your device.');
+  return Promise.race([pending,workerBoot]).finally(()=>clearTimeout(expire));
+}
 
 documentTool('DOCX to plain text','Document conversion',[fileField('Word document','.docx')], async file=>{
   const docx = await library('docx');
@@ -178,3 +182,138 @@ documentTool('Convert image format','Image tools',[fileField('Image','.jpg,.jpeg
   convertImage(file,{PNG:'image/png',JPG:'image/jpeg',WebP:'image/webp'}[format],null,.9));
 documentTool('Resize and compress image','Image tools',[fileField('Image','.jpg,.jpeg,.png,.webp'),['Maximum width (px)','number','1600'],['JPG quality (%)','number','80']],
   (file,width,quality)=>convertImage(file,'image/jpeg',positive(integer(width)),percent(quality)),'Exports JPG. Images are scaled down only.');
+
+const pdfJsRelease = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38';
+let pdfReader;
+async function readPdf(file, operation) {
+  if (!pdfReader) {
+    pdfReader = import(pdfJsRelease+'/build/pdf.min.mjs').then(engine=>{
+      engine.GlobalWorkerOptions.workerSrc = pdfJsRelease+'/build/pdf.worker.min.mjs';
+      return engine;
+    }).catch(()=>{
+      pdfReader = undefined;
+      fail('The PDF reader could not load. Check your connection and retry.');
+    });
+  }
+  const {getDocument} = await pdfReader;
+  const loading = getDocument({
+    data:new Uint8Array(await file.arrayBuffer()),
+    isEvalSupported:false,
+    cMapUrl:pdfJsRelease+'/cmaps/',
+    cMapPacked:true,
+    standardFontDataUrl:pdfJsRelease+'/standard_fonts/'
+  });
+  try {
+    return await operation(await loading.promise);
+  } finally {
+    await loading.destroy();
+  }
+}
+
+function pageRange(pdf, first, last, limit) {
+  if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last) || first<1 || last<first || last>pdf.numPages)
+    fail('Choose a page range from 1 to '+pdf.numPages+'.');
+  if (last-first+1>limit) fail('Choose up to '+limit+' pages per run.');
+}
+
+async function pdfCanvas(pdf, index, maxSide) {
+  const page = await pdf.getPage(index);
+  const original = page.getViewport({scale:1});
+  const viewport = page.getViewport({scale:Math.min(4,maxSide/Math.max(original.width,original.height))});
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1,Math.ceil(viewport.width));
+  canvas.height = Math.max(1,Math.ceil(viewport.height));
+  try {
+    await page.render({canvasContext:canvas.getContext('2d'),viewport,background:'#ffffff'}).promise;
+    return canvas;
+  } finally {
+    page.cleanup();
+  }
+}
+
+const pdfField = fileField('PDF document','.pdf');
+const firstPage = ['First page','number','1'];
+const lastPage = ['Last page','number','1'];
+documentTool('Scanned PDF to text OCR','Text recognition',[pdfField,firstPage,lastPage,['Language',['English','Arabic','Urdu','English + Arabic']]],async (file,first,last,language)=>
+  readPdf(file,async pdf=>{
+    pageRange(pdf,first,last,12);
+    const worker = await startOcr(language);
+    const pages = [];
+    try {
+      for (let index=first;index<=last;index++) {
+        const canvas = await pdfCanvas(pdf,index,2400);
+        try {
+          const {data} = await worker.recognize(canvas);
+          pages.push({index,content:data.text.trim()});
+        } finally {
+          canvas.width = 0;
+          canvas.height = 0;
+        }
+      }
+    } finally {
+      await worker.terminate();
+    }
+    if (!pages.some(page=>page.content)) return 'No text was recognized in the selected pages.';
+    const text = pages.map(page=>'Page '+page.index+'\n'+page.content).join('\n\n');
+    return {...textFile('pdf-ocr.txt',text),text};
+  }), 'Recognizes text from scanned PDF pages. Select up to 12 pages per run. Downloads a text file.');
+
+documentTool('PDF to plain text','Document conversion',[pdfField,firstPage,lastPage],(file,first,last)=>
+  readPdf(file,async pdf=>{
+    pageRange(pdf,first,last,100);
+    const pages = [];
+    for (let index=first;index<=last;index++) {
+      const page = await pdf.getPage(index);
+      const {items} = await page.getTextContent();
+      pages.push(items.map(item=>item.str===undefined?'':item.str+(item.hasEOL?'\n':' ')).join('').trim());
+      page.cleanup();
+    }
+    if (!pages.some(Boolean)) return 'No embedded text was found. Try Scanned PDF to text OCR.';
+    const text = pages.join('\n\n');
+    return {...textFile('pdf-text.txt',text),text};
+  }), 'Extracts the embedded text layer from up to 100 pages. Use OCR for scanned pages.');
+
+documentTool('PDF page to PNG','Image tools',[pdfField,['Page number','number','1']],(file,index)=>
+  readPdf(file,async pdf=>{
+    pageRange(pdf,index,index,1);
+    const canvas = await pdfCanvas(pdf,index,2000);
+    try {
+      const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if (!blob) fail('The browser could not export this page.');
+      return {blob,filename:'page-'+index+'.png'};
+    } finally {
+      canvas.width = 0;
+    }
+  }), 'Exports one page as a PNG image.');
+
+documentTool('Count PDF pages','PDF tools',[pdfField],file=>readPdf(file,pdf=>pdf.numPages+' pages'));
+documentTool('Rotate PDF pages','PDF tools',[pdfField,firstPage,lastPage,['Clockwise rotation',['90°','180°','270°']]],async (file,first,last,rotation)=>{
+  const {PDFDocument,degrees} = await library('pdf');
+  const pdf = await PDFDocument.load(await file.arrayBuffer());
+  pageRange({numPages:pdf.getPageCount()},first,last,100);
+  for (let i=first;i<=last;i++) {
+    const page = pdf.getPage(i-1);
+    page.setRotation(degrees((page.getRotation().angle+parseInt(rotation,10))%360));
+  }
+  return download('rotated.pdf',await pdf.save(),'application/pdf');
+},'Rotates only the selected page range.');
+
+documentTool('Plain text to PDF','Document conversion',[fileField('Text document','.txt')],async file=>{
+  const {PDFDocument,StandardFonts} = await library('pdf');
+  const pdf = await PDFDocument.create();
+  const text = (await file.text()).replace(/\r\n?/g,'\n').replace(/\t/g,'    ');
+  if (text.length>200000) fail('Use a text document containing up to 200,000 characters.');
+  const font = await pdf.embedFont(StandardFonts.Courier);
+  try { font.encodeText(text.replaceAll('\n','')); }
+  catch { fail('This PDF converter supports Western European characters. Save other scripts as TXT.'); }
+  let page = pdf.addPage([595,842]);
+  let y = 796;
+  for (const paragraph of text.split('\n')) {
+    for (const line of paragraph.match(/.{1,84}/gu)||['']) {
+      if (y<46) { page=pdf.addPage([595,842]); y=796; }
+      if (line) page.drawText(line,{x:45,y,size:10,font});
+      y-=14;
+    }
+  }
+  return download('text-document.pdf',await pdf.save(),'application/pdf');
+},'Creates an A4 PDF from a UTF-8 text file using Western European characters.');

@@ -8,10 +8,6 @@ const keypad = document.querySelector('#keypad');
 const feedback = document.querySelector('#feedback');
 const output = document.querySelector('#tool-output');
 const copy = document.querySelector('#copy');
-const toggleCategories = document.querySelector('#toggle-categories');
-toggleCategories.addEventListener('click',()=>{
-  toggleCategories.setAttribute('aria-expanded',String(toggleCategories.getAttribute('aria-expanded')!=='true'));
-});
 const downloadLink = document.querySelector('#download');
 const legacySections = {
   'Everyday math': ['Percentages and proportions','Powers and rounding'],
@@ -39,8 +35,16 @@ for (const tool of catalog) {
   const group = categoryMap.get(tool.category);
   group.set(tool.subcategory,(group.get(tool.subcategory)||0)+1);
 }
-const categoryNames = ['All tools',...categoryMap.keys()];
-const categorySymbols = ['⊞','%','↔','Aa','◈','▥','△','◷','▤','{}','◐','▣','↗','▧'];
+const priorityCategories = ['Engineering calculators','Documents & OCR','Forex and currency','Everyday math','Unit converters','Construction estimates'];
+const categoryNames = ['All tools',...priorityCategories,...[...categoryMap.keys()].filter(name=>!priorityCategories.includes(name))];
+const categorySymbols = {
+  'All tools':'All','Engineering calculators':'Eng','Documents & OCR':'Doc','Forex and currency':'FX',
+  'Everyday math':'Math','Unit converters':'Unit','Construction estimates':'Build','Text and writing':'Text',
+  Business:'Biz',Geometry:'Geo','Dates and time':'Time',Statistics:'Stat','Developer utilities':'Dev',
+  'Color and design':'Color',Computing:'Data','Travel and movement':'Trip',Education:'Edu',
+  'Home and cooking':'Home','Shopping and household budget':'Cost','Sports and activity':'Sport',
+  'Energy and utilities':'Energy','Project management':'Plan'
+};
 const pageSize = 36;
 let selected = 'All tools';
 let selectedSubcategory = '';
@@ -58,8 +62,7 @@ function element(tag, text, className) {
 }
 
 function categoryIcon(category, className) {
-  const index = categoryNames.indexOf(category);
-  const icon = element('span',categorySymbols[index] || '•',className);
+  const icon = element('span',categorySymbols[category] || '•',className);
   icon.setAttribute('aria-hidden','true');
   return icon;
 }
@@ -67,7 +70,7 @@ function categoryIcon(category, className) {
 function toolLink(tool) {
   const link = element('a','','tool-link');
   link.href = '#'+tool.slug;
-  const arrow = element('span','↗','tool-arrow');
+  const arrow = element('span','','tool-arrow');
   arrow.setAttribute('aria-hidden','true');
   link.append(categoryIcon(tool.category,'tool-icon'),element('span',tool.name),arrow);
   link.addEventListener('click',event=>{
@@ -81,68 +84,75 @@ function toolLink(tool) {
 }
 
 const featured = document.querySelector('#featured-tools');
-for (const slug of ['standard-calculator','concrete-volume-calculator','merge-pdf-files','free-image-ocr']) {
+for (const slug of ['standard-calculator','concrete-volume-calculator','live-currency-converter','scanned-pdf-to-text-ocr']) {
   featured.append(toolLink(catalog.find(item=>item.slug === slug)));
 }
 
-function categoryButton(name, child = '', count = 0, caption = child||name) {
-  const button = element('button','',child?'subcategory-button':'category-button');
-  button.type = 'button';
-  button.dataset.category = name;
-  button.dataset.child = child;
-  if (!child && caption !== name) button.className = 'subcategory-button';
-  if (!child && caption === name) button.append(categoryIcon(name,'category-icon'));
-  button.append(element('span',caption));
-  if (count) button.append(element('span',String(count),'category-count'));
-  button.addEventListener('click',()=>{
-    selected = name;
-    selectedSubcategory = child;
-    page = 0;
-    search.value = '';
-    renderDirectory();
-    if (matchMedia('(max-width: 700px)').matches) {
-      toggleCategories.setAttribute('aria-expanded','false');
-      toggleCategories.focus();
-    }
-  });
-  return button;
+const subcategories = document.querySelector('#subcategories');
+let expanded = 'Everyday math';
+function chooseCategory(name, child = '') {
+  selected = name;
+  selectedSubcategory = child;
+  page = 0;
+  search.value = '';
+  renderDirectory();
 }
-categories.append(categoryButton('All tools','',catalog.length));
-for (const [name,children] of categoryMap) {
-  const details = element('details','','category-menu');
-  const summary = element('summary','');
-  summary.append(categoryIcon(name,'category-icon'),element('span',name));
-  details.append(summary,categoryButton(name,'',[...children.values()].reduce((a,b)=>a+b,0),'All '+name.toLowerCase()));
-  for (const [child,count] of children) details.append(categoryButton(name,child,count));
-  categories.append(details);
-}
+function renderNavigation() {
+  categories.replaceChildren();
+  subcategories.replaceChildren();
+  for (const name of categoryNames) {
+    const children = categoryMap.get(name);
+    const row = element('div','','category-row');
+    const item = element('button',name,'category-button');
+    item.type = 'button';
+    item.setAttribute('aria-pressed',String(selected===name));
+    item.addEventListener('click',()=>{
+      expanded = children ? name : '';
+      chooseCategory(name);
+      categories.querySelectorAll('.category-button')[categoryNames.indexOf(name)]?.focus();
+    });
+    if (children) {
+      const toggle = element('button',expanded===name?'−':'+','outline-toggle');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded',String(expanded===name));
+      toggle.setAttribute('aria-controls','subcategories');
+      toggle.setAttribute('aria-label',(expanded===name?'Ungroup ':'Group ')+name);
+      toggle.addEventListener('click',()=>{
+        expanded = expanded===name?'':name;
+        if (selected!==name || selectedSubcategory) chooseCategory(name);
+        else renderNavigation();
+        categories.querySelectorAll('.outline-toggle')[categoryNames.indexOf(name)-1]?.focus();
+      });
+      row.append(toggle);
+    } else row.append(element('span','','outline-spacer'));
+    row.append(item);
+    categories.append(row);
+  }
 
-const cards = document.querySelector('#category-cards');
-for (const [name,children] of categoryMap) {
-  const count = [...children.values()].reduce((total,value)=>total+value,0);
-  const card = element('button','','category-card');
-  card.type = 'button';
-  card.append(categoryIcon(name,'tool-icon'),element('span',name),element('small',count+' tools'));
-  card.addEventListener('click',()=>{
-    selected = name;
-    selectedSubcategory = '';
-    page = 0;
-    const overviewButton = [...categories.querySelectorAll('button')].find(button=>button.dataset.category===name);
-    overviewButton.closest('details').open = true;
-    renderDirectory();
-    const heading = document.querySelector('#directory-title');
-    heading.tabIndex = -1;
-    heading.focus();
-  });
-  cards.append(card);
+  document.querySelector('#subcategory-context').textContent = expanded || 'Choose a main category';
+  if (!expanded) {
+    subcategories.append(element('p','Use + to expand a category.','pane-empty'));
+    return;
+  }
+  const children = categoryMap.get(expanded);
+  const all = [...children.values()].reduce((sum,count)=>sum+count,0);
+  for (const [name,count] of [['',all],...children]) {
+    const button = element('button','','subcategory-button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed',String(selected===expanded && selectedSubcategory===name));
+    button.append(element('span',name||'All in category'),element('span',String(count),'category-count'));
+    button.addEventListener('click',()=>{
+      chooseCategory(expanded,name);
+      subcategories.querySelector('[aria-pressed="true"]')?.focus();
+    });
+    subcategories.append(button);
+  }
 }
 
 function renderDirectory() {
   const query = search.value.trim().toLowerCase();
-  document.querySelector('#category-overview').hidden = Boolean(query || selected!=='All tools' || page);
-  for (const button of categories.querySelectorAll('button')) {
-    button.setAttribute('aria-pressed',String(!query && button.dataset.category===selected && button.dataset.child===selectedSubcategory));
-  }
+  document.querySelector('#featured').hidden = Boolean(query || selectedSubcategory || selected!=='All tools' || page);
+  renderNavigation();
   const matches = catalog.filter(({name,category,subcategory,help})=>
     (query || ((selected==='All tools'||selected===category) && (!selectedSubcategory || selectedSubcategory===subcategory))) &&
     (!query || query.split(/\s+/).every(term=>(name+' '+category+' '+subcategory+' '+help).toLowerCase().includes(term))));
@@ -190,6 +200,9 @@ function clearResult() {
   downloadLink.hidden = true;
   downloadLink.removeAttribute('href');
   output.value = '';
+  const visual = document.querySelector('#visual-result');
+  visual.replaceChildren();
+  visual.hidden = true;
   feedback.textContent = '';
   copy.disabled = true;
 }
@@ -202,8 +215,11 @@ function openTool(tool) {
   fields.replaceChildren();
   keypad.replaceChildren();
   keypad.hidden = tool.scientific === undefined;
-  for (const [name,type,preset] of tool.fields) {
-    const label = element('label',name);
+  for (const [index,[name,type,preset]] of tool.fields.entries()) {
+    const label = element('label','');
+    const caption = element('span',name);
+    caption.id = 'tool-field-caption-'+index;
+    label.append(caption);
     const isSelect = Array.isArray(type);
     const control = element(isSelect?'select':type==='textarea'?'textarea':'input','');
     if (isSelect) {
@@ -225,6 +241,7 @@ function openTool(tool) {
         control.multiple = preset.multiple;
       } else control.defaultValue = preset || '';
     }
+    control.setAttribute('aria-labelledby',caption.id);
     label.append(control);
     fields.append(label);
   }
@@ -233,6 +250,33 @@ function openTool(tool) {
   clearResult();
   if (!dialog.open) dialog.showModal();
   fields.querySelector('input,select,textarea').focus();
+  if (tool.currencyPicker) populateCurrencySelectors();
+}
+
+function populateCurrencySelectors() {
+  const selectors = [...fields.querySelectorAll('select')];
+  listCurrencies().then(currencies=>{
+    if (selectors.some(select=>!select.isConnected)) return;
+    const options = Object.entries(currencies)
+      .filter(([code,label])=>/^[a-z0-9]{2,15}$/i.test(code) && typeof label==='string')
+      .sort(([a],[b])=>a.localeCompare(b));
+    for (const select of selectors) {
+      const current = select.value;
+      const defaultCode = select.options[1]?.defaultSelected?'PKR':'SAR';
+      const entries = options.map(([code,label])=>{
+        const upper = code.toUpperCase();
+        const option = element('option',label?upper+' · '+label:upper);
+        option.value = upper;
+        option.defaultSelected = upper===defaultCode;
+        return option;
+      });
+      select.replaceChildren(...entries);
+      if (entries.some(option=>option.value===current)) select.value = current;
+    }
+  }).catch(()=>{
+    if (selectors.every(select=>select.isConnected) && !feedback.textContent)
+      feedback.textContent = 'Full currency list unavailable. You can still try one of the default currencies.';
+  });
 }
 
 function renderKeypad(tool) {
@@ -323,6 +367,7 @@ form.addEventListener('submit',async event=>{
     } else {
       output.value = typeof resolved === 'number' ? number(resolved) : resolved;
       copy.disabled = output.value === '';
+      renderToolVisual(active,values,resolved);
     }
     feedback.textContent = 'Result ready.';
   } catch (error) {

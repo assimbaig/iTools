@@ -172,3 +172,49 @@ section('Construction estimates','Metre measurements');
 formula('Running metre calculator','Number of equal pieces|Length per piece (m)',(count,length)=>nonnegative(integer(count))*positive(length),[20,2.5],50,'Total linear length in metres.');
 formula('Square metre calculator','Length (m)|Width (m)',(length,width)=>positive(length)*positive(width),[5,4],20,'Rectangular area in square metres.');
 formula('Cubic metre calculator','Length (m)|Width (m)|Depth (m)',(length,width,depth)=>positive(length)*positive(width)*positive(depth),[4,3,.5],6,'Rectangular volume in cubic metres.');
+
+section('Engineering calculators','Civil engineering');
+formula('Circular pipe cross-section','Internal diameter (mm)',d=>Math.PI*(positive(d)/2000)**2,[1000],Math.PI/4,'Internal area in m².');
+formula('Trench backfill volume','Trench length (m)|Width (m)|Depth (m)|Occupied volume (m³)',(l,w,d,o)=>nonnegative(positive(l)*positive(w)*positive(d)-nonnegative(o)),[20,1,1.5,5],25,'Rectangular estimate in m³ before allowance and compaction.');
+formula('Earthwork by average end area','Start area (m²)|End area (m²)|Section length (m)',(a,b,l)=>(nonnegative(a)/2+nonnegative(b)/2)*positive(l),[20,40,10],300,'Volume in m³ using the average end-area method.');
+formula('Circular tank water volume','Internal diameter (m)|Water depth (m)',(d,h)=>Math.PI*(positive(d)/2)**2*nonnegative(h),[2,3],3*Math.PI,'Cylindrical volume in m³.');
+formula('Road surfacing quantity','Road length (m)|Paved width (m)|Thickness (mm)|Bulk density (kg/m³)',(l,w,t,d)=>positive(l)*positive(w)*positive(t)*positive(d)/1e6,[100,5,50,2400],60,'Estimated mass in tonnes. Enter your project density.');
+
+section('Engineering calculators','Electrical engineering');
+formula('Ohm law voltage','Current (A)|Resistance (Ω)',(i,r)=>i*nonnegative(r),[2,12],24,'DC voltage in V.');
+formula('Ohm law current','Voltage (V)|Resistance (Ω)',(v,r)=>v/positive(r),[24,12],2,'DC current in A.');
+formula('DC electrical power','Voltage (V)|Current (A)',(v,i)=>v*i,[48,10],480,'Power in W.');
+formula('Series resistor total','First resistance (Ω)|Second resistance (Ω)',(r,s)=>nonnegative(r)+nonnegative(s),[100,220],320,'Equivalent resistance in Ω.');
+formula('Parallel resistor total','First resistance (Ω)|Second resistance (Ω)',(r,s)=>1/(1/positive(r)+1/positive(s)),[100,100],50,'Equivalent resistance in Ω.');
+formula('RC time constant','Resistance (kΩ)|Capacitance (µF)',(r,c)=>positive(r)*positive(c)/1000,[10,100],1,'Time constant in seconds.');
+
+section('Engineering calculators','Mechanical engineering');
+formula('Shaft power from torque','Torque (N m)|Speed (RPM)',(t,n)=>t*n*2*Math.PI/60000,[100,1500],5*Math.PI,'Mechanical power in kW.');
+formula('Gear output speed','Driver speed (RPM)|Driver teeth|Driven teeth',(n,a,b)=>n*positive(integer(a))/positive(integer(b)),[1200,20,60],400,'Output RPM for two meshing gears. Direction is omitted.');
+formula('Linear speed from RPM','Diameter (m)|Speed (RPM)',(d,n)=>Math.PI*positive(d)*nonnegative(n)/60,[.5,120],Math.PI,'Tangential speed in m/s.');
+formula('Spring force from displacement','Spring rate (N/mm)|Displacement (mm)',(k,x)=>positive(k)*x,[20,15],300,'Force in N for a linear spring.');
+formula('Kinetic energy','Mass (kg)|Speed (m/s)',(m,v)=>nonnegative(m)*nonnegative(v)**2/2,[5,4],40,'Translational energy in joules.');
+
+section('Engineering calculators','Fluid mechanics');
+formula('Flow from pipe velocity','Internal diameter (mm)|Mean velocity (m/s)',(d,v)=>Math.PI*(positive(d)/2000)**2*nonnegative(v)*1000,[1000,2],500*Math.PI,'Volumetric flow in L/s.');
+formula('Velocity from pipe flow','Flow (L/s)|Internal diameter (mm)',(q,d)=>nonnegative(q)/1000/(Math.PI*(positive(d)/2000)**2),[Math.PI*500,1000],2,'Mean velocity in m/s.');
+formula('Hydrostatic gauge pressure','Fluid density (kg/m³)|Depth (m)',(d,h)=>positive(d)*9.80665*nonnegative(h)/1000,[1000,10],98.0665,'Static gauge pressure in kPa.');
+formula('Reynolds number in a pipe','Density (kg/m³)|Mean speed (m/s)|Internal diameter (m)|Dynamic viscosity (Pa s)',(d,v,l,u)=>positive(d)*nonnegative(v)*positive(l)/positive(u),[1000,1,.1,.001],100000,'Dimensionless Reynolds number.');
+formula('Tank residence time','Working volume (m³)|Throughput (m³/h)',(v,q)=>nonnegative(v)/positive(q),[50,10],5,'Nominal residence time in hours, assuming steady flow.');
+
+section('Engineering calculators','Thermal and HVAC');
+formula('Sensible heat energy','Mass (kg)|Specific heat (kJ/kg K)|Temperature change (K)',(m,c,t)=>nonnegative(m)*positive(c)*t,[2,4,10],80,'Sensible heat in kJ, with no phase change.');
+formula('Thermal resistance of a layer','Thickness (mm)|Conductivity (W/m K)',(t,k)=>positive(t)/(1000*positive(k)),[100,.04],2.5,'Layer resistance in m² K/W.');
+formula('Conductive heat transfer','Area (m²)|Thermal transmittance (W/m² K)|Temperature difference (K)',(a,u,t)=>positive(a)*positive(u)*t,[10,.5,20],100,'Steady conductive heat flow in W.');
+formula('Air changes per hour','Airflow (m³/h)|Room volume (m³)',(q,v)=>nonnegative(q)/positive(v),[600,150],4,'Nominal air changes per hour.');
+formula('Thermal linear expansion','Initial length (m)|Expansion coefficient (µm/m K)|Temperature change (K)',(l,k,t)=>positive(l)*k*t/1000,[10,12,30],3.6,'Change in length in mm.');
+
+section('Engineering calculators','Surveying and materials');
+formula('Plan coordinate distance','First easting (m)|First northing (m)|Second easting (m)|Second northing (m)',(a,b,c,d)=>Math.hypot(c-a,d-b),[0,0,3,4],5,'Horizontal distance for coordinates in the same projected grid.');
+formula('Survey grid bearing','Start easting (m)|Start northing (m)|End easting (m)|End northing (m)',(a,b,c,d)=>{
+  if(a===c&&b===d) fail('The points must be different.');
+  return (Math.atan2(c-a,d-b)*180/Math.PI+360)%360;
+},[0,0,3,0],90,'Degrees clockwise from grid north.');
+formula('Map scale distance','Map length (cm)|Scale denominator',(l,s)=>nonnegative(l)*positive(s)/100,[4,2500],100,'Ground distance in metres.');
+formula('Material bulk density','Mass (kg)|Volume (m³)',(m,v)=>nonnegative(m)/positive(v),[120,0.05],2400,'Bulk density in kg/m³.');
+formula('Circular plate mass','Diameter (m)|Thickness (mm)|Density (kg/m³)',(d,t,p)=>Math.PI*(positive(d)/2)**2*positive(t)*positive(p)/1000,[2,10,7850],78.5*Math.PI,'Theoretical plate mass in kg.');

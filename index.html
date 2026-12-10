@@ -11,7 +11,9 @@
 <script defer src="./tools.js"></script>
 <script defer src="./expansion.js"></script>
 <script defer src="./documents.js"></script>
+<script defer src="./currency.js"></script>
 <script defer src="./keypad.js"></script>
+<script defer src="./visuals.js"></script>
 <script defer src="./app.js"></script>
 </head>
 <body>
@@ -19,41 +21,33 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="./" class="logo" aria-label="iTools home"><img src="./itools-logo.svg" width="180" height="61" alt=""></a>
-    <nav aria-label="Main navigation"><a href="#browse" class="header-link">Browse tools <span aria-hidden="true">↘</span></a></nav>
+    <nav aria-label="Main navigation"><a href="#browse" class="header-link">Browse tools</a></nav>
   </div>
 </header>
 <main class="wrap" id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-content">
-      <h1 id="hero-title">Everyday tasks.<br><em>Smarter tools.</em></h1>
-      <p>Free calculators, document converters, and OCR. Use them in your browser without an account.</p>
-      <label for="search">Find a tool</label>
-      <div class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Try concrete, merge PDF, or OCR"></div>
-    </div>
-    <div class="featured" aria-labelledby="featured-title">
-      <h2 id="featured-title">Quick access</h2>
-      <div id="featured-tools"></div>
-    </div>
+  <section class="workbench-title">
+    <div><h1>Tool library</h1><p>Calculators, engineering tools, document converters, and OCR. Free to use.</p></div>
+    <div class="search-box"><label for="search">Search tools</label><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Search by tool or task"></div>
   </section>
-  <section id="browse" class="browse" aria-labelledby="directory-title">
-    <aside aria-label="Browse by category">
-      <h2 class="sidebar-title">Categories</h2>
-      <button type="button" id="toggle-categories" aria-expanded="false" aria-controls="categories">Browse categories</button>
-      <nav id="categories" aria-label="Tool categories"></nav>
+  <div id="browse" class="browse">
+    <aside class="pane" aria-labelledby="main-categories-title">
+      <div class="pane-heading"><h2 id="main-categories-title">Main categories</h2></div>
+      <nav id="categories" aria-label="Main categories"></nav>
     </aside>
-    <div class="results">
+    <aside class="pane" aria-labelledby="subcategory-title">
+      <div class="pane-heading"><h2 id="subcategory-title">Subcategories</h2><p id="subcategory-context"></p></div>
+      <nav id="subcategories" aria-label="Subcategories"></nav>
+    </aside>
+    <section class="results" aria-labelledby="directory-title">
       <div class="directory-heading"><h2 id="directory-title">All tools</h2><span id="count" role="status"></span></div>
-      <section id="category-overview" aria-labelledby="overview-title">
-        <h3 id="overview-title">Explore every category</h3>
-        <div id="category-cards"></div>
-      </section>
+      <section id="featured" aria-labelledby="featured-title"><h3 id="featured-title">Quick access</h3><div id="featured-tools"></div></section>
       <div id="directory"></div>
       <nav id="pagination" aria-label="Tool results pages"></nav>
-    </div>
-  </section>
+    </section>
+  </div>
   <noscript>Enable JavaScript to use the tools.</noscript>
 </main>
-<footer class="wrap"><span>© 2026 iTools. Smart tools. Clear results.</span><span>Part of the iSurvix product family · <a href="https://isurvix.com/">isurvix.com ↗</a></span></footer>
+<footer class="wrap"><span>© 2026 iTools. Smart tools. Clear results.</span><span>Part of the iSurvix product family · <a href="https://isurvix.com/">isurvix.com</a></span></footer>
 <dialog id="tool-dialog" aria-labelledby="tool-title">
   <div class="dialog-header"><div><div id="tool-category"></div><h2 id="tool-title"></h2></div><button type="button" id="close" aria-label="Close tool">×</button></div>
   <p id="tool-help"></p>
@@ -66,6 +60,7 @@
     <div class="result-header"><label for="tool-output">Result</label><a id="download" class="button-link" hidden>Download file</a><button id="copy" type="button" disabled>Copy result</button></div>
     <textarea id="tool-output" readonly rows="3" placeholder="Your result will appear here"></textarea>
     <p id="feedback" role="status"></p>
+    <div id="visual-result" hidden></div>
   </div>
 </dialog>
 </body>
