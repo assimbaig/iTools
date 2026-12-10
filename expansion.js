@@ -1,0 +1,174 @@
+// Factors express each unit in the family's base unit. SI prefix definitions
+// follow NIST SP 330; customary length, mass and volume use US definitions.
+const si = symbol => [
+  [symbol,1],['m'+symbol,1e-3],['k'+symbol,1e3],['M'+symbol,1e6],
+  ['µ'+symbol,1e-6],['n'+symbol,1e-9],['p'+symbol,1e-12],
+  ['G'+symbol,1e9],['T'+symbol,1e12],['c'+symbol,1e-2]
+];
+const unitsOfLength = [['m',1],['ft',.3048],['in',.0254],['km',1000],['mm',.001],['cm',.01],['µm',1e-6],['yd',.9144],['mi',1609.344],['nmi',1852]];
+const conversionFamilies = [
+  ['Length',unitsOfLength],
+  ['Area',[...unitsOfLength.slice(0,7).map(([u,f])=>[u+'²',f**2]),['acre',4046.8564224],['ha',10000],['yd²',.9144**2]]],
+  ['Volume',[['L',1],['m³',1000],['US gal',3.785411784],['ft³',.3048**3*1000],['mL',.001],['µL',1e-6],['cL',.01],['dL',.1],['US liquid qt',3.785411784/4],['US liquid pt',3.785411784/8]]],
+  ['Mass',[['kg',1],['g',.001],['lb',.45359237],['t',1000],['mg',1e-6],['µg',1e-9],['ng',1e-12],['oz',.45359237/16],['US short ton',.45359237*2000],['Imperial long ton',.45359237*2240]]],
+  ['Time',[['s',1],['min',60],['h',3600],['day',86400],['week',604800],['ms',.001],['µs',1e-6],['ns',1e-9],['ps',1e-12],['fortnight',1209600]]],
+  ['Digital storage',[['B',1],['kB',1000],['MB',1e6],['GB',1e9],['bit',.125],['TB',1e12],['PB',1e15],['KiB',2**10],['MiB',2**20],['GiB',2**30]]],
+  ['Speed',[['m/s',1],['km/h',1/3.6],['mph',1609.344/3600],['kn',1852/3600],['cm/s',.01],['mm/s',.001],['m/min',1/60],['ft/s',.3048],['ft/min',.3048/60],['in/s',.0254]]],
+  ['Frequency',si('Hz')],
+  ['Force',si('N')],
+  ['Pressure',[['Pa',1],['kPa',1e3],['MPa',1e6],['bar',1e5],['hPa',100],['mbar',100],['µPa',1e-6],['GPa',1e9],['atm',101325],['psi',.45359237*9.80665/.0254**2]]],
+  ['Energy',[['J',1],['Wh',3600],['kWh',3600000],['kJ',1e3],['mJ',1e-3],['µJ',1e-6],['MJ',1e6],['GJ',1e9],['MWh',3.6e9],['kcal (thermochemical)',4184]]],
+  ['Power',si('W')],
+  ['Electric current',si('A')],
+  ['Voltage',si('V')],
+  ['Resistance',si('Ω')],
+  ['Capacitance',si('F')],
+  ['Inductance',si('H')],
+  ['Electric charge',[...si('C').slice(0,8),['Ah',3600],['mAh',3.6]]],
+  ['Torque',si('N·m')],
+  ['Flow rate',[['L/s',1],['L/min',1/60],['m³/h',1000/3600],['US gal/min',3.785411784/60],['m³/s',1000],['m³/min',1000/60],['mL/s',.001],['mL/min',.001/60],['ft³/s',.3048**3*1000],['ft³/min',.3048**3*1000/60]]]
+];
+
+const expandedCalculators = [];
+let parentCategory;
+let subcategory;
+function section(parent, child) {
+  parentCategory = parent;
+  subcategory = child;
+}
+function addCalculator(name, labels, calculate, help, details = {}) {
+  const slug = details.slug || name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
+  const entry = {category:parentCategory,subcategory,name,slug,fields:labels.split('|').map(label=>[label,'number']),calculate,help,...details};
+  catalog.push(entry);
+  expandedCalculators.push(entry);
+}
+for (const [family,units] of conversionFamilies) {
+  section('Unit converters',family);
+  for (const [i,primary] of units.slice(0,4).entries()) {
+    for (const [j,secondary] of units.slice(4).entries()) {
+      for (const [direction,[from,to]] of [[primary,secondary],[secondary,primary]].entries()) {
+        addCalculator(from[0]+' to '+to[0]+' converter','Value ('+from[0]+')',
+          value=>result(value*(from[1]/to[1]),to[0]),
+          'Multiply by '+number(from[1]/to[1])+' to convert '+from[0]+' to '+to[0]+'.',
+          {slug:family.toLowerCase().replaceAll(' ','-')+'-convert-'+i+'-'+j+'-'+direction,conversion:{from,to}});
+      }
+    }
+  }
+}
+
+const formulaChecks = [];
+function formula(name, labels, calculate, sample, expected, help = '') {
+  addCalculator(name,labels,calculate,help);
+  formulaChecks.push({tool:expandedCalculators.at(-1),sample,expected});
+}
+
+section('Everyday math','Algebra');
+formula('Linear equation solver','a in ax + b = 0|b',(a,b)=>divide(-b,a),[2,-8],4);
+formula('Arithmetic sequence term','First term|Common difference|Term number',(a,d,n)=>a+(positive(integer(n))-1)*d,[2,3,5],14);
+formula('Arithmetic sequence sum','First term|Last term|Number of terms',(a,b,n)=>(a/2+b/2)*positive(integer(n)),[1,10,10],55);
+formula('Geometric sequence term','First term|Common ratio|Term number',(a,r,n)=>a*r**(positive(integer(n))-1),[2,3,4],54);
+formula('Logarithm calculator','Value|Base',(v,b)=>divide(Math.log(positive(v)),Math.log(positive(b))),[1000,10],3);
+
+section('Geometry','Plane shapes');
+formula('Ellipse area','Semi-major axis|Semi-minor axis',(a,b)=>Math.PI*positive(a)*positive(b),[4,2],8*Math.PI);
+formula('Annulus area','Outer radius|Inner radius',(a,b)=>{
+  if (nonnegative(a)<nonnegative(b)) fail('Outer radius must be at least the inner radius.');
+  return Math.PI*(a-b)*(a+b);
+},[5,3],16*Math.PI);
+formula('Circular sector area','Radius|Central angle (degrees)',(r,a)=>Math.PI*nonnegative(r)**2*nonnegative(a)/360,[2,90],Math.PI);
+formula('Circular arc length','Radius|Central angle (degrees)',(r,a)=>Math.PI*nonnegative(r)*nonnegative(a)/180,[2,90],Math.PI);
+formula('Regular polygon perimeter','Side count|Side length',(n,l)=>{ if(integer(n)<3) fail('Enter at least three sides.'); return n*positive(l); },[6,2],12);
+
+section('Construction estimates','Material quantities');
+formula('Wall surface area','Wall length (m)|Wall height (m)|Openings (m²)',(l,h,o)=>nonnegative(positive(l)*positive(h)-nonnegative(o)),[5,3,2],13,'Result in square metres.');
+formula('Rectangular formwork area','Length (m)|Width (m)|Depth (m)',(l,w,d)=>2*(positive(l)+positive(w))*positive(d),[5,2,.5],7,'Four vertical faces only. Result in square metres.');
+formula('Rectangular sump capacity','Internal length (m)|Internal width (m)|Water depth (m)',(l,w,d)=>positive(l)*positive(w)*nonnegative(d)*1000,[2,3,1],6000,'Result in litres.');
+formula('Linear material with waste','Base length|Waste (%)',(l,p)=>nonnegative(l)*(1+nonnegative(p)/100),[80,10],88);
+formula('Panel area estimate','Panel width (m)|Panel height (m)|Number of panels',(w,h,n)=>positive(w)*positive(h)*nonnegative(integer(n)),[2,3,4],24,'Result in square metres.');
+
+section('Business','Pricing and work');
+formula('Revenue from units sold','Units sold|Unit selling price',(q,p)=>nonnegative(integer(q))*nonnegative(p),[20,15],300);
+formula('Gross profit amount','Revenue|Direct cost',(r,c)=>nonnegative(r)-nonnegative(c),[250,170],80);
+formula('Weighted average unit cost','First quantity|First unit cost|Second quantity|Second unit cost',(a,b,c,d)=>(nonnegative(a)*nonnegative(b)+nonnegative(c)*nonnegative(d))/positive(a+c),[10,2,30,4],3.5);
+formula('Hourly labour cost','Hours per person|People|Hourly rate',(h,p,r)=>nonnegative(h)*nonnegative(integer(p))*nonnegative(r),[8,3,20],480);
+formula('Production output estimate','Units per hour|Operating hours',(r,h)=>nonnegative(r)*nonnegative(h),[20,8],160);
+
+section('Statistics','Summary measures');
+formula('Weighted mean of two values','First value|First weight|Second value|Second weight',(a,b,c,d)=>(a*nonnegative(b)+c*nonnegative(d))/positive(b+d),[10,1,20,3],17.5);
+formula('Z score','Individual value|Mean|Standard deviation',(x,m,s)=>(x-m)/positive(s),[72,60,6],2);
+formula('Coefficient of variation','Standard deviation|Positive mean',(s,m)=>nonnegative(s)/positive(m)*100,[5,20],25,'Result as a percentage.');
+formula('Standard error of the mean','Sample standard deviation|Sample size',(s,n)=>nonnegative(s)/Math.sqrt(positive(integer(n))),[10,25],2);
+formula('Midrange','Minimum|Maximum',(a,b)=>a<=b?a/2+b/2:fail('Maximum must be at least the minimum.'),[2,10],6);
+
+section('Dates and time','Duration planning');
+formula('Minutes per task','Total minutes|Number of tasks',(t,n)=>nonnegative(t)/positive(integer(n)),[180,12],15);
+formula('Work duration from shifts','Number of shifts|Hours per shift',(n,h)=>nonnegative(integer(n))*nonnegative(h),[5,8],40);
+formula('Elapsed time from split','Hours|Minutes|Seconds',(h,m,s)=>nonnegative(integer(h))*3600+nonnegative(integer(m))*60+nonnegative(s),[1,2,3],3723,'Result in seconds.');
+formula('Estimated task completion','Task count|Minutes per task|Workers',(q,t,w)=>nonnegative(integer(q))*nonnegative(t)/positive(integer(w)),[20,6,4],30,'Ideal minutes with evenly shared work.');
+formula('Playback watch time','Original minutes|Playback multiplier',(m,s)=>nonnegative(m)/positive(s),[90,1.5],60);
+
+section('Computing','Data and displays');
+formula('Theoretical transfer time','File size (MB)|Transfer speed (Mbps)',(s,r)=>nonnegative(s)*8/positive(r),[100,20],40,'Result in seconds using decimal units. Excludes protocol overhead.');
+formula('Data usage from bitrate','Bitrate (Mbps)|Duration (minutes)',(b,m)=>nonnegative(b)*nonnegative(m)*60/8,[8,10],600,'Result in decimal megabytes.');
+formula('Pixel density','Horizontal pixels|Vertical pixels|Diagonal (in)',(w,h,d)=>Math.hypot(positive(integer(w)),positive(integer(h)))/positive(d),[300,400,5],100,'Result in pixels per inch.');
+formula('Uncompressed image size','Pixel width|Pixel height|Bits per pixel',(w,h,b)=>positive(integer(w))*positive(integer(h))*positive(integer(b))/8,[10,20,24],600,'Raw pixel data in bytes before headers or row padding.');
+formula('Uncompressed audio size','Sample rate (Hz)|Bits per sample|Channels|Seconds',(r,b,c,s)=>positive(integer(r))*positive(integer(b))*positive(integer(c))*nonnegative(s)/8,[1000,16,2,10],40000,'Raw audio data in bytes.');
+
+section('Travel and movement','Trip estimates');
+formula('Travel duration','Distance (km)|Average speed (km/h)',(d,s)=>nonnegative(d)/positive(s),[150,75],2,'Result in hours.');
+formula('Average travel speed','Distance (km)|Elapsed hours',(d,h)=>nonnegative(d)/positive(h),[120,2],60,'Result in kilometres per hour.');
+formula('Fuel required for trip','Distance (km)|Consumption (L/100 km)',(d,c)=>nonnegative(d)*nonnegative(c)/100,[250,8],20,'Result in litres.');
+formula('Fuel economy from distance and volume','Distance (km)|Fuel used (L)',(d,l)=>nonnegative(d)/positive(l),[240,20],12,'Result in kilometres per litre.');
+formula('Walking or running pace','Elapsed minutes|Distance (km)',(t,d)=>nonnegative(t)/positive(d),[35,5],7,'Result in minutes per kilometre.');
+
+section('Education','Grades and study planning');
+formula('Grade percentage','Points earned|Points available',(a,b)=>nonnegative(a)/positive(b)*100,[42,50],84,'Result as a percentage.');
+formula('Weighted course grade','First score (%)|First weight|Second score (%)|Second weight',(a,b,c,d)=>(percent(a)*nonnegative(b)+percent(c)*nonnegative(d))/positive(b+d)*100,[80,30,90,70],87,'Result as a percentage.');
+formula('Study sessions required','Subject hours|Minutes per session',(h,m)=>Math.ceil(nonnegative(h)*60/positive(m)),[9,45],12);
+formula('Writing pace','Words written|Minutes taken',(w,m)=>nonnegative(integer(w))/positive(m),[750,30],25,'Result in words per minute.');
+formula('Pages per day','Pages remaining|Days available',(p,d)=>Math.ceil(nonnegative(integer(p))/positive(integer(d))),[85,10],9);
+
+section('Home and cooking','Recipes and household');
+formula('Scale recipe ingredient','Ingredient amount|Original servings|Target servings',(a,b,c)=>nonnegative(a)*positive(c)/positive(b),[180,4,6],270);
+formula('Baker’s percentage','Ingredient mass|Flour mass',(a,b)=>nonnegative(a)/positive(b)*100,[350,500],70,'Use the same mass unit for both values.');
+formula('Food portions from batch','Total batch mass|Mass per portion',(a,b)=>Math.floor(nonnegative(a)/positive(b)),[1200,150],8);
+formula('Rectangular planter soil','Length (cm)|Width (cm)|Fill depth (cm)',(l,w,d)=>positive(l)*positive(w)*nonnegative(d)/1000,[50,20,15],15,'Result in litres.');
+formula('Wall picture spacing','Available width|Picture count|Picture width',(w,n,p)=>nonnegative(positive(w)-positive(integer(n))*positive(p))/(n+1),[100,3,20],10,'Even gaps with matching margins at both ends.');
+
+section('Shopping and household budget','Costs and comparisons');
+formula('Unit cost per kilogram','Item price|Item weight (g)',(p,g)=>nonnegative(p)*1000/positive(g),[3,250],12);
+formula('Bundle cost per item','Bundle price|Item count',(p,n)=>nonnegative(p)/positive(integer(n)),[24,6],4);
+formula('Tip and bill total','Bill amount|Tip (%)',(b,t)=>nonnegative(b)*(1+nonnegative(t)/100),[40,15],46);
+formula('Monthly to annual cost','Monthly amount',m=>nonnegative(m)*12,[15],180);
+formula('Budget amount remaining','Budget amount|Amount spent',(b,s)=>nonnegative(b)-nonnegative(s),[500,350],150);
+
+section('Sports and activity','Performance');
+formula('Running finish time','Distance (km)|Pace (minutes/km)',(d,p)=>nonnegative(d)*positive(p),[10,5.5],55,'Result in minutes.');
+formula('Speed from running pace','Pace (minutes/km)',p=>60/positive(p),[5],12,'Result in kilometres per hour.');
+formula('Swimming pace per 100 m','Total seconds|Distance (m)',(t,d)=>nonnegative(t)*100/positive(d),[300,250],120);
+formula('Sports win percentage','Wins|Games played',(w,g)=>{if(nonnegative(integer(w))>positive(integer(g))) fail('Wins cannot exceed games played.'); return w/g*100;},[6,8],75);
+formula('Average lap time','Elapsed seconds|Lap count',(t,n)=>nonnegative(t)/positive(integer(n)),[360,8],45,'Result in seconds.');
+
+section('Energy and utilities','Usage estimates');
+formula('Appliance energy use','Power (W)|Operating hours',(w,h)=>nonnegative(w)*nonnegative(h)/1000,[1500,2],3,'Result in kWh.');
+formula('Electricity usage cost','Consumption (kWh)|Rate per kWh',(q,r)=>nonnegative(q)*nonnegative(r),[12,.4],4.8,'Enter the rate from your bill. Fixed fees are excluded.');
+formula('Device energy per month','Power (W)|Daily hours|Days',(w,h,d)=>{if(h>24) fail('Daily hours cannot exceed 24.'); return nonnegative(w)*nonnegative(h)*nonnegative(integer(d))/1000;},[100,5,30],15,'Result in kWh.');
+formula('Water use from flow','Flow (L/min)|Minutes used',(f,t)=>nonnegative(f)*nonnegative(t),[9,8],72,'Result in litres.');
+formula('Average daily utility use','Total consumption|Number of days',(u,d)=>nonnegative(u)/positive(integer(d)),[300,30],10);
+
+section('Project management','Progress and planning');
+formula('Task completion percentage','Completed tasks|Total tasks',(c,t)=>{if(nonnegative(integer(c))>positive(integer(t))) fail('Completed tasks cannot exceed total tasks.'); return c/t*100;},[18,24],75);
+formula('Planned person-days','Team size|Working days',(s,d)=>nonnegative(integer(s))*nonnegative(d),[4,12],48);
+formula('Budget variance amount','Planned cost|Actual cost',(p,a)=>nonnegative(p)-nonnegative(a),[800,925],-125);
+formula('Schedule variance in days','Planned duration (days)|Actual duration (days)',(p,a)=>nonnegative(p)-nonnegative(a),[20,25],-5,'Positive means fewer days used than planned.');
+formula('Required daily production rate','Work remaining|Working days remaining',(q,d)=>nonnegative(q)/positive(d),[250,10],25);
+
+section('Forex and currency','Rates and trading math');
+formula('Forex currency converter','Amount in source currency|Target currency units per 1 source unit',(amount,rate)=>nonnegative(amount)*positive(rate),[100,3.75],375,'Enter your exchange rate. The result is in the target currency.');
+formula('Forex conversion after fee','Source amount|Target units per 1 source unit|Fee (%)',(amount,rate,fee)=>nonnegative(amount)*positive(rate)*(1-percent(fee)),[100,3.75,2],367.5,'Applies a percentage fee to the converted amount.');
+formula('Forex pip movement','Opening rate|Closing rate|Pip size',(open,close,size)=>(positive(close)-positive(open))/positive(size),[1.1000,1.1050,.0001],50,'Enter the instrument’s pip size, often 0.0001 or 0.01 for JPY pairs.');
+
+section('Construction estimates','Metre measurements');
+formula('Running metre calculator','Number of equal pieces|Length per piece (m)',(count,length)=>nonnegative(integer(count))*positive(length),[20,2.5],50,'Total linear length in metres.');
+formula('Square metre calculator','Length (m)|Width (m)',(length,width)=>positive(length)*positive(width),[5,4],20,'Rectangular area in square metres.');
+formula('Cubic metre calculator','Length (m)|Width (m)|Depth (m)',(length,width,depth)=>positive(length)*positive(width)*positive(depth),[4,3,.5],6,'Rectangular volume in cubic metres.');

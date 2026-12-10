@@ -103,3 +103,69 @@ textarea { resize: vertical; }
   #categories { display: flex; flex-wrap: wrap; }
   .category-button { border-color: var(--border); min-height: 2.5rem; gap: .3rem; padding-inline: .45rem; }
 }
+
+/* iTools product identity and directory navigation */
+:root { font-family: Arial, Helvetica, sans-serif; color: #202020; background: #f7f9f5; --ink: #202020; --muted: #48544a; --border: #d9e2d6; --accent: #315c13; }
+.site-header { background: #fff; }
+.logo img { display: block; width: 180px; height: auto; }
+.skip-link { position: absolute; left: 1rem; top: 1rem; z-index: 4; padding: .55rem; background: white; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.hero { background: linear-gradient(115deg,#14271a,#21452b); }
+h1 em { color: #a9e764; }
+.hero p, .hero label { color: #ecf5e7; }
+.featured { background: #101d13ad; border-color: #a9e76450; }
+.featured h2, .featured .tool-arrow { color: #eef7e8; }
+.browse { grid-template-columns: 255px minmax(0,1fr); }
+.browse aside { align-self: start; background: #fff; border: 1px solid var(--border); border-radius: .8rem; padding: .75rem; }
+.category-menu { border-top: 1px solid #e8eee6; }
+.category-menu summary { display: flex; align-items: center; gap: .45rem; padding: .68rem .45rem; cursor: pointer; font-size: .9rem; font-weight: 700; }
+.category-menu summary::after { content: "›"; margin-left: auto; }
+.category-menu[open] summary::after { transform: rotate(90deg); }
+.category-menu summary::-webkit-details-marker { display: none; }
+.category-button, .subcategory-button { width: 100%; }
+.subcategory-button { display: flex; align-items: center; gap: .35rem; text-align: left; border: 0; font-size: .83rem; padding: .45rem .55rem .45rem 1.55rem; }
+.category-count { margin-left: auto; font-size: .73rem; color: var(--muted); }
+.category-button[aria-pressed="true"], .subcategory-button[aria-pressed="true"], .subcategory-button:hover { background: #e8f4d9; color: #274717; }
+.tool-icon { background: #eaf4df; color: #315c13; }
+.tool-link:hover, .featured .tool-link:hover { border-color: #70bf00; }
+.primary { background: #315c13; border-color: #315c13; }
+.primary:hover { background: #274b0e; }
+.result-panel { background: #f0f7e8; border-color: #dae9d0; }
+.result-header { flex-wrap: wrap; }
+.button-link { color: var(--accent); font-size: .86rem; font-weight: 700; }
+#pagination { display: flex; align-items: center; justify-content: center; gap: .75rem; padding-bottom: 1rem; }
+#pagination:empty { display: none; }
+#pagination span { color: var(--muted); font-size: .9rem; }
+:focus-visible { outline-color: #42701c; }
+.hero :focus-visible { outline-color: #a9e764; }
+
+@media (max-width: 800px) {
+  .browse { grid-template-columns: 195px minmax(0,1fr); gap: .9rem; }
+}
+@media (max-width: 700px) {
+  .browse { grid-template-columns: 1fr; }
+  #categories { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .category-menu { grid-column: 1 / -1; }
+  .category-button { grid-column: 1 / -1; }
+  .logo img { width: 145px; }
+}
+#toggle-categories { display: none; }
+@media (max-width: 700px) {
+  .sidebar-title { display: none; }
+  #toggle-categories { display: block; width: 100%; text-align: left; font-weight: 700; }
+  #toggle-categories[aria-expanded="false"] + #categories { display: none; }
+  #categories { margin-top: .45rem; }
+  .subcategory-button { grid-column: 1 / -1; }
+}
+#category-overview { margin-bottom: 1.15rem; }
+#overview-title { margin-bottom: .6rem; font-size: .94rem; color: var(--muted); }
+#category-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,146px),1fr)); gap: .55rem; }
+.category-card { display: grid; align-content: start; justify-items: start; gap: .35rem; min-height: 6.3rem; padding: .6rem; text-align: left; font-size: .85rem; font-weight: 700; }
+.category-card:hover { border-color: #70bf00; }
+.category-card .tool-icon { width: 1.85rem; height: 1.85rem; }
+.category-card small { font-size: .73rem; color: var(--muted); font-weight: 400; }
+#keypad { margin-top: .75rem; }
+#angle-unit { width: auto; margin-bottom: .55rem; }
+.keypad-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .35rem; }
+.keypad-grid button { min-height: 2.65rem; padding-inline: .15rem; font-weight: 700; }
+.key-special { background: #eff5e9; color: #315c13; }
