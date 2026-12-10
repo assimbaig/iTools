@@ -19,8 +19,41 @@ function element(tag, text, className) {
   return node;
 }
 
+const categorySymbols = ['⊞', '%', '↔', 'Aa', '◈', '▥', '△', '◷', '▤', '{}', '◐'];
+
+function categoryIcon(category, className) {
+  const index = categoryNames.indexOf(category);
+  const icon = element('span',categorySymbols[index],className+' tone-'+index);
+  icon.setAttribute('aria-hidden','true');
+  return icon;
+}
+
+function toolLink(tool) {
+  const link = element('a','','tool-link');
+  link.href = '#'+tool.slug;
+  const arrow = element('span','↗','tool-arrow');
+  arrow.setAttribute('aria-hidden','true');
+  link.append(categoryIcon(tool.category,'tool-icon'),element('span',tool.name),arrow);
+  link.addEventListener('click',event=>{
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = link;
+    if (location.hash !== link.hash) history.pushState(history.state,'',link.hash);
+    openTool(tool);
+  });
+  return link;
+}
+
+const featured = document.querySelector('#featured-tools');
+for (const slug of ['percentage-calculator','length-converter','concrete-volume-calculator','json-formatter']) {
+  const tool = catalog.find(item=>item.slug === slug);
+  featured.append(toolLink(tool));
+}
+
 for (const categoryName of categoryNames) {
-  const button = element('button',categoryName);
+  const button = element('button','','category-button');
+  button.dataset.category = categoryName;
+  button.append(categoryIcon(categoryName,'category-icon'),element('span',categoryName));
   button.type = 'button';
   button.addEventListener('click',()=>{
     selected = categoryName;
@@ -32,7 +65,7 @@ for (const categoryName of categoryNames) {
 function renderDirectory() {
   const query = search.value.trim().toLowerCase();
   for (const button of categories.children) {
-    button.setAttribute('aria-pressed',String(button.textContent === selected));
+    button.setAttribute('aria-pressed',String(button.dataset.category === selected));
   }
   const matches = catalog.filter(({name,category,help})=>
     (selected === 'All tools' || selected === category) &&
@@ -46,19 +79,7 @@ function renderDirectory() {
     if (selected === 'All tools') section.append(element('h3',name));
     const grid = element('div','','grid');
     for (const tool of matches.filter(tool=>tool.category === name)) {
-      const link = element('a',tool.name,'tool-link');
-      link.href = '#'+tool.slug;
-      const arrow = element('span','↗');
-      arrow.setAttribute('aria-hidden','true');
-      link.append(arrow);
-      link.addEventListener('click',event=>{
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        opener = link;
-        if (location.hash !== link.hash) history.pushState(null,'',link.hash);
-        openTool(tool);
-      });
-      grid.append(link);
+      grid.append(toolLink(tool));
     }
     section.append(grid);
     directory.append(section);

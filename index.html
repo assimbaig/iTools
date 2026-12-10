@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
 <title>iTools — 100 free browser tools</title>
 <meta name="description" content="100 free online calculators, text tools, construction estimators and converters. No account required.">
 <link rel="stylesheet" href="./style.css">
@@ -10,30 +11,50 @@
 <script defer src="./app.js"></script>
 </head>
 <body>
-<header class="wrap"><a href="./" class="logo" aria-label="iTools home"><i>i</i>Tools</a><small>Free · No sign-up</small></header>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="./" class="logo" aria-label="iTools home"><span class="logo-mark" aria-hidden="true">i</span>iTools<span class="logo-dot" aria-hidden="true">.</span></a>
+    <a href="#browse" class="header-link">Browse tools <span aria-hidden="true">↘</span></a>
+  </div>
+</header>
 <main class="wrap">
-<section class="hero">
-<h1>100 free tools for everyday work.</h1>
-<p>Calculate, convert, estimate, and format. Your inputs stay in your browser.</p>
-<label for="search">Find a tool</label>
-<input id="search" type="search" placeholder="Try concrete, percentage, or JSON">
-</section>
-<nav id="categories" aria-label="Tool categories"></nav>
-<div class="directory-heading"><h2 id="directory-title">All tools</h2><span id="count" role="status"></span></div>
-<div id="directory"></div>
-<noscript>Enable JavaScript to use the tools.</noscript>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <h1 id="hero-title">Tools for getting<br>things <em>done.</em></h1>
+      <p>100 free calculators, converters, and utilities. Use them right in your browser, with no account required.</p>
+      <label for="search">Find a tool</label>
+      <div class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Try concrete, percentage, or JSON"></div>
+    </div>
+    <div class="featured" aria-labelledby="featured-title">
+      <h2 id="featured-title">Quick access</h2>
+      <div id="featured-tools"></div>
+    </div>
+  </section>
+  <section id="browse" class="browse" aria-labelledby="directory-title">
+    <aside aria-label="Browse by category">
+      <h2 class="sidebar-title">Categories</h2>
+      <nav id="categories" aria-label="Tool categories"></nav>
+    </aside>
+    <div class="results">
+      <div class="directory-heading"><h2 id="directory-title">All tools</h2><span id="count" role="status"></span></div>
+      <div id="directory"></div>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to use the tools.</noscript>
 </main>
-<footer class="wrap">iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</footer>
+<footer class="wrap"><span>iTools · 100 free browser tools</span><span>Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span></footer>
 <dialog id="tool-dialog" aria-labelledby="tool-title">
-<div class="dialog-header"><div><div id="tool-category"></div><h2 id="tool-title"></h2></div><button type="button" id="close" aria-label="Close tool">×</button></div>
-<p id="tool-help"></p>
-<form id="tool-form">
-<div id="fields"></div>
-<div class="actions"><button class="primary" type="submit">Run tool</button><button type="reset">Reset</button><button id="copy" type="button" disabled>Copy result</button></div>
-</form>
-<p id="feedback" role="status"></p>
-<label for="tool-output">Result</label>
-<textarea id="tool-output" readonly rows="4"></textarea>
+  <div class="dialog-header"><div><div id="tool-category"></div><h2 id="tool-title"></h2></div><button type="button" id="close" aria-label="Close tool">×</button></div>
+  <p id="tool-help"></p>
+  <form id="tool-form">
+    <div id="fields"></div>
+    <div class="actions"><button class="primary" type="submit">Run tool</button><button type="reset">Reset</button></div>
+  </form>
+  <div class="result-panel">
+    <div class="result-header"><label for="tool-output">Result</label><button id="copy" type="button" disabled>Copy result</button></div>
+    <textarea id="tool-output" readonly rows="3" placeholder="Your result will appear here"></textarea>
+    <p id="feedback" role="status"></p>
+  </div>
 </dialog>
 </body>
 </html>
