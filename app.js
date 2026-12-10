@@ -1,5 +1,14 @@
 const search = document.querySelector('#search');
 const directory = document.querySelector('#directory');
+const directoryHeading = document.querySelector('#directory-title');
+const mobileResults = document.querySelector('#mobile-results');
+
+function showResults() {
+  directoryHeading.tabIndex = -1;
+  directoryHeading.focus({preventScroll:true});
+  directoryHeading.scrollIntoView({block:'start'});
+}
+mobileResults.addEventListener('click',showResults);
 const categories = document.querySelector('#categories');
 const dialog = document.querySelector('#tool-dialog');
 const form = document.querySelector('#tool-form');
@@ -158,8 +167,11 @@ function renderDirectory() {
     (query || ((selected==='All tools'||selected===category) && (!selectedSubcategory || selectedSubcategory===subcategory))) &&
     (!query || query.split(/\s+/).every(term=>(name+' '+category+' '+subcategory+' '+help).toLowerCase().includes(term))));
   if (query) matches.sort((a,b)=>Number(b.name.toLowerCase().includes(query))-Number(a.name.toLowerCase().includes(query)));
-  document.querySelector('#directory-title').textContent = query?'Search results':selectedSubcategory||selected;
-  document.querySelector('#count').textContent = matches.length.toLocaleString()+' '+(matches.length===1?'tool':'tools');
+  directoryHeading.textContent = query?'Search results':selectedSubcategory||selected;
+  const count = matches.length.toLocaleString()+' '+(matches.length===1?'tool':'tools');
+  document.querySelector('#count').textContent = count;
+  mobileResults.textContent = matches.length?'View '+count:'View search results';
+  mobileResults.hidden = false;
   directory.replaceChildren();
   if (!matches.length) directory.append(element('p','No tools match your search.'));
   const visible = matches.slice(page*pageSize,(page+1)*pageSize);
@@ -183,10 +195,7 @@ function renderDirectory() {
       button.addEventListener('click',()=>{
         page += offset;
         renderDirectory();
-        const heading = document.querySelector('#directory-title');
-        heading.tabIndex = -1;
-        heading.focus();
-        heading.scrollIntoView();
+        showResults();
       });
       return button;
     };
@@ -341,6 +350,12 @@ dialog.addEventListener('close',()=>{
 });
 document.querySelector('#close').addEventListener('click',()=>dialog.close());
 search.addEventListener('input',()=>{ page = 0; renderDirectory(); });
+search.addEventListener('keydown',event=>{
+  if (event.key==='Enter' && !event.isComposing) {
+    event.preventDefault();
+    showResults();
+  }
+});
 addEventListener('hashchange',syncHash);
 form.addEventListener('reset',clearResult);
 fields.addEventListener('input',clearResult);

@@ -122,3 +122,13 @@ button:disabled {opacity:.53;cursor:default}
 .visual-diagram {background:repeating-linear-gradient(0deg,transparent 0,transparent 23px,#bed7c45c 23px,#bed7c45c 24px),repeating-linear-gradient(90deg,#edf6ef 0,#edf6ef 23px,#cfe4d3 23px,#cfe4d3 24px)}
 @media (max-width:810px) {.workbench-title {margin-top:.65rem}.workbench-title p {max-width:35ch}.pane-heading {min-height:63px}}
 @media (prefers-reduced-motion:reduce) {.tool-link {transition:none}}
+
+.mobile-results {display:none}
+@media (max-width:810px) {
+  .browse {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mobile-results:not([hidden]) {display:block;grid-column:1/-1;min-height:44px;color:var(--green);font-weight:700}
+  .category-row {grid-template-columns:34px minmax(0,1fr)}
+  .outline-toggle {width:34px;height:38px}
+  .category-button,.subcategory-button {min-height:42px;overflow-wrap:anywhere}
+  #directory-title {scroll-margin-top:1rem}
+}
