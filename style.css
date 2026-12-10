@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#142821;background:#f4f7f3;line-height:1.5;--green:#164c38;--border:#abbeb1}
+body{margin:0}.wrap{width:min(100% - 2rem,1140px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}
+.logo{font-size:1.7rem;font-weight:800;text-decoration:none;color:inherit}.logo i{color:#11724c}
+.hero{background:#113c2e;color:#fff;border-radius:1.5rem;padding:clamp(1.4rem,5vw,3.4rem)}
+h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1;letter-spacing:-.055em;margin:0;max-width:15ch}
+.hero p{color:#e0f2e5;margin:1rem 0 1.5rem}.hero input{max-width:34rem}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{display:block;width:100%;border:1px solid var(--border);border-radius:.5rem;padding:.65rem .75rem;background:#fff;color:#142821;margin-top:.3rem}
+textarea{resize:vertical}label{display:block;font-weight:650}
+nav,.actions{display:flex;flex-wrap:wrap;gap:.5rem}nav{margin-block:1.4rem}
+button,.tool-link{border:1px solid var(--border);border-radius:.6rem;padding:.6rem .8rem;background:#fff;cursor:pointer}
+button[aria-pressed="true"],.primary{color:white;background:var(--green);border-color:var(--green)}
+button:disabled{cursor:default;opacity:.55}button:hover:not(:disabled),.tool-link:hover{border-color:#147448}
+:focus-visible{outline:3px solid #17824f;outline-offset:3px}.hero :focus-visible{outline-color:#b6f8c3}
+.directory-heading,.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+h2,h3{margin:.5rem 0}.group{margin:0 0 1.65rem}.group h3{margin-bottom:.75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.55rem}
+.tool-link{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3.1rem;color:inherit;text-decoration:none;font-weight:650}
+.tool-link span{color:#147448}footer{padding:1.5rem 0;color:#435b50}footer a{color:var(--green)}
+dialog{width:min(100% - 1.25rem,570px);max-height:calc(100% - 1.25rem);border:1px solid var(--border);border-radius:1rem;padding:clamp(1rem,4vw,1.75rem);color:inherit}
+dialog::backdrop{background:#0a2319b0}.dialog-header{align-items:flex-start}.dialog-header button{font-size:1.5rem;padding:.15rem .6rem}
+#tool-category{color:var(--green);font-weight:700}#tool-help:empty,#feedback:empty{display:none}
+#fields label{margin-bottom:.8rem}.actions{margin:1rem 0}.actions + label{margin-top:.5rem}
+#feedback{color:#82421b}#tool-output{background:#edf5ef}
