@@ -59,7 +59,7 @@ for (const [family,units] of conversionFamilies) {
 const formulaChecks = [];
 function formula(name, labels, calculate, sample, expected, help = '') {
   addCalculator(name,labels,calculate,help);
-  formulaChecks.push({tool:expandedCalculators.at(-1),sample,expected});
+  formulaChecks.push({tool:expandedCalculators[expandedCalculators.length-1],sample,expected});
 }
 
 section('Everyday math','Algebra');

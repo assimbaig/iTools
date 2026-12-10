@@ -32,3 +32,10 @@ for (const [slug,args] of [['fraction-to-percentage',[1,0]],['rebar-weight-calcu
   assert.throws(()=>catalog.find(tool=>tool.slug===slug).calculate(...args),undefined,slug);
 }
 console.log('100 tools across 10 categories verified against sample outputs. Six invalid-input checks passed.');
+
+const fallback = vm.runInNewContext(
+  readFileSync(__dirname+'/tools.js','utf8')+'\ncatalog',
+  {...sandbox,Intl:{NumberFormat:Intl.NumberFormat}}
+);
+assert.equal(fallback.length,catalog.length);
+assert.equal(fallback.find(tool=>tool.slug==='word-counter').calculate("Don't count punctuation!"),"3 words · 24 characters");

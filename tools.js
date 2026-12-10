@@ -70,8 +70,12 @@ tool('Temperature converter',[['Temperature','number'],['From',['°C','°F','K']
 
 group('Text and writing');
 const lines = text => text.split(/\r?\n/);
-const segmenter = new Intl.Segmenter(undefined,{granularity:'word'});
-const words = text => Array.from(segmenter.segment(text)).filter(part=>part.isWordLike).length;
+const segmenter = typeof Intl.Segmenter === 'function'
+  ? new Intl.Segmenter(undefined,{granularity:'word'})
+  : null;
+const words = text => segmenter
+  ? Array.from(segmenter.segment(text)).filter(part=>part.isWordLike).length
+  : (text.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['’][\p{L}\p{M}\p{N}]+)*/gu) || []).length;
 textTool('Word counter',text=>words(text)+' words · '+[...text].length+' characters');
 textTool('Character counter',text=>[...text].length+' characters including spaces · '+[...text.replace(/\s/gu,'')].length+' excluding whitespace');
 textTool('Uppercase text',text=>text.toUpperCase());
