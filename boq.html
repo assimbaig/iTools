@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction BOQ Builder | iTools</title>
+<meta name="description" content="Build an excavation, concrete and rebar quantity and cost estimate. Download Excel or PDF.">
+<link rel="icon" href="./itools-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./boq.css">
+<script defer src="./boq.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a href="./" class="logo" aria-label="iTools home"><img src="./itools-logo.svg" width="180" height="61" alt=""></a>
+<a class="header-link" href="./#browse">Browse tools</a>
+</div></header>
+<main class="wrap" id="main">
+  <section class="workbench-title boq-heading">
+    <div><a class="boq-breadcrumb" href="./#browse">Tool library</a><h1>Construction BOQ builder</h1><p>Measure excavation, concrete, and rebar, then price each line using your project rates.</p></div>
+    <button type="button" id="sample">Load example</button>
+  </section>
+  <div class="boq-layout">
+    <section class="boq-editor" aria-label="BOQ worksheet">
+      <div class="boq-meta">
+        <label>Project name<input id="project" maxlength="100" placeholder="e.g. Foundation works"></label>
+        <label><span id="currency-label">Currency</span><select id="currency" aria-labelledby="currency-label"><option>SAR</option><option>PKR</option><option>AED</option><option>USD</option><option>EUR</option><option>GBP</option><option>QAR</option><option>OMR</option><option>KWD</option><option>BHD</option><option>INR</option></select></label>
+      </div>
+      <div id="boq-groups"></div>
+    </section>
+    <aside class="boq-summary" aria-labelledby="estimate-heading">
+      <h2 id="estimate-heading">Estimate summary</h2>
+      <dl id="subtotals"></dl>
+      <div class="boq-total"><span>Estimated total</span><output id="total" aria-live="polite"></output></div>
+      <p id="summary-note">Enter dimensions and rates to price your estimate.</p>
+      <div class="export-actions">
+        <button class="primary" type="button" id="excel">Download Excel</button>
+        <button type="button" id="pdf">Download PDF</button>
+      </div>
+      <p id="export-status" role="status"></p>
+      <p class="boq-scope">Rates are user-entered. Taxes, waste, and allowances are excluded unless included in your rate or dimensions.</p>
+    </aside>
+  </div>
+</main>
+<footer class="wrap"><span>© 2026 iTools. Smart tools. Clear results.</span><span>Part of the iSurvix product family · <a href="https://isurvix.com/">isurvix.com</a></span></footer>
+</body></html>

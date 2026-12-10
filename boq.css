@@ -1,0 +1,36 @@
+.boq-heading {align-items:center}
+.boq-heading h1 {margin-top:.3rem}
+.boq-breadcrumb {color:#d6efd8;font-size:.85rem}
+#sample {color:#19432e;white-space:nowrap}
+.boq-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,285px);gap:1rem;align-items:start}
+.boq-editor {min-width:0}
+.boq-meta,.boq-group,.boq-summary {background:#fff;border:1px solid var(--border);border-radius:.8rem;box-shadow:0 4px 18px #25412d0a}
+.boq-meta {display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,160px);gap:.8rem;padding:.85rem;margin-bottom:.8rem}
+.boq-group {overflow:hidden;margin-bottom:.8rem}
+.boq-group-header {display:flex;justify-content:space-between;align-items:center;gap:.65rem;padding:.75rem .85rem;background:#edf5ee;border-bottom:1px solid var(--border)}
+.boq-group h2,.boq-summary h2 {font-size:1.05rem}
+.boq-group-header p {font-size:.79rem;color:var(--muted)}
+.boq-group-header button {flex:none;font-size:.82rem}
+.boq-row {display:grid;grid-template-columns:minmax(105px,1.5fr) repeat(var(--fields),minmax(60px,1fr)) minmax(78px,1fr) minmax(76px,1fr) minmax(88px,1.15fr) auto;gap:.55rem;align-items:end;padding:.7rem .85rem;border-bottom:1px solid #e7efe8}
+.boq-row:last-child {border-bottom:0}
+.boq-row-body:empty::after {display:block;content:"Add a line to start measuring this work.";padding:.85rem;color:var(--muted);font-size:.82rem}
+.boq-row label,.boq-value span,.boq-meta label {font-size:.76rem}
+.boq-row input {min-width:0;font-size:.87rem;padding:.52rem .44rem}
+.boq-value {min-width:0;display:grid;gap:.22rem}
+.boq-value span {font-weight:700}
+.boq-value output {font-size:.84rem;display:block;overflow-wrap:anywhere;min-height:2.15rem;align-content:center;padding:.35rem;border-radius:.35rem;background:#f1f6f1}
+.boq-row .remove {padding:.4rem .55rem;font-size:.85rem}
+.row-error {grid-column:1/-1;font-size:.8rem;color:#9c3924}
+.boq-summary {padding:1rem;position:sticky;top:1rem}
+#subtotals {margin:.85rem 0}
+.subtotal {display:flex;justify-content:space-between;gap:.5rem;font-size:.85rem;margin:.45rem 0}
+.subtotal dd {margin:0;font-variant-numeric:tabular-nums}
+.boq-total {padding:.7rem;background:#e7f4e9;border-radius:.5rem;display:grid}
+.boq-total span {color:#316348;font-size:.81rem;font-weight:700}
+.boq-total output {font-size:1.4rem;font-weight:800;overflow-wrap:anywhere}
+#summary-note,#export-status,.boq-scope {font-size:.8rem;color:var(--muted);margin-top:.6rem}
+#export-status:empty {display:none}
+.export-actions {display:grid;gap:.4rem;margin-top:.8rem}
+@media(max-width:1200px){.boq-row {grid-template-columns:repeat(4,minmax(0,1fr))}.description {grid-column:span 2}}
+@media(max-width:780px){.boq-layout {grid-template-columns:1fr}.boq-summary {position:static}.boq-heading {align-items:start}}
+@media(max-width:430px){.boq-row {grid-template-columns:repeat(2,minmax(0,1fr))}.boq-group-header {align-items:start}.boq-meta {grid-template-columns:minmax(0,1fr) 90px}}
