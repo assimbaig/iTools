@@ -1,4 +1,5 @@
 """Smoke-test a deployed iTools release on Apache or LiteSpeed."""
+from datetime import date
 import json
 import sys
 import urllib.error
@@ -55,6 +56,7 @@ assert 'index.md' in links and 'llms.txt' in links
 assert 'What you can do with iTools' in html
 for path in PAGES:
     _, text = get(path)
+    assert "github.com/" not in text.lower(), path
     page = Page(text)
     assert page.tags['title']
     assert any(tag.get('name') == 'description' and tag.get('content') for tag in page.tags['meta'])
@@ -62,7 +64,7 @@ for path in PAGES:
 home = Page(html)
 assert {node['@type'] for node in home.graph} >= {'Organization', 'WebSite', 'WebApplication'}
 org = next(node for node in home.graph if node['@type'] == 'Organization')
-assert org['sameAs'] and org['contactPoint']['email'] == 'info@isurvix.com'
+assert org['contactPoint']['email'] == 'info@isurvix.com'
 assert {node.get('href') for node in home.tags['a']} >= {*PAGES[2:], 'mailto:info@isurvix.com'}
 
 headers, robots = get('/robots.txt')
@@ -71,7 +73,13 @@ assert {'User-agent: *', 'Allow: /', 'Content-Signal: search=yes, ai-train=no',
         'Sitemap: ' + SITE + '/sitemap.xml'} <= set(robots.splitlines())
 headers, sitemap = get('/sitemap.xml')
 assert headers.get_content_type() in ('application/xml', 'text/xml')
-assert [n.text for n in ET.fromstring(sitemap).findall('.//{*}loc')] == [SITE + p for p in PAGES]
+entries = ET.fromstring(sitemap).findall('.//{*}url')
+assert [entry.findtext('{*}loc') for entry in entries] == [SITE + p for p in PAGES]
+for entry in entries:
+    stamp = entry.findtext('{*}lastmod')
+    assert stamp, entry.findtext('{*}loc')
+    modified = date.fromisoformat(stamp)
+    assert stamp == modified.isoformat() and modified <= date.today(), stamp
 headers, llms = get('/llms.txt')
 assert headers.get_content_type() == 'text/plain'
 assert all(SITE + path in llms for path in ['/index.md', '/boq.html', '/contact.html'])

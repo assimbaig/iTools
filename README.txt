@@ -73,10 +73,17 @@ deployment, and run it again against https://itools.live after publication.
 The script checks response types and headers, crawl files, page metadata,
 accessible links, and the remote MCP handshake and tools.
 The six sitemap entries are full HTML pages. Calculator and converter links
-using /#slug are client-side views of the homepage.
+using /#slug are client-side views of the homepage. Update a URL's sitemap
+lastmod date when its content, metadata or structured data changes
+significantly. Use the date of the change, and leave unchanged URLs alone.
 WebMCP can search the browser catalog and calculate a percentage. The separate
 remote service at /mcp.php provides the featured links and percentage tools.
 The server card follows the proposed SEP-1649 format and points to a local
 schema for the fields this site publishes. WebMCP availability depends on the
 browser. The proposed robots.txt policy permits search and signals
 ai-train=no. It does not specify an ai-input preference.
+
+Run node verify-webmcp.cjs to check the WebMCP adapters with simulated browser
+APIs. For native verification use a compatible Chromium with WebMCP enabled.
+A browser without WebMCP support will continue to show the interactive site,
+with no WebMCP tools registered.
