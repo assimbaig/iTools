@@ -12,6 +12,7 @@ Production files
   boq.js
   style.css
   home-layout.css
+  tool-layout.css
   tools.js
   expansion.js
   documents.js

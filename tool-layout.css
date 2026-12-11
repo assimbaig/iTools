@@ -1,0 +1,61 @@
+/* Homepage calculator workspace. The unrelated BOQ page keeps its own layout. */
+html.itools-tool-open {overflow:hidden}
+#tool-dialog {
+  position:fixed;inset:0;margin:auto;width:min(calc(100% - 2rem),1040px);
+  max-width:none;max-height:calc(100% - 2rem);max-height:calc(100dvh - 2rem);
+  padding:0;overflow:hidden;border-radius:1.15rem;border-color:#d0dfd3;background:#f4f7f3;
+}
+#tool-dialog[open] {display:flex;flex-direction:column}
+#tool-dialog::backdrop {background:#10251dc9}
+.tool-topbar {
+  display:flex;flex:none;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.55rem clamp(.8rem,3.3vw,2.25rem);border-bottom:1px solid #dce8dd;background:#fff;
+}
+#close {display:inline-flex;align-items:center;gap:.52rem;min-height:44px;padding:.38rem .65rem;color:#205339;font-weight:700;font-size:.9rem}
+#close>span {font-size:1.14rem;line-height:1}
+.tool-workspace-label {font-size:.72rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#4b6757}
+.tool-scroll {min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(.9rem,3.3vw,2.25rem)}
+.tool-heading {margin-bottom:clamp(.95rem,2.5vw,1.65rem)}
+.tool-heading #tool-category {font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#24573c}
+.tool-heading #tool-title {font-size:clamp(1.58rem,3.6vw,2.55rem);line-height:1.1;letter-spacing:-.04em;margin-top:.32rem;overflow-wrap:anywhere}
+.tool-heading #tool-help {max-width:70ch;font-size:.9rem;color:#526457;margin:.54rem 0 0}
+.tool-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:stretch}
+#tool-form,#tool-dialog .result-panel {min-width:0;padding:clamp(.82rem,2.15vw,1.42rem);border:1px solid #d4e2d6;border-radius:.85rem;background:#fff}
+#tool-dialog .result-panel {background:#f9fcf8;align-self:stretch}
+.tool-card-heading {display:flex;flex-wrap:wrap;align-items:center;gap:.53rem;margin:0 0 .9rem}
+.tool-card-heading h3 {font-size:1.07rem;color:#1a3629}
+.tool-section-number {display:grid;place-items:center;min-width:1.62rem;height:1.62rem;border-radius:.38rem;background:#e2efe4;color:#24563b;font-weight:700;font-size:.72rem}
+.tool-state {margin-left:auto;border-radius:1rem;padding:.22rem .57rem;background:#e9f1e8;color:#365b47;font-size:.73rem;font-weight:700}
+.result-panel[data-state=busy] .tool-state {background:#e7eef9;color:#315474}
+.result-panel[data-state=error] .tool-state {background:#f8e8e3;color:#8a3226}
+#tool-form #fields {grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.8rem}
+#tool-form #fields label {min-width:0}
+#tool-form #fields label:has(textarea),#tool-form #fields label:has([type=file]) {grid-column:1/-1}
+#tool-form #fields input,#tool-form #fields select {min-height:44px}
+#tool-form #fields input[type=file] {padding:.3rem}
+#tool-form input[type=file]::file-selector-button {font:inherit;font-weight:700;border:1px solid #ceded0;border-radius:.35rem;background:#eaf2e8;color:#214f37;padding:.5rem;margin-right:.5rem}
+.tool-actions {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.tool-actions button,.tool-result-actions button,.tool-result-actions a {min-height:44px}
+#tool-run {flex:1;min-width:8rem}
+.tool-result-empty {display:grid;place-items:center;align-content:center;gap:.23rem;min-height:160px;border:1px dashed #c7d8ca;border-radius:.67rem;background:#f2f7ef;text-align:center;padding:.9rem;color:#486454}
+.tool-result-empty[hidden] {display:none}
+.tool-result-empty svg {width:2rem;height:2rem;stroke:#49795d;stroke-width:1.5;stroke-linecap:round;margin-bottom:.2rem}
+.tool-result-empty p {font-size:.93rem;font-weight:700}
+.tool-result-empty span {font-size:.8rem}
+#tool-dialog #tool-output {font-size:.95rem;line-height:1.5;margin:0;min-height:7.5rem;color:#183b2a;background:#fff;border-color:#cddfce}
+#tool-dialog .result-panel[data-format=compact] #tool-output {font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:700;min-height:3.25rem}
+#tool-dialog #tool-output[hidden] {display:none}
+#tool-dialog #feedback {display:block;margin-top:.5rem;overflow-wrap:anywhere}
+#tool-dialog #feedback:empty {margin:0}
+#tool-dialog [data-state=error] #feedback {color:#8a3226}
+.tool-result-actions {display:flex;flex-wrap:wrap;gap:.5rem}
+.tool-result-actions:has(>:not([hidden])) {margin-top:.72rem}
+.tool-result-actions a:not([hidden]) {display:inline-flex;align-items:center;border:1px solid #225339;border-radius:.45rem;padding:.45rem .8rem;background:#225339;color:white;text-decoration:none;font-weight:700}
+@media (max-width:700px) {
+  #tool-dialog {width:100%;height:100%;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
+  .tool-topbar {padding-top:max(.42rem,env(safe-area-inset-top));gap:.35rem}
+  .tool-scroll {flex:1;padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+  .tool-columns {grid-template-columns:minmax(0,1fr);gap:.68rem}
+  .tool-result-empty {min-height:120px}
+  #tool-form #fields input:not([type=file]),#tool-form #fields select,#tool-form #fields textarea {font-size:1rem}
+}

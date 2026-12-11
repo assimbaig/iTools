@@ -19,6 +19,12 @@ const feedback = document.querySelector('#feedback');
 const output = document.querySelector('#tool-output');
 const copy = document.querySelector('#copy');
 const downloadLink = document.querySelector('#download');
+const runButton = document.querySelector('#tool-run');
+const resultPanel = dialog.querySelector('.result-panel');
+const resultTitle = document.querySelector('#tool-result-title');
+const resultEmpty = document.querySelector('#tool-result-empty');
+const resultState = document.querySelector('#tool-state');
+const narrowToolLayout = matchMedia('(max-width:700px)');
 const legacySections = {
   'Everyday math': ['Percentages and proportions','Powers and rounding'],
   'Unit converters': ['General-purpose converters'],
@@ -63,6 +69,7 @@ let selectedSubcategory = '';
 let page = 0;
 let active;
 let opener;
+let pendingReturnFocus;
 let run = 0;
 let downloadUrl;
 
@@ -85,14 +92,6 @@ function toolLink(tool) {
   const arrow = element('span','','tool-arrow');
   arrow.setAttribute('aria-hidden','true');
   link.append(categoryIcon(tool.category,'tool-icon'),element('span',tool.name),arrow);
-  link.addEventListener('click',event=>{
-    if (tool.href) return;
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    opener = link;
-    if (location.hash !== link.hash) history.pushState(history.state,'',link.hash);
-    openTool(tool);
-  });
   return link;
 }
 
@@ -223,6 +222,31 @@ function renderDirectory() {
   }
 }
 
+function setResultState(state, compact = false) {
+  resultPanel.dataset.state = state;
+  resultPanel.dataset.format = compact ? 'compact' : 'default';
+  resultState.textContent = {
+    idle:'Ready to run', busy:'Processing', ready:'Complete', error:'Needs attention'
+  }[state];
+  resultEmpty.hidden = state !== 'idle';
+  output.hidden = state !== 'ready';
+  output.rows = compact ? 1 : 5;
+  runButton.disabled = state === 'busy';
+}
+
+function revealMobileResult() {
+  if (!narrowToolLayout.matches || !dialog.open || !form.contains(document.activeElement)
+      && document.activeElement !== document.body) return;
+  const scroller = dialog.querySelector('.tool-scroll');
+  const bounds = scroller.getBoundingClientRect();
+  const headingBounds = resultTitle.getBoundingClientRect();
+  if (headingBounds.top < bounds.top || headingBounds.bottom > bounds.bottom) {
+    resultTitle.tabIndex = -1;
+    resultTitle.focus({preventScroll:true});
+    scroller.scrollTop += headingBounds.top - bounds.top - 12;
+  }
+}
+
 function clearResult() {
   run++;
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
@@ -235,6 +259,8 @@ function clearResult() {
   visual.hidden = true;
   feedback.textContent = '';
   copy.disabled = true;
+  copy.hidden = true;
+  setResultState('idle');
 }
 
 function openTool(tool) {
@@ -275,11 +301,14 @@ function openTool(tool) {
     label.append(control);
     fields.append(label);
   }
-  document.querySelector('.primary').textContent = keypad.hidden?'Run tool':'Calculate  =';
+  runButton.textContent = keypad.hidden ? 'Run tool' : 'Calculate';
   if (!keypad.hidden) renderKeypad(tool);
   clearResult();
-  if (!dialog.open) dialog.showModal();
-  fields.querySelector('input,select,textarea').focus();
+  if (!dialog.open) {
+    document.documentElement.classList.add('itools-tool-open');
+    dialog.showModal();
+  }
+  dialog.querySelector('.tool-scroll').scrollTop = 0;
   if (tool.currencyPicker) populateCurrencySelectors();
 }
 
@@ -361,12 +390,45 @@ function syncHash() {
   if (match) {
     if (active !== match || !dialog.open) openTool(match);
   } else if (dialog.open) dialog.close();
+  else if (pendingReturnFocus) {
+    const target = pendingReturnFocus;
+    pendingReturnFocus = undefined;
+    requestAnimationFrame(()=>(target.isConnected ? target : search).focus({preventScroll:true}));
+  }
 }
+const sameHomePath = path => path.replace(/index\.html$/, '');
+document.addEventListener('click',event=>{
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href]');
+  if (!link || link.target || link.hasAttribute('download')) return;
+  const target = new URL(link.href);
+  if (target.origin !== location.origin || sameHomePath(target.pathname) !== sameHomePath(location.pathname)
+      || target.search !== location.search || !target.hash) return;
+  const tool = catalog.find(item=>!item.href && '#' + item.slug === target.hash);
+  if (!tool) return;
+
+  event.preventDefault();
+  opener = link;
+  if (location.hash !== target.hash) {
+    history.pushState({...history.state,itoolsToolEntry:true},'',target.hash);
+  }
+  openTool(tool);
+});
 dialog.addEventListener('close',()=>{
-  if (location.hash === '#'+active?.slug) history.replaceState(null,'',location.pathname+location.search);
+  const stillAtTool = active && location.hash === '#' + active.slug;
+  document.documentElement.classList.remove('itools-tool-open');
   clearResult();
-  opener?.focus();
+  active = undefined;
+  const returnFocus = opener?.isConnected ? opener : search;
   opener = undefined;
+  if (stillAtTool && history.state?.itoolsToolEntry) {
+    // History restoration can move focus to the destination anchor.
+    pendingReturnFocus = returnFocus;
+    history.back();
+    return;
+  }
+  if (stillAtTool) history.replaceState(history.state,'',location.pathname+location.search);
+  requestAnimationFrame(()=>(returnFocus.isConnected ? returnFocus : search).focus({preventScroll:true}));
 });
 document.querySelector('#close').addEventListener('click',()=>dialog.close());
 search.addEventListener('input',()=>{ page = 0; renderDirectory(); });
@@ -403,7 +465,10 @@ form.addEventListener('submit',async event=>{
     });
     const angle = keypad.querySelector('select');
     const value = angle ? active.calculate(...values,angle.value==='Degrees') : active.calculate(...values);
-    if (value instanceof Promise) feedback.textContent = 'Processing…';
+    if (value instanceof Promise) {
+      setResultState('busy');
+      feedback.textContent = 'Processing…';
+    }
     const resolved = await value;
     if (submitted !== run) return;
     if (resolved?.blob) {
@@ -418,7 +483,12 @@ form.addEventListener('submit',async event=>{
       copy.disabled = output.value === '';
       renderToolVisual(active,values,resolved);
     }
+    copy.hidden = copy.disabled;
+    const compact = !resolved?.blob && output.value.length <= 32 && /^[+−-]?[0-9]/.test(output.value)
+      && !output.value.includes('\n');
+    setResultState('ready',compact);
     feedback.textContent = 'Result ready.';
+    revealMobileResult();
   } catch (error) {
     if (submitted !== run) return;
     feedback.textContent = error instanceof SyntaxError
@@ -427,13 +497,17 @@ form.addEventListener('submit',async event=>{
       : error instanceof DOMException || error instanceof TypeError
         ? 'Check that the input uses the expected format.'
         : error.message;
+    setResultState('error');
+    revealMobileResult();
   }
 });
 copy.addEventListener('click',async()=>{
+  const copiedRun = run;
   try {
     await navigator.clipboard.writeText(output.value);
-    feedback.textContent = 'Copied.';
+    if (copiedRun === run) feedback.textContent = 'Copied.';
   } catch {
+    if (copiedRun !== run) return;
     output.focus();
     output.select();
     feedback.textContent = 'Result selected. Use your device’s copy command.';
