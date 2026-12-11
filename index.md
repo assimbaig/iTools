@@ -8,6 +8,8 @@ Find 1,332 free tools across 21 categories, with no account required. Use the [s
 - [Currency & Units](https://itools.live/converters.html) — Daily reference exchange rates and measurement conversions.
 - [Everyday & Work](https://itools.live/everyday.html) — Text, data, business, budgeting and planning tools.
 
+[Arabic calculators](https://itools.live/ar/) · [Urdu calculators](https://itools.live/ur/)
+
 ## Construction tools
 
 - [Construction BOQ Builder](https://itools.live/boq.html)

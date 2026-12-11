@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة كميات القاعدة الخرسانية | iTools</title>
+<meta name="description" content="احسب الحفر والخرسانة ووزن حديد التسليح لقاعدة مستطيلة، ثم أضف الكميات إلى جدول الكميات.">
+<link rel="canonical" href="https://itools.live/ar/tools/footing-estimate.html">
+<link rel="alternate" hreflang="en" href="https://itools.live/tools/footing-estimate.html">
+<link rel="alternate" hreflang="ar" href="https://itools.live/ar/tools/footing-estimate.html">
+<link rel="alternate" hreflang="ur" href="https://itools.live/ur/tools/footing-estimate.html">
+<link rel="alternate" hreflang="x-default" href="https://itools.live/tools/footing-estimate.html">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/localized.css">
+<link rel="icon" href="/itools-icon.svg">
+<script defer src="/tools.js"></script>
+<script defer src="/expansion.js"></script>
+<script defer src="/guide-model.js"></script>
+<script defer src="/localized-number.js"></script>
+<script defer src="/localized-page.js"></script>
+</head>
+<body>
+<a href="#main" class="locale-skip">انتقل إلى المحتوى</a>
+<header class="site-header"><div class="wrap locale-header">
+<a class="logo" href="/ar/" aria-label="أدوات iTools بالعربية"><img src="/itools-logo.svg" width="180" height="61" alt="iTools"></a>
+<nav class="language-links" aria-label="اختر اللغة"><a lang="en" hreflang="en" href="/tools/footing-estimate.html">English</a><a lang="ar" hreflang="ar" href="/ar/tools/footing-estimate.html" aria-current="page">العربية</a><a lang="ur" hreflang="ur" href="/ur/tools/footing-estimate.html">اردو</a></nav>
+</div></header>
+<main class="wrap local-page" id="main">
+
+<nav class="local-crumb"><a href="/ar/">أدوات iTools بالعربية</a></nav>
+<h1>حاسبة كميات القاعدة الخرسانية</h1><p>احسب الحفر والخرسانة ووزن حديد التسليح لقاعدة مستطيلة، ثم أضف الكميات إلى جدول الكميات.</p>
+<div class="local-workspace">
+<section class="local-panel"><h2>المدخلات</h2>
+
+<div class="local-fields"><label><span>الطول</span><span class="local-input"><input dir="ltr" type="text" inputmode="decimal" maxlength="32" value="4" required><span>م</span></span></label>
+<label><span>العرض</span><span class="local-input"><input dir="ltr" type="text" inputmode="decimal" maxlength="32" value="3" required><span>م</span></span></label>
+<label><span>عمق الحفر</span><span class="local-input"><input dir="ltr" type="text" inputmode="decimal" maxlength="32" value="1.5" required><span>م</span></span></label>
+<label><span>سماكة الخرسانة</span><span class="local-input"><input dir="ltr" type="text" inputmode="decimal" maxlength="32" value="200" required><span>مم</span></span></label>
+<label><span>قطر السيخ</span><span class="local-input"><input dir="ltr" type="text" inputmode="decimal" maxlength="32" value="12" required><span>مم</span></span></label>
+<label><span>طول السيخ الواحد</span><span class="local-input"><input dir="ltr" type="text" inputmode="decimal" maxlength="32" value="8" required><span>م</span></span></label>
+<label><span>عدد الأسياخ</span><span class="local-input"><input dir="ltr" type="text" inputmode="numeric" maxlength="32" value="10" required><span>عدد</span></span></label></div>
+<div class="local-actions"><button id="localized-example" type="button">تحميل المثال</button></div>
+</section>
+<section class="local-panel local-results"><h2>النتائج</h2>
+<ul id="localized-results" aria-live="polite"></ul>
+<p id="localized-status" role="status"></p>
+<a class="local-primary" id="localized-boq" hidden>إضافة الكميات إلى جدول الكميات</a><small>يفتح جدول الكميات بالإنجليزية. أدخل أسعارك واختر العملة المناسبة للمشروع.</small>
+</section></div>
+
+<section class="local-panel local-method"><h2>طريقة الحساب</h2><p>حجم الحفر = الطول × العرض × العمق. حجم الخرسانة = الطول × العرض × السماكة بالمتر. وزن الحديد يعتمد على مساحة المقطع وطول وعدد الأسياخ، بكثافة ٧٨٥٠ كغ/م³. أدخل أطوال الأسياخ من جدول التسليح. يجب ألا تتجاوز سماكة الخرسانة عمق الحفر.</p><h2>مثال محسوب</h2><p>لقاعدة ٤ × ٣ م بعمق حفر ١٫٥ م وسماكة خرسانة ٢٠٠ مم، يكون الحفر ١٨ م³ والخرسانة ٢٫٤ م³. وزن ١٠ أسياخ قطرها ١٢ مم وطول كل منها ٨ م يساوي نحو ٧١٫٠٢٥ كغ.</p><small>النتائج تقديرية وتعتمد على المدخلات.</small></section>
+<script type="application/json" id="localized-config">{"id":"footing-estimate","locale":"ar-SA","values":[4,3,1.5,200,12,8,10],"resultUnits":["m³","m³","kg"],"labels":["حجم الحفر","حجم الخرسانة","وزن حديد التسليح"],"units":{"m":"م","mm":"مم","m³":"م³","kg":"كغ","qty":"عدد","kWp":"كيلوواط ذروة","W":"واط","%":"٪","months":"شهر"},"missing":"تحقق من الأرقام وأكمل جميع المدخلات.","invalid":"القيم لا تتوافق مع شروط الحساب. راجع الأبعاد والنطاق المذكور أدناه.","noFit":"لا يوجد لوح يناسب المساحة والأبعاد المدخلة.","scheduleCols":["الشهر","الدفعة","أصل القرض","الفائدة","الرصيد المتبقي"]}</script>
+</main>
+<footer class="wrap locale-footer"><span>iTools · من منتجات iSurvix</span><a href="/sitemap.html">خريطة الموقع</a><a href="/privacy.html">الخصوصية (بالإنجليزية)</a></footer>
+</body></html>
