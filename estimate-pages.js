@@ -8,22 +8,33 @@
   const empty = document.querySelector('#estimate-empty');
   const feedback = document.querySelector('#estimate-feedback');
   const copy = document.querySelector('#estimate-copy');
+  const send = document.querySelector('#estimate-send');
 
   function clear() {
     empty.hidden = false;
     output.hidden = true;
     output.value = '';
     copy.hidden = true;
+    send.hidden = true;
+    send.removeAttribute('href');
     feedback.textContent = '';
   }
 
   function calculate() {
     clear();
     try {
-      output.value = tool.calculate(...fields.map(field => field.valueAsNumber));
+      const values = fields.map(field => field.valueAsNumber);
+      output.value = tool.calculate(...values);
       output.hidden = false;
       empty.hidden = true;
       copy.hidden = false;
+      const href = boqHandoff.href(tool.slug,values);
+      if (href) {
+        send.href = href;
+        send.hidden = false;
+      } else {
+        feedback.textContent = 'Enter a positive quantity to send a line to the BOQ.';
+      }
     } catch (error) {
       feedback.textContent = error.message;
     }

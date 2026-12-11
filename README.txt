@@ -10,6 +10,7 @@ Production files
   boq.html
   boq.css
   boq.js
+  boq-handoff.js
   style.css
   home-layout.css
   tool-layout.css
@@ -95,3 +96,8 @@ Run node verify-webmcp.cjs to check the WebMCP adapters with simulated browser
 APIs. For native verification use a compatible Chromium with WebMCP enabled.
 A browser without WebMCP support will continue to show the interactive site,
 with no WebMCP tools registered.
+
+Send to BOQ transfers dimensions from the three standalone calculators. Enter
+a unit rate in the worksheet to price each imported line. Worksheet edits are
+kept in session storage where available, so you can use the linked calculators
+in the same tab and return to the draft. No estimate data is sent to a server.

@@ -8,8 +8,9 @@
 <link rel="canonical" href="https://itools.live/boq.html">
 <link rel="icon" href="./itools-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css?v=agent-1">
-<link rel="stylesheet" href="./boq.css?v=mobile-1">
-<script defer src="./boq.js"></script>
+<link rel="stylesheet" href="./boq.css?v=handoff-1">
+<script defer src="./boq-handoff.js?v=1"></script>
+<script defer src="./boq.js?v=handoff-1"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,6 +49,12 @@
   </section>
   <div class="boq-layout">
     <section class="boq-editor" aria-label="BOQ worksheet">
+      <p class="boq-calculator-links">Use a calculator:
+        <a href="/tools/excavation-volume.html">Excavation</a>
+        <a href="/tools/concrete-volume.html">Concrete</a>
+        <a href="/tools/rebar-weight.html">Rebar</a>
+      </p>
+      <p id="boq-import-status" role="status"></p>
       <div class="boq-meta">
         <label>Project name<input id="project" maxlength="100" placeholder="e.g. Foundation works"></label>
         <label><span id="currency-label">Currency</span><select id="currency" aria-labelledby="currency-label"><option>SAR</option><option>PKR</option><option>AED</option><option>USD</option><option>EUR</option><option>GBP</option><option>QAR</option><option>OMR</option><option>KWD</option><option>BHD</option><option>INR</option></select></label>

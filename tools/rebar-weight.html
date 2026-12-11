@@ -8,9 +8,10 @@
 <link rel="canonical" href="https://itools.live/tools/rebar-weight.html">
 <link rel="icon" href="/itools-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=ticker-1">
-<link rel="stylesheet" href="/estimate-pages.css?v=1">
+<link rel="stylesheet" href="/estimate-pages.css?v=2">
 <script defer src="/tools.js?v=mobile-1"></script>
-<script defer src="/estimate-pages.js?v=1"></script>
+<script defer src="/boq-handoff.js?v=1"></script>
+<script defer src="/estimate-pages.js?v=2"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -56,7 +57,10 @@
       <p id="estimate-empty">Enter your measurements, or load the worked example.</p>
       <output id="estimate-value" form="estimate-form" hidden></output>
       <p id="estimate-feedback" role="status"></p>
-      <button type="button" id="estimate-copy" hidden>Copy result</button>
+      <div class="estimate-output-actions">
+        <a id="estimate-send" class="primary estimate-send" hidden>Send to BOQ</a>
+        <button type="button" id="estimate-copy" hidden>Copy result</button>
+      </div>
     </section>
   </div>
   <div class="estimate-notes">
@@ -70,7 +74,7 @@
   </div>
   <section class="estimate-related" aria-labelledby="estimate-related-title">
     <h2 id="estimate-related-title">Continue your estimate</h2>
-    <p>Use the <a href="/boq.html">Construction BOQ Builder</a> to enter project quantities and rates, then export an Excel workbook or PDF.</p>
+    <p>Use the <a href="/boq.html">Construction BOQ Builder</a> to price your estimate and export an Excel workbook or PDF. Use Send to BOQ to carry the calculator inputs into the worksheet.</p>
     <nav aria-label="Related construction calculators">
       <a href="/tools/concrete-volume.html">Concrete Volume Calculator</a>
       <a href="/tools/excavation-volume.html">Excavation Volume Calculator</a>

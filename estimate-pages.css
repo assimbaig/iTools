@@ -23,3 +23,8 @@
 .estimate-related {margin-top:1.25rem}
 .estimate-related nav {display:flex;flex-wrap:wrap;gap:.6rem 1.15rem;margin-top:.55rem}
 @media (max-width:720px) {.estimate-grid,.estimate-notes {grid-template-columns:minmax(0,1fr)}}
+
+.estimate-output-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.7rem}
+.estimate-output-actions:has(>[hidden]+[hidden]) {margin-top:0}
+.estimate-output-actions #estimate-copy {margin-top:0}
+.estimate-send:not([hidden]) {display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--green);border-radius:.45rem;padding:.52rem .75rem;color:white;text-decoration:none}
