@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly savings target calculator | iTools</title>
+<meta name="description" content="Calculate monthly savings target from your project inputs. Review the method and save your estimate.">
+<link rel="canonical" href="https://itools.live/tools/monthly-savings-target.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/project.css">
+<link rel="stylesheet" href="/finance.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/finance-model.js"></script>
+<script defer src="/finance-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation project-tools finance" data-finance-tool="monthly-savings-target" id="main">
+<nav aria-label="Breadcrumb"><a href="/everyday.html">Everyday and work</a> / Loans and savings</nav>
+<h1>Monthly savings target</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Inputs</h2>
+<label class="currency-select">Currency <select id="project-currency"><option>SAR</option><option>PKR</option><option>AED</option><option>USD</option><option>EUR</option><option>GBP</option><option>QAR</option><option>OMR</option><option>KWD</option><option>BHD</option><option>INR</option></select></label>
+<div class="fields"><label>Target savings<span><input type="number" inputmode="decimal" min="0" step="any" value="50000" required>currency</span></label>
+<label>Starting balance<span><input type="number" inputmode="decimal" min="0" step="any" value="10000" required>currency</span></label>
+<label>Nominal annual interest<span><input type="number" inputmode="decimal" min="0" step="any" value="4" required>%</span></label>
+<label>Months to target<span><input type="number" inputmode="decimal" min="0" step="any" value="60" required>months</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button></div>
+<p id="project-status" role="status"></p>
+</section>
+<div class="right">
+<section class="summary"><h2>Results</h2><ul id="results" aria-live="polite"></ul></section>
+
+<div class="row actions"><button type="button" id="project-csv" disabled>Export CSV</button><button type="button" id="project-print" disabled>Print or save as PDF</button></div>
+</div></div>
+
+<section class="card rules"><h2>Calculation method</h2><p>Project the starting balance at a constant monthly rate. Divide the remaining future-value gap by the growth factor of equal month-end deposits. A zero result means the projected starting balance already covers the target.</p>
+
+
+<h2>Worked example</h2><p>Target savings 50,000 SAR · Starting balance 10,000 SAR · Nominal annual interest 4 % · Months to target 60 months</p><p><strong>Projected starting balance at target date 12,209.9659 SAR · Monthly deposits needed 569.9942 SAR</strong></p>
+<p><a href="/tools/loan-amortization.html">Fixed-rate loan amortization</a> · <a href="/tools/simple-interest-term.html">Simple interest for a fixed term</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>
