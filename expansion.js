@@ -227,3 +227,13 @@ catalog.push({
   help:'Measure excavation, concrete and rebar, price each item, and export the estimate.',
   href:'./boq.html'
 });
+
+// Multi-item takeoffs use the same metric dimensions as the BOQ editor.
+section('Construction estimates','Material quantities');
+for (const [name,labels,calculate] of [
+  ['Slab concrete','Length (m)|Width (m)|Thickness (mm)|Slabs',(l,w,t,n)=>positive(l)*positive(w)*positive(t)/1000*positive(integer(n))],
+  ['Beam concrete','Length (m)|Width (mm)|Depth (mm)|Beams',(l,w,h,n)=>positive(l)*positive(w)*positive(h)/1e6*positive(integer(n))],
+  ['Column concrete','Height (m)|Width (mm)|Depth (mm)|Columns',(l,w,h,n)=>positive(l)*positive(w)*positive(h)/1e6*positive(integer(n))]
+]) addCalculator(name,labels,calculate,'Gross volume in m³ for identical rectangular members.');
+catalog.push({name:'Footing estimate',slug:'footing-estimate',category:parentCategory,subcategory,
+  href:'/tools/footing-estimate.html',fields:[],help:'Excavation, concrete and reinforcing steel in one BOQ.'});

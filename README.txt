@@ -1,12 +1,26 @@
 iTools — Free online tools
 
-The directory includes 1,187 free tools across 21 main categories, including
+The directory includes 1,191 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
 conversions, 16 document/image/OCR tools and a daily-updated currency converter.
 The homepage introduces five tool collections and searches the dedicated directory.
 The directory shows main categories, subcategories and results side by side on desktop.
 
+Stage 2
+  Edit guide-data.js, then run node build-guides.cjs to rebuild guide pages,
+  directory routes, BOQ mappings, engineering links and both sitemaps.
+  Run node verify-guides.cjs and the existing verify*.cjs tests.
+  Change lastmod on substantive edits only. Keep the sponsor slot hidden until
+  a separate advertising and consent rollout is approved.
+
 Production files
+  ads.txt
+  guide-links.js
+  guide-model.js
+  guides.js
+  guides.css
+  takeoff.js
+  All 34 generated tools/*.html pages listed in guide-routes.json
   index.html
   directory.html
   engineering.html

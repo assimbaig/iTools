@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const source = ['tools.js','expansion.js','documents.js','currency.js','keypad.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
 const {catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion} = vm.runInNewContext(source+'\ncatalog.push(...documentTools.values());\n({catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion})',{Blob,TextEncoder,TextDecoder,atob,btoa});
 const units = expandedCalculators.filter(tool=>tool.conversion);
-assert.equal(catalog.length,1187);
+assert.equal(catalog.length,1191);
 assert.equal(new Set(catalog.map(tool=>tool.slug)).size,catalog.length);
 assert.equal(units.length,960);
 assert.equal(new Set(units.map(tool=>tool.subcategory)).size,20);
