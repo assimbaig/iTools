@@ -198,6 +198,18 @@ function loadDraft(replace = false) {
 }
 
 function receiveCalculatorLine() {
+  if(location.hash==='#finishes'){
+    history.replaceState(history.state,'',location.pathname+location.search);
+    try{
+      const payload=JSON.parse(sessionStorage.getItem('itools.finishes.pending'));
+      sessionStorage.removeItem('itools.finishes.pending');
+      const lines=finishes.boq(payload);
+      if(!lines.length)throw Error('No quantities to transfer.');
+      lines.forEach(insertLine);
+      importStatus.textContent=lines.length+' masonry or finish item(s) added. Enter unit rates in the project currency.';
+    }catch{importStatus.textContent='Could not import quantities. Return to the calculator and try again.';}
+    return;
+  }
   if(location.hash==='#reinforcement'){
     history.replaceState(history.state,'',location.pathname+location.search);
     try{

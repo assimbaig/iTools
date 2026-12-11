@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile grout estimate calculator | iTools</title>
+<meta name="description" content="Estimate tile grout estimate using metric measurements. Review the method and transfer order quantities into a priced BOQ.">
+<link rel="canonical" href="https://itools.live/tools/tile-grout-estimate.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/finishes.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/finishes-model.js"></script>
+<script defer src="/finishes-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation finishes" data-finishes="tile-grout-estimate" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Finishes and interiors</nav>
+<h1>Tile grout estimate</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Tiled area<span><input type="number" inputmode="decimal" min="0" step="any" value="28" required>m²</span></label>
+<label>Tile face length<span><input type="number" inputmode="decimal" min="0" step="any" value="600" required>mm</span></label>
+<label>Tile face width<span><input type="number" inputmode="decimal" min="0" step="any" value="300" required>mm</span></label>
+<label>Joint width<span><input type="number" inputmode="decimal" min="0" step="any" value="3" required>mm</span></label>
+<label>Filled depth<span><input type="number" inputmode="decimal" min="0" step="any" value="8" required>mm</span></label>
+<label>Mixed grout density<span><input type="number" inputmode="decimal" min="0" step="any" value="1.7" required>kg/L</span></label>
+<label>Pack mass<span><input type="number" inputmode="decimal" min="0" step="any" value="5" required>kg</span></label>
+<label>Order allowance<span><input type="number" inputmode="decimal" min="0" step="any" value="10" required>%</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="finish-status" role="status"></p>
+<small>Transfer quantities for pricing and Excel or PDF export.</small>
+</section>
+<div class="right">
+<section class="card model"><h2>Measurement sketch</h2><svg id="finish-drawing" viewBox="0 0 440 200" role="img" aria-label="Tile grout estimate schematic"></svg><small>Schematic · see inputs for deductions and allowances.</small></section>
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Estimate the repeating joint fraction by subtracting tile face area from the full tile-and-joint module. Use filled depth and the manufacturer’s mixed-density estimate to convert joint volume into mass.</p>
+<h2>Worked example</h2><p>Tiled area 28 m² · Tile face length 600 mm · Tile face width 300 mm · Joint width 3 mm · Filled depth 8 mm · Mixed grout density 1.7 kg/L · Pack mass 5 kg · Order allowance 10 %</p><p><strong>Grout mass required 6.211 kg · Grout packs 2 packs</strong></p>
+<p><a href="/tools/room-finishes.html">Room finishes takeoff</a> · <a href="/tools/floor-screed-order.html">Screed volume and bags</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

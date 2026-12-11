@@ -284,4 +284,31 @@ catalog.push({"slug":"concrete-mix-quantities","name":"Concrete from approved mi
 catalog.push({"slug":"concrete-pour-duration","name":"Concrete pour duration","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-pour-duration.html","fields":[]});
 catalog.push({"slug":"concrete-sampling-plan","name":"Concrete sample count","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-sampling-plan.html","fields":[]});
 // end reinforcement catalog
+// finishes catalog
+catalog.push({"slug":"room-finishes","name":"Room finishes takeoff","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/room-finishes.html","fields":[]});
+catalog.push({"slug":"masonry-block-order","name":"Concrete block order","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/masonry-block-order.html","fields":[]});
+catalog.push({"slug":"double-leaf-wall","name":"Double-leaf wall quantity","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/double-leaf-wall.html","fields":[]});
+catalog.push({"slug":"block-cell-grout","name":"Block cell grout","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/block-cell-grout.html","fields":[]});
+catalog.push({"slug":"masonry-mortar-volume","name":"Masonry mortar volume","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/masonry-mortar-volume.html","fields":[]});
+catalog.push({"slug":"thin-bed-adhesive","name":"Thin-bed block adhesive","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/thin-bed-adhesive.html","fields":[]});
+catalog.push({"slug":"wall-ties-count","name":"Wall ties quantity","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/wall-ties-count.html","fields":[]});
+catalog.push({"slug":"gable-masonry","name":"Gable masonry area","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/gable-masonry.html","fields":[]});
+catalog.push({"slug":"render-material","name":"Render mortar order","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/render-material.html","fields":[]});
+catalog.push({"slug":"pointing-mortar","name":"Repointing mortar","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/pointing-mortar.html","fields":[]});
+catalog.push({"slug":"floor-screed-order","name":"Screed volume and bags","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/floor-screed-order.html","fields":[]});
+catalog.push({"slug":"self-leveling-compound","name":"Self-leveling compound","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/self-leveling-compound.html","fields":[]});
+catalog.push({"slug":"tile-adhesive-bags","name":"Tile adhesive bags","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/tile-adhesive-bags.html","fields":[]});
+catalog.push({"slug":"tile-grout-estimate","name":"Tile grout estimate","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/tile-grout-estimate.html","fields":[]});
+catalog.push({"slug":"tile-trim-stock","name":"Tile trim stock lengths","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/tile-trim-stock.html","fields":[]});
+catalog.push({"slug":"paint-pack-planner","name":"Paint pack planner","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/paint-pack-planner.html","fields":[]});
+catalog.push({"slug":"primer-coverage-packs","name":"Primer coverage packs","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/primer-coverage-packs.html","fields":[]});
+catalog.push({"slug":"wallpaper-roll-count","name":"Wallpaper rolls from drops","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/wallpaper-roll-count.html","fields":[]});
+catalog.push({"slug":"skirting-stock-lengths","name":"Skirting stock lengths","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/skirting-stock-lengths.html","fields":[]});
+catalog.push({"slug":"drywall-sheet-order","name":"Drywall sheet order","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/drywall-sheet-order.html","fields":[]});
+catalog.push({"slug":"ceiling-panel-order","name":"Ceiling panel order","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/ceiling-panel-order.html","fields":[]});
+catalog.push({"slug":"partition-stud-count","name":"Partition studs and tracks","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/partition-stud-count.html","fields":[]});
+catalog.push({"slug":"waterproofing-membrane-rolls","name":"Waterproofing membrane rolls","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/waterproofing-membrane-rolls.html","fields":[]});
+catalog.push({"slug":"joint-sealant-cartridges","name":"Joint sealant cartridges","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/joint-sealant-cartridges.html","fields":[]});
+catalog.push({"slug":"cabinet-panel-takeoff","name":"Cabinet panel takeoff","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/cabinet-panel-takeoff.html","fields":[]});
+// end finishes catalog
 // end of expansion
