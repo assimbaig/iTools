@@ -145,3 +145,17 @@ button:disabled {opacity:.53;cursor:default}
 .site-guide a,.info-page a {color:var(--green);font-weight:700}
 .info-page {max-width:75ch;padding:2rem 0}
 .info-page h2 {margin-top:1.5rem;font-size:1.15rem}
+
+.home-ticker {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.45rem 1rem;margin-top:1rem;padding:.35rem .65rem .35rem .85rem;background:#eaf3eb;border:1px solid #cddfd1;border-radius:.7rem;color:var(--ink);font-size:.88rem}
+.home-ticker h2 {font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--green);white-space:nowrap}
+.ticker-tips {margin:0;padding:0;list-style:none;line-height:1.35}
+.ticker-tips a {color:var(--green);font-weight:700;text-underline-offset:.18em}
+.ticker-actions:not([hidden]) {display:flex;gap:.3rem}
+.ticker-actions button {min-height:44px;min-width:54px;padding:.25rem .55rem;font-size:.8rem;font-weight:700;color:var(--green)}
+.ticker-actions button:hover {border-color:var(--green)}
+.home-ticker :focus-visible {outline:2px solid var(--green);outline-offset:3px}
+@media (max-width:540px) {
+  .home-ticker {grid-template-columns:minmax(0,1fr) auto;gap:.15rem .65rem;padding:.4rem .65rem}
+  .ticker-tips {grid-column:1/-1;grid-row:2;min-height:2.7em;padding-bottom:.15rem}
+  .ticker-actions {grid-column:2;grid-row:1}
+}

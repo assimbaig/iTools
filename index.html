@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://itools.live/">
 <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown homepage">
 <link rel="icon" href="./itools-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=agent-1">
+<link rel="stylesheet" href="./style.css?v=ticker-1">
 <script defer src="./tools.js?v=mobile-1"></script>
 <script defer src="./expansion.js?v=mobile-1"></script>
 <script defer src="./documents.js"></script>
@@ -18,6 +18,7 @@
 <script defer src="./visuals.js"></script>
 <script defer src="./webmcp.js?v=agent-2"></script>
 <script defer src="./app.js?v=mobile-1"></script>
+<script defer src="./ticker.js?v=1"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,6 +82,19 @@
   </div>
 </header>
 <main class="wrap" id="main">
+  <section class="home-ticker" aria-labelledby="ticker-heading">
+    <h2 id="ticker-heading">Tool tips</h2>
+    <ul class="ticker-tips" id="ticker-tips" aria-live="off">
+      <li><a href="./boq.html">Build a construction BOQ</a> and export it to Excel or PDF.</li>
+      <li hidden><a href="#live-currency-converter">Check currency rates</a> using daily reference data. Provider fees are excluded.</li>
+      <li hidden><a href="#scanned-pdf-to-text-ocr">Extract text from a scanned PDF</a> with browser-based OCR.</li>
+      <li hidden><a href="#merge-pdf-files">Merge PDF files</a> in the order you select them.</li>
+    </ul>
+    <div class="ticker-actions" hidden>
+      <button type="button" data-ticker-toggle aria-controls="ticker-tips">Pause</button>
+      <button type="button" data-ticker-next aria-label="Next tip" aria-controls="ticker-tips">Next</button>
+    </div>
+  </section>
   <section class="workbench-title">
     <div><h1>Tool library</h1><p>Calculators, engineering tools, document converters, and OCR. Free to use.</p></div>
     <div class="search-box"><label for="search">Search tools</label><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" enterkeyhint="search" placeholder="Search by tool or task"></div>

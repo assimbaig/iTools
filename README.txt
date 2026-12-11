@@ -29,6 +29,7 @@ Production files
   llms.txt
   index.md
   webmcp.js
+  ticker.js
   .htaccess
   representation.php
   mcp.php
