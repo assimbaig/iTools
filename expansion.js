@@ -323,4 +323,36 @@ catalog.push({"slug":"culvert-barrel-units","name":"Precast culvert barrel units
 catalog.push({"slug":"road-marking-paint","name":"Road marking paint","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/road-marking-paint.html","fields":[]});
 catalog.push({"slug":"guardrail-layout-quantity","name":"Guardrail rail and posts","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/guardrail-layout-quantity.html","fields":[]});
 // end roads catalog
+// services catalog
+catalog.push({"slug":"single-phase-current","name":"Single-phase load current","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/single-phase-current.html","fields":[]});
+catalog.push({"slug":"three-phase-current","name":"Balanced three-phase load current","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/three-phase-current.html","fields":[]});
+catalog.push({"slug":"dc-cable-drop","name":"DC two-wire voltage drop","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/dc-cable-drop.html","fields":[]});
+catalog.push({"slug":"balanced-three-phase-demand","name":"Balanced three-phase demand estimate","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/balanced-three-phase-demand.html","fields":[]});
+catalog.push({"slug":"motor-input-energy","name":"Motor input energy","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/motor-input-energy.html","fields":[]});
+catalog.push({"slug":"battery-load-runtime","name":"Battery runtime from usable capacity","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/battery-load-runtime.html","fields":[]});
+catalog.push({"slug":"electrical-cable-order","name":"Cable run order length","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/electrical-cable-order.html","fields":[]});
+catalog.push({"slug":"tray-support-count","name":"Cable tray supports","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/tray-support-count.html","fields":[]});
+catalog.push({"slug":"conduit-stock-lengths","name":"Conduit stock lengths","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/conduit-stock-lengths.html","fields":[]});
+catalog.push({"slug":"lighting-fixture-quantity","name":"Lighting fixture quantity","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/lighting-fixture-quantity.html","fields":[]});
+catalog.push({"slug":"duct-air-velocity","name":"Rectangular duct air velocity","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/duct-air-velocity.html","fields":[]});
+catalog.push({"slug":"rectangular-duct-wrap","name":"Rectangular duct insulation wrap","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/rectangular-duct-wrap.html","fields":[]});
+catalog.push({"slug":"pipe-insulation-jacket","name":"Pipe insulation jacket","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/pipe-insulation-jacket.html","fields":[]});
+catalog.push({"slug":"full-pipe-water-volume","name":"Full pipe water volume","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/full-pipe-water-volume.html","fields":[]});
+catalog.push({"slug":"pump-input-energy","name":"Pump input energy","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/pump-input-energy.html","fields":[]});
+catalog.push({"slug":"water-heating-runtime","name":"Water heating runtime","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/water-heating-runtime.html","fields":[]});
+catalog.push({"slug":"water-tank-fill-time","name":"Tank fill time with draw-off","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/water-tank-fill-time.html","fields":[]});
+catalog.push({"slug":"chilled-water-flow","name":"Chilled-water flow estimate","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/chilled-water-flow.html","fields":[]});
+catalog.push({"slug":"hydronic-expansion-volume","name":"Hydronic fluid expansion volume","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/hydronic-expansion-volume.html","fields":[]});
+catalog.push({"slug":"pipe-hanger-count","name":"Pipe hanger quantity","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/pipe-hanger-count.html","fields":[]});
+catalog.push({"slug":"solar-roof-fit","name":"Solar roof fit and module count","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-roof-fit.html","fields":[]});
+catalog.push({"slug":"solar-target-module-count","name":"Solar modules for target capacity","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-target-module-count.html","fields":[]});
+catalog.push({"slug":"solar-yield-estimate","name":"Solar energy yield estimate","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-yield-estimate.html","fields":[]});
+catalog.push({"slug":"solar-dc-ac-ratio","name":"Solar DC to AC ratio","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-dc-ac-ratio.html","fields":[]});
+catalog.push({"slug":"solar-self-consumption","name":"Solar self-consumption balance","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-self-consumption.html","fields":[]});
+catalog.push({"slug":"solar-energy-value","name":"Solar energy value estimate","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-energy-value.html","fields":[]});
+catalog.push({"slug":"solar-simple-payback","name":"Solar simple payback","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-simple-payback.html","fields":[]});
+catalog.push({"slug":"solar-battery-autonomy","name":"Solar battery autonomy estimate","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-battery-autonomy.html","fields":[]});
+catalog.push({"slug":"solar-array-rail-order","name":"Solar mounting rail order","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-array-rail-order.html","fields":[]});
+catalog.push({"slug":"solar-module-clamp-order","name":"Solar module clamp count","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-module-clamp-order.html","fields":[]});
+// end services catalog
 // end of expansion

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar simple payback calculator | iTools</title>
+<meta name="description" content="Estimate solar simple payback using metric measurements. Review the method and transfer order quantities into a priced BOQ.">
+<link rel="canonical" href="https://itools.live/tools/solar-simple-payback.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/finishes.css">
+<link rel="stylesheet" href="/services.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/services-model.js"></script>
+<script defer src="/services-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation finishes services" data-services="solar-simple-payback" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Solar estimation</nav>
+<h1>Solar simple payback</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Installed cost<span><input type="number" inputmode="decimal" min="0" step="any" value="48000" required>currency</span></label>
+<label>Annual electricity value<span><input type="number" inputmode="decimal" min="0" step="any" value="7900" required>currency/yr</span></label>
+<label>Annual operating costs<span><input type="number" inputmode="decimal" min="0" step="any" value="600" required>currency/yr</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button></div>
+<p id="service-status" role="status"></p>
+
+</section>
+<div class="right">
+
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Divide installed cost by annual electricity value less annual operating costs. This is a constant annual value estimate with no financing or discounting.</p>
+<h2>Worked example</h2><p>Installed cost 48,000 currency · Annual electricity value 7,900 currency/yr · Annual operating costs 600 currency/yr</p><p><strong>Estimated annual net value 7,300 currency/yr · Simple payback 6.575 years</strong></p>
+<p><a href="/tools/solar-roof-fit.html">Solar roof fit and module count</a> · <a href="/tools/solar-target-module-count.html">Solar modules for target capacity</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

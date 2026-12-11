@@ -198,6 +198,18 @@ function loadDraft(replace = false) {
 }
 
 function receiveCalculatorLine() {
+  if(location.hash==='#services'){
+    history.replaceState(history.state,'',location.pathname+location.search);
+    try{
+      const payload=JSON.parse(sessionStorage.getItem('itools.services.pending'));
+      sessionStorage.removeItem('itools.services.pending');
+      const lines=services.boq(payload);
+      if(!lines.length)throw Error('No quantities to transfer.');
+      lines.forEach(insertLine);
+      importStatus.textContent=lines.length+' electrical, mechanical or solar item(s) added. Enter unit rates in the project currency.';
+    }catch{importStatus.textContent='Could not import quantities. Return to the calculator and try again.';}
+    return;
+  }
   if(location.hash==='#roads'){
     history.replaceState(history.state,'',location.pathname+location.search);
     try{

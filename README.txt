@@ -1,6 +1,6 @@
 iTools — Free online tools
 
-The directory includes 1,266 free tools across 21 main categories, including
+The directory includes 1,296 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
 conversions, 16 document/image/OCR tools and a daily-updated currency converter.
 The homepage introduces five tool collections and searches the dedicated directory.
@@ -29,7 +29,15 @@ Roads and infrastructure
   Run node build-roads.cjs after modifying roads-model.js.
   Run node verify-roads.cjs for quantity and transfer checks.
 
+Electrical, mechanical and solar estimates
+  Run node build-services.cjs after modifying services-model.js.
+  Run node verify-services.cjs for example, validation and transfer checks.
+
 Production files
+  services-model.js
+  services-page.js
+  services.css
+  New tools pages listed in services-routes.json
   roads-model.js
   roads-page.js
   roads.css
