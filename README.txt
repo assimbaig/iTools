@@ -1,6 +1,6 @@
 iTools — Free online tools
 
-The directory includes 1,192 free tools across 21 main categories, including
+The directory includes 1,206 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
 conversions, 16 document/image/OCR tools and a daily-updated currency converter.
 The homepage introduces five tool collections and searches the dedicated directory.
@@ -13,7 +13,16 @@ Stage 2
   Change lastmod on substantive edits only. Keep the sponsor slot hidden until
   a separate advertising and consent rollout is approved.
 
+Foundation and earthwork
+  Run node build-foundation.cjs after modifying foundation-model.js.
+  Run node verify-foundation.cjs to verify examples and BOQ transfers.
+
 Production files
+  foundation-model.js
+  foundation-page.js
+  foundation-view.js
+  foundation.css
+  New tools pages listed in foundation-routes.json
   tools/isolated-footing.html
   isolated.js
   isolated-model.js

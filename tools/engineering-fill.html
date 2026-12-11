@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering fill calculator | iTools</title>
+<meta name="description" content="Estimate quantities for engineering fill. Adjust metric dimensions, view the result and transfer quantities to your BOQ.">
+<link rel="canonical" href="https://itools.live/tools/engineering-fill.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/foundation-model.js"></script>
+<script defer src="/foundation-view.js"></script>
+<script defer src="/foundation-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation" data-foundation="engineering-fill" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Foundation and earthwork</nav>
+<h1>Engineering fill</h1>
+<p>Estimate quantities for engineering fill. Adjust metric dimensions, view the result and transfer quantities to your BOQ.</p>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2>
+<div class="fields"><label>Length<span><input type="number" inputmode="decimal" min="0" step="any" value="15" required>m</span></label>
+<label>Width<span><input type="number" inputmode="decimal" min="0" step="any" value="8" required>m</span></label>
+<label>Total compacted thickness<span><input type="number" inputmode="decimal" min="0" step="any" value="0.9" required>m</span></label>
+<label>Maximum compacted lift<span><input type="number" inputmode="decimal" min="0" step="any" value="0.25" required>m</span></label>
+<label>Loose supply allowance<span><input type="number" inputmode="decimal" min="0" step="any" value="20" required>%</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="foundation-status" role="status"></p>
+<small>Enter unit rates and export Excel or PDF in the BOQ.</small>
+</section>
+<div class="right">
+<section class="card model"><div class="row"><h2>Quantity sketch</h2>
+<div class="view-controls" hidden><button id="switch-view">Show plan</button><button id="rotate">Rotate ↻</button></div></div>
+<svg id="scene" viewBox="0 0 600 278" role="img" aria-label="Engineering fill schematic"></svg>
+<small>Schematic · One element or section is shown.</small>
+</section>
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul>
+
+
+</section></div></div>
+<section class="card rules"><h2>Measurement method</h2>
+<p>Plan area × compacted thickness gives placed volume. Apply the supply allowance for loose volume. Lift count rounds up from thickness ÷ maximum compacted lift.</p><h2>Worked example</h2>
+<p>Length 15 m · Width 8 m · Total compacted thickness 0.9 m · Maximum compacted lift 0.25 m · Loose supply allowance 20 %</p>
+<p><strong>Loose fill supply 129.6 m³ · Compacted fill placement 108 m³ · Compacted lifts 4 lifts</strong></p>
+<p>For quantity and cost estimation. Use geometry and construction assumptions from approved project documents.</p>
+<p><a href="/tools/isolated-footing.html">Isolated footing</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

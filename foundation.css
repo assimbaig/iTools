@@ -1,0 +1,15 @@
+.foundation .right{min-width:0}
+.foundation .model{justify-content:flex-start}
+.foundation .model svg{height:auto;min-height:0;cursor:default}
+.foundation .model small{margin-top:0}
+.foundation #results{padding:0;margin:15px 0;list-style:none}
+.foundation #results li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--border);padding:7px 0}
+.foundation #results strong{white-space:nowrap}
+.foundation .inputs .row{margin-top:14px}
+.foundation .inputs #add{max-width:100%}
+.foundation .view-controls{margin:0;display:flex;gap:6px}
+.foundation .view-controls[hidden],.foundation button[hidden]{display:none}
+.foundation .rules{margin-top:18px}
+.foundation .rules h2{margin-bottom:8px}
+.foundation #foundation-status{margin:6px 0 0}
+.foundation #foundation-status:not(:empty){color:#912910}
