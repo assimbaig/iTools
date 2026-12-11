@@ -355,4 +355,21 @@ catalog.push({"slug":"solar-battery-autonomy","name":"Solar battery autonomy est
 catalog.push({"slug":"solar-array-rail-order","name":"Solar mounting rail order","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-array-rail-order.html","fields":[]});
 catalog.push({"slug":"solar-module-clamp-order","name":"Solar module clamp count","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-module-clamp-order.html","fields":[]});
 // end services catalog
+// project catalog
+catalog.push({"slug":"tender-price-breakdown","name":"Tender price breakdown","category":"Business","subcategory":"Commercial estimating","href":"/tools/tender-price-breakdown.html","fields":[]});
+catalog.push({"slug":"earned-value-status","name":"Earned value status","category":"Project management","subcategory":"Project management","href":"/tools/earned-value-status.html","fields":[]});
+catalog.push({"slug":"earned-value-forecast","name":"Earned value cost forecast","category":"Project management","subcategory":"Project management","href":"/tools/earned-value-forecast.html","fields":[]});
+catalog.push({"slug":"to-complete-performance-index","name":"To-complete performance index","category":"Project management","subcategory":"Project management","href":"/tools/to-complete-performance-index.html","fields":[]});
+catalog.push({"slug":"weighted-physical-progress","name":"Weighted physical progress","category":"Project management","subcategory":"Project management","href":"/tools/weighted-physical-progress.html","fields":[]});
+catalog.push({"slug":"pert-activity-duration","name":"PERT activity duration","category":"Project management","subcategory":"Project management","href":"/tools/pert-activity-duration.html","fields":[]});
+catalog.push({"slug":"parallel-path-duration","name":"Two parallel schedule paths","category":"Project management","subcategory":"Project management","href":"/tools/parallel-path-duration.html","fields":[]});
+catalog.push({"slug":"crew-size-estimate","name":"Crew size from planned output","category":"Project management","subcategory":"Project management","href":"/tools/crew-size-estimate.html","fields":[]});
+catalog.push({"slug":"earned-hours-productivity","name":"Earned hours productivity","category":"Project management","subcategory":"Project management","href":"/tools/earned-hours-productivity.html","fields":[]});
+catalog.push({"slug":"equipment-unit-cost","name":"Equipment cost per installed unit","category":"Business","subcategory":"Commercial estimating","href":"/tools/equipment-unit-cost.html","fields":[]});
+catalog.push({"slug":"progress-payment-certificate","name":"Progress payment certificate","category":"Business","subcategory":"Commercial estimating","href":"/tools/progress-payment-certificate.html","fields":[]});
+catalog.push({"slug":"variation-price-estimate","name":"Variation price estimate","category":"Business","subcategory":"Commercial estimating","href":"/tools/variation-price-estimate.html","fields":[]});
+catalog.push({"slug":"material-reconciliation","name":"Material reconciliation","category":"Business","subcategory":"Commercial estimating","href":"/tools/material-reconciliation.html","fields":[]});
+catalog.push({"slug":"milestone-payment-allocation","name":"Milestone payment allocation","category":"Business","subcategory":"Commercial estimating","href":"/tools/milestone-payment-allocation.html","fields":[]});
+catalog.push({"slug":"indexed-cost-escalation","name":"Indexed cost escalation","category":"Business","subcategory":"Commercial estimating","href":"/tools/indexed-cost-escalation.html","fields":[]});
+// end project catalog
 // end of expansion
