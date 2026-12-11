@@ -12,6 +12,8 @@ Production files
   boq.js
   boq-handoff.js
   style.css
+  palette.css
+  palette.js
   home-layout.css
   tool-layout.css
   estimate-pages.css
