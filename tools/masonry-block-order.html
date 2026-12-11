@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete block order calculator | iTools</title>
+<meta name="description" content="Estimate concrete block order using metric measurements. Review the method and transfer order quantities into a priced BOQ.">
+<link rel="canonical" href="https://itools.live/tools/masonry-block-order.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/finishes.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/finishes-model.js"></script>
+<script defer src="/finishes-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation finishes" data-finishes="masonry-block-order" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Masonry and render</nav>
+<h1>Concrete block order</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Wall length<span><input type="number" inputmode="decimal" min="0" step="any" value="8" required>m</span></label>
+<label>Wall height<span><input type="number" inputmode="decimal" min="0" step="any" value="3" required>m</span></label>
+<label>Opening area<span><input type="number" inputmode="decimal" min="0" step="any" value="3" required>m²</span></label>
+<label>Nominal unit length including joint<span><input type="number" inputmode="decimal" min="0" step="any" value="400" required>mm</span></label>
+<label>Nominal unit height including joint<span><input type="number" inputmode="decimal" min="0" step="any" value="200" required>mm</span></label>
+<label>Block waste<span><input type="number" inputmode="decimal" min="0" step="any" value="5" required>%</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="finish-status" role="status"></p>
+<small>Transfer quantities for pricing and Excel or PDF export.</small>
+</section>
+<div class="right">
+<section class="card model"><h2>Measurement sketch</h2><svg id="finish-drawing" viewBox="0 0 440 200" role="img" aria-label="Concrete block order schematic"></svg><small>Schematic · see inputs for deductions and allowances.</small></section>
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Divide net wall area by the nominal face area including joints. Apply waste and round up for ordering. Use the companion grout, mortar or adhesive calculator when needed.</p>
+<h2>Worked example</h2><p>Wall length 8 m · Wall height 3 m · Opening area 3 m² · Nominal unit length including joint 400 mm · Nominal unit height including joint 200 mm · Block waste 5 %</p><p><strong>Net wall area 21 m² · Concrete blocks to order 276 blocks</strong></p>
+<p><a href="/tools/double-leaf-wall.html">Double-leaf wall quantity</a> · <a href="/tools/block-cell-grout.html">Block cell grout</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

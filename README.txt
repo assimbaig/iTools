@@ -1,6 +1,6 @@
 iTools — Free online tools
 
-The directory includes 1,231 free tools across 21 main categories, including
+The directory includes 1,256 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
 conversions, 16 document/image/OCR tools and a daily-updated currency converter.
 The homepage introduces five tool collections and searches the dedicated directory.
@@ -21,7 +21,15 @@ Reinforcement and concrete
   Run node build-reinforcement.cjs after modifying reinforcement-model.js.
   Run node verify-reinforcement.cjs for quantity, schedule and transfer checks.
 
+Masonry, finishes and interiors
+  Run node build-finishes.cjs after modifying finishes-model.js.
+  Run node verify-finishes.cjs for quantity and transfer checks.
+
 Production files
+  finishes-model.js
+  finishes-page.js
+  finishes.css
+  New tools pages listed in finishes-routes.json
   reinforcement-model.js
   reinforcement-page.js
   reinforcement-view.js
