@@ -2,6 +2,7 @@ const search = document.querySelector('#search');
 const directory = document.querySelector('#directory');
 const directoryHeading = document.querySelector('#directory-title');
 const mobileResults = document.querySelector('#mobile-results');
+const resetDirectory = document.querySelector('#reset-directory');
 
 function showResults() {
   directoryHeading.tabIndex = -1;
@@ -44,6 +45,8 @@ for (const tool of catalog) {
   const group = categoryMap.get(tool.category);
   group.set(tool.subcategory,(group.get(tool.subcategory)||0)+1);
 }
+document.querySelector('#home-tool-count').textContent = catalog.length.toLocaleString();
+document.querySelector('#home-category-count').textContent = categoryMap.size.toLocaleString();
 const priorityCategories = ['Engineering calculators','Documents & OCR','Forex and currency','Everyday math','Unit converters','Construction estimates'];
 const categoryNames = ['All tools',...priorityCategories,...[...categoryMap.keys()].filter(name=>!priorityCategories.includes(name))];
 const categorySymbols = {
@@ -93,10 +96,19 @@ function toolLink(tool) {
   return link;
 }
 
-const featured = document.querySelector('#featured-tools');
-for (const slug of ['construction-boq-builder','standard-calculator','live-currency-converter','scanned-pdf-to-text-ocr']) {
-  featured.append(toolLink(catalog.find(item=>item.slug === slug)));
-}
+const searchAliases = [
+  [/\bsteel (?:bar )?weight\b/g,'rebar weight'],
+  [/\bcombine pdfs?\b/g,'merge pdf'],
+  [/\bunit conversions?\b/g,'unit converters'],
+  [/\bexchange rates?\b/g,'currency converter']
+];
+const searchTerms = value => searchAliases.reduce((query,[pattern,replacement])=>
+  query.replace(pattern,replacement),value.toLowerCase().trim());
+const searchIndex = new Map(catalog.map(tool=>[tool, {
+  name: tool.name.toLowerCase(),
+  text: [tool.name,tool.category,tool.subcategory,tool.help].join(' ').toLowerCase()
+}]));
+document.querySelector('.home-shortcuts').hidden = false;
 
 const subcategories = document.querySelector('#subcategories');
 let expanded = 'Everyday math';
@@ -160,20 +172,28 @@ function renderNavigation() {
 }
 
 function renderDirectory() {
-  const query = search.value.trim().toLowerCase();
-  document.querySelector('#featured').hidden = Boolean(query || selectedSubcategory || selected!=='All tools' || page);
+  const query = searchTerms(search.value);
+  const terms = query ? query.split(/\s+/) : [];
+  const categoryIsFiltered = selected !== 'All tools' || Boolean(selectedSubcategory);
+  resetDirectory.hidden = !query && !categoryIsFiltered;
   renderNavigation();
-  const matches = catalog.filter(({name,category,subcategory,help})=>
-    (query || ((selected==='All tools'||selected===category) && (!selectedSubcategory || selectedSubcategory===subcategory))) &&
-    (!query || query.split(/\s+/).every(term=>(name+' '+category+' '+subcategory+' '+help).toLowerCase().includes(term))));
-  if (query) matches.sort((a,b)=>Number(b.name.toLowerCase().includes(query))-Number(a.name.toLowerCase().includes(query)));
+  const matches = catalog.filter(tool=>query
+    ? terms.every(term=>searchIndex.get(tool).text.includes(term))
+    : (selected==='All tools'||selected===tool.category) && (!selectedSubcategory || selectedSubcategory===tool.subcategory));
+  if (query) {
+    const rank = tool => {
+      const {name} = searchIndex.get(tool);
+      return (name.includes(query) ? 100 : 0) + terms.filter(term=>name.includes(term)).length;
+    };
+    matches.sort((a,b)=>rank(b)-rank(a));
+  }
   directoryHeading.textContent = query?'Search results':selectedSubcategory||selected;
   const count = matches.length.toLocaleString()+' '+(matches.length===1?'tool':'tools');
   document.querySelector('#count').textContent = count;
   mobileResults.textContent = matches.length?'View '+count:'View search results';
   mobileResults.hidden = false;
   directory.replaceChildren();
-  if (!matches.length) directory.append(element('p','No tools match your search.'));
+  if (!matches.length) directory.append(element('p','No matching tools. Try a shorter search, or use Reset filters to return to all tools.','no-tools'));
   const visible = matches.slice(page*pageSize,(page+1)*pageSize);
   const groupName = tool=>selectedSubcategory&&!query?'':query||selected==='All tools'?tool.category:tool.subcategory;
   for (const name of new Set(visible.map(groupName))) {
@@ -350,11 +370,20 @@ dialog.addEventListener('close',()=>{
 });
 document.querySelector('#close').addEventListener('click',()=>dialog.close());
 search.addEventListener('input',()=>{ page = 0; renderDirectory(); });
-search.addEventListener('keydown',event=>{
-  if (event.key==='Enter' && !event.isComposing) {
-    event.preventDefault();
-    showResults();
-  }
+document.querySelector('#home-search').addEventListener('submit',event=>{
+  event.preventDefault();
+  showResults();
+});
+document.querySelectorAll('[data-query]').forEach(button=>button.addEventListener('click',()=>{
+  search.value = button.dataset.query;
+  page = 0;
+  renderDirectory();
+  showResults();
+}));
+resetDirectory.addEventListener('click',()=>{
+  expanded = 'Everyday math';
+  chooseCategory('All tools');
+  showResults();
 });
 addEventListener('hashchange',syncHash);
 form.addEventListener('reset',clearResult);
