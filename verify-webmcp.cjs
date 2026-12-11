@@ -3,9 +3,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const read = name => fs.readFileSync(__dirname + '/' + name, 'utf8');
-const catalogFiles = ['tools.js','expansion.js','document-catalog.js','currency.js','keypad.js'];
+const catalogFiles = ['tools.js','expansion.js','document-catalog.js','currency.js','keypad.js','guide-links.js'];
 const data = catalogFiles.map(read).join('\n');
-const source = read('webmcp.js');
+const source = read('tool-discovery.js')+'\n'+read('webmcp.js');
 
 async function testContext(which, withCatalog = true, failFirst = false) {
   const tools = [];

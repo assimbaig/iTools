@@ -1,0 +1,24 @@
+.finder{max-width:1020px;padding-block:28px 52px}
+.finder nav,.finder small{color:var(--muted);font-size:.9rem}
+.finder a{color:var(--green);font-weight:700}
+.finder h1{font-size:clamp(2rem,5vw,3.45rem);line-height:1.1;letter-spacing:-.04em;margin:13px 0 8px}
+.finder p{margin:0 0 16px}
+.finder-head{background:#dff0e5;border-radius:20px;padding:clamp(18px,4vw,38px);margin:15px 0}
+.finder-form{display:grid;grid-template-columns:minmax(0,1fr) 13rem auto;gap:10px;align-items:end}
+.finder-form label{font-size:.91rem;font-weight:700}
+.finder-form button{background:var(--green);color:white;padding:.69rem .9rem}
+.finder-examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.finder-examples button{color:var(--green);font-size:.86rem;text-align:start}
+.finder-results-head{display:flex;align-items:center;gap:9px;justify-content:space-between}
+.finder #finder-status{font-size:.96rem;margin:0;color:var(--muted)}
+.finder #finder-results{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:12px}
+.finder #finder-results li{background:white;border:1px solid var(--border);border-radius:13px;padding:13px 16px}
+.finder #finder-results h2{font-size:1.15rem;margin:3px 0}
+.finder #finder-results p{font-size:.93rem;color:var(--muted);margin:4px 0 0}
+.finder-category{color:var(--muted);font-size:.8rem}
+@media(max-width:690px){
+ .finder{width:calc(100% - 28px)}
+ .finder-form{grid-template-columns:minmax(0,1fr) auto}
+ .finder-form label:first-child{grid-column:1/-1}
+ .finder #finder-results{grid-template-columns:minmax(0,1fr)}
+}
