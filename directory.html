@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Tools | iTools</title>
+<meta name="description" content="Search and filter 1,187 free calculators, converters, engineering estimators, OCR and document tools.">
+<link rel="canonical" href="https://itools.live/directory.html">
+<link rel="icon" href="/itools-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/home-layout.css?v=2">
+<link rel="stylesheet" href="/tool-layout.css?v=1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/navigation.css?v=1">
+<script src="/palette.js?v=1"></script>
+<script defer src="/tools.js?v=mobile-1"></script>
+<script defer src="/expansion.js?v=mobile-1"></script>
+<script defer src="/document-catalog.js?v=1"></script>
+<script defer src="/currency.js"></script>
+<script defer src="/keypad.js"></script>
+<script defer src="/webmcp.js?v=3"></script>
+<script defer src="/app.js?v=directory-1"></script>
+<script defer src="/ticker.js?v=1"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="./" class="logo" aria-label="iTools home"><img src="./itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" aria-current="page" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="home-intro compact-intro" aria-labelledby="all-tools-title">
+    <div><h1 id="all-tools-title">All Tools</h1><p class="home-summary">Search 1,187 free tools or browse by category.</p></div>
+    <form class="home-search" id="home-search" role="search" aria-label="Search the tool library" action="/directory.html" method="get">
+      <label for="search">Search all tools</label>
+      <div class="home-search-row">
+        <div class="home-search-field">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
+          <input id="search" name="q" type="search" maxlength="150" enterkeyhint="search" autocomplete="off" placeholder="Try “rebar weight”">
+        </div>
+        <button type="submit">Search</button>
+      </div>
+    </form>
+  </section>
+  <section class="home-library" id="browse" aria-labelledby="library-title">
+    <div class="home-section-title"><div><p class="home-kicker">Tool directory</p><h2 id="library-title">Browse by category</h2></div><p>Choose a main category, then narrow the list by subcategory.</p></div>
+    <div class="browse">
+      <aside class="pane" aria-labelledby="main-categories-title">
+        <div class="pane-heading"><span class="pane-number" aria-hidden="true">01</span><h3 id="main-categories-title">Main categories</h3></div>
+        <nav id="categories" aria-label="Main categories"></nav>
+      </aside>
+      <aside class="pane" aria-labelledby="subcategory-title">
+        <div class="pane-heading"><span class="pane-number" aria-hidden="true">02</span><div><h3 id="subcategory-title">Subcategories</h3><p id="subcategory-context"></p></div></div>
+        <nav id="subcategories" aria-label="Subcategories"></nav>
+      </aside>
+      <button id="mobile-results" type="button" class="mobile-results" aria-controls="directory" hidden>View tools</button>
+      <section class="results" aria-labelledby="directory-title">
+        <div class="directory-heading"><div><h3 id="directory-title">All tools</h3><span id="count" role="status"></span></div><button id="reset-directory" type="button" hidden>Reset filters</button></div>
+        <div id="directory"></div>
+        <nav id="pagination" aria-label="Tool results pages"></nav>
+      </section>
+    </div>
+  </section>
+  <section class="home-ticker" aria-labelledby="ticker-heading">
+    <h2 id="ticker-heading">Tool tips</h2>
+    <ul class="ticker-tips" id="ticker-tips" aria-live="off">
+      <li><a href="./boq.html">Build a construction BOQ</a> and export it to Excel or PDF.</li>
+      <li hidden><a href="/directory.html#live-currency-converter">Check currency rates</a> using daily reference data. Provider fees are excluded.</li>
+      <li hidden><a href="/directory.html#scanned-pdf-to-text-ocr">Extract text from a scanned PDF</a> with browser-based OCR.</li>
+      <li hidden><a href="/directory.html#merge-pdf-files">Merge PDF files</a> in the order you select them.</li>
+    </ul>
+    <div class="ticker-actions" hidden>
+      <button type="button" data-ticker-toggle aria-controls="ticker-tips">Pause</button>
+      <button type="button" data-ticker-next aria-label="Next tip" aria-controls="ticker-tips">Next</button>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript to search and run tools. Browse the guides: <a href="/engineering.html">Engineering &amp; Construction</a> · <a href="/documents.html">Documents &amp; OCR</a> · <a href="/calculators.html">Calculators &amp; Math</a> · <a href="/converters.html">Currency &amp; Units</a> · <a href="/everyday.html">Everyday &amp; Work</a>.</p></noscript>
+</main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:info@isurvix.com">Email iSurvix</a>
+  </nav>
+</footer>
+<dialog id="tool-dialog" aria-labelledby="tool-title" aria-describedby="tool-help">
+  <div class="tool-topbar">
+    <button type="button" id="close" autofocus><span aria-hidden="true">←</span> Back to tools</button>
+    <span class="tool-workspace-label">iTools workbench</span>
+  </div>
+  <div class="tool-scroll">
+    <header class="tool-heading">
+      <p id="tool-category"></p>
+      <h2 id="tool-title"></h2>
+      <p id="tool-help"></p>
+      <a id="tool-page-link" class="header-link" hidden>Open standalone calculator</a>
+    </header>
+    <div class="tool-columns">
+      <form id="tool-form" aria-labelledby="tool-input-title">
+        <div class="tool-card-heading">
+          <span class="tool-section-number" aria-hidden="true">01</span>
+          <h3 id="tool-input-title">Inputs</h3>
+        </div>
+        <div id="fields"></div>
+        <div id="keypad" hidden></div>
+        <div class="tool-actions">
+          <button class="primary" id="tool-run" type="submit">Run tool</button>
+          <button type="reset">Reset</button>
+        </div>
+      </form>
+      <section class="result-panel" aria-labelledby="tool-result-title" data-state="idle">
+        <div class="tool-card-heading">
+          <span class="tool-section-number" aria-hidden="true">02</span>
+          <h3 id="tool-result-title">Result</h3>
+          <span id="tool-state" class="tool-state" aria-hidden="true">Ready to run</span>
+        </div>
+        <div id="tool-result-empty" class="tool-result-empty">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="4"/><path d="M11 11h10m-10 5h10m-10 5h5"/></svg>
+          <p>Your result will appear here.</p>
+          <span>Complete the inputs, then run the tool.</span>
+        </div>
+        <textarea id="tool-output" aria-labelledby="tool-result-title" readonly rows="5" hidden></textarea>
+        <p id="feedback" role="status"></p>
+        <div class="tool-result-actions">
+          <a id="download" hidden>Download file</a>
+          <button id="copy" type="button" hidden disabled>Copy result</button>
+        </div>
+        <div id="visual-result" hidden></div>
+      </section>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

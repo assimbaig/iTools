@@ -32,9 +32,10 @@ function library(name) {
 const fileField = (label,accept,multiple = false) => [label,'file',{accept,multiple}];
 const download = (filename,bytes,type) => ({filename,blob:new Blob([bytes],{type})});
 const textFile = (filename,body) => download(filename,body,'text/plain;charset=utf-8');
+const documentTools = new Map();
 function documentTool(name,subcategory,fields,calculate,help = '') {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-  catalog.push({name,category:'Documents & OCR',subcategory,slug,fields,calculate,help});
+  documentTools.set(slug,{name,category:'Documents & OCR',subcategory,slug,fields,calculate,help});
 }
 const images = '.png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff';
 documentTool('Free image OCR','Text recognition',[fileField('Image',images),['Language',['English','Arabic','Urdu','English + Arabic']]],async (file,language)=>{

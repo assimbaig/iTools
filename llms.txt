@@ -2,15 +2,23 @@
 
 > iTools is a free browser-based tool library with calculators, engineering estimators, unit and currency converters, document utilities and OCR. It is part of the iSurvix product family.
 
-The site can be read without JavaScript. Using the interactive tools requires a browser with JavaScript. Reference currency rates are updated daily.
+The homepage and topic pages can be read without JavaScript. Using the interactive tools requires a browser with JavaScript. Reference currency rates are updated daily.
 
 ## Key pages
 
 - [Homepage in Markdown](https://itools.live/index.md): Overview of the tool library and frequently used tools.
-- [Tool library](https://itools.live/): Search and browse the complete interactive catalog.
+- [Tool library](https://itools.live/directory.html): Search and browse the complete interactive catalog.
 - [Construction BOQ Builder](https://itools.live/boq.html): Excavation, concrete and rebar quantities and cost with Excel and PDF exports.
 - [About iTools](https://itools.live/about.html): Scope of the free tool library.
 - [Contact](https://itools.live/contact.html): iSurvix contact for questions, bugs and suggestions.
+
+## Tool collections
+
+- [Engineering & Construction](https://itools.live/engineering.html)
+- [Documents & OCR](https://itools.live/documents.html)
+- [Calculators & Math](https://itools.live/calculators.html)
+- [Currency & Units](https://itools.live/converters.html)
+- [Everyday & Work](https://itools.live/everyday.html)
 
 ## Standalone construction calculators
 

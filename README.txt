@@ -3,10 +3,19 @@ iTools — Free online tools
 The directory includes 1,187 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
 conversions, 16 document/image/OCR tools and a daily-updated currency converter.
-The desktop layout shows main categories, subcategories and results side by side.
+The homepage introduces five tool collections and searches the dedicated directory.
+The directory shows main categories, subcategories and results side by side on desktop.
 
 Production files
   index.html
+  directory.html
+  engineering.html
+  documents.html
+  calculators.html
+  converters.html
+  everyday.html
+  navigation.css
+  home-entry.js
   boq.html
   boq.css
   boq.js
@@ -23,6 +32,7 @@ Production files
   tools/excavation-volume.html
   tools.js
   expansion.js
+  document-catalog.js
   documents.js
   currency.js
   keypad.js
@@ -61,6 +71,10 @@ and document downloads. Then publish the files together to the serving directory
 and check the domain over HTTPS. Restore the previous files if release fails.
 
 Dependencies and file processing
+After editing documents.js, run node build-document-catalog.cjs and include
+the generated document-catalog.js with the deployment. Document processing
+code loads on the first document run. Calculator visualizations load after
+the first successful result.
 The calculator directory has no external runtime dependency. PDF tools,
 DOCX extraction and OCR load versioned libraries on demand from jsDelivr.
 OCR also downloads model assets and language files. Document and image files

@@ -102,10 +102,10 @@ switch ($request->method) {
                     toolResult($id, ['message' => 'This tool takes no arguments.'], true);
                 }
                 toolResult($id, ['links' => [
-                    ['name' => 'Tool library', 'url' => 'https://itools.live/'],
+                    ['name' => 'Tool library', 'url' => 'https://itools.live/directory.html'],
                     ['name' => 'Construction BOQ Builder', 'url' => 'https://itools.live/boq.html'],
-                    ['name' => 'Currency converter', 'url' => 'https://itools.live/#live-currency-converter'],
-                    ['name' => 'Scanned PDF to text OCR', 'url' => 'https://itools.live/#scanned-pdf-to-text-ocr']
+                    ['name' => 'Currency converter', 'url' => 'https://itools.live/directory.html#live-currency-converter'],
+                    ['name' => 'Scanned PDF to text OCR', 'url' => 'https://itools.live/directory.html#scanned-pdf-to-text-ocr']
                 ]]);
                 break;
             case 'calculate_percentage':

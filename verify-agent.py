@@ -11,7 +11,8 @@ from urllib.parse import urlsplit
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://itools.live').rstrip('/')
 SITE = 'https://itools.live'
 ESTIMATORS = ['/tools/rebar-weight.html', '/tools/concrete-volume.html', '/tools/excavation-volume.html']
-PAGES = ['/', '/boq.html', '/about.html', '/contact.html', '/terms.html', '/privacy.html'] + ESTIMATORS
+COLLECTIONS = ['/engineering.html', '/documents.html', '/calculators.html', '/converters.html', '/everyday.html']
+PAGES = ['/', '/directory.html', *COLLECTIONS, '/boq.html', '/about.html', '/contact.html', '/terms.html', '/privacy.html'] + ESTIMATORS
 
 
 def get(path, headers=None, payload=None, expected=200):
@@ -54,7 +55,8 @@ assert headers.get_content_type() == 'text/html'
 assert 'Accept' in ','.join(headers.get_all('Vary', []))
 links = ','.join(headers.get_all('Link', []))
 assert 'index.md' in links and 'llms.txt' in links
-assert 'What you can do with iTools' in html
+assert 'Explore by task' in html
+assert 'id="directory"' not in html and 'id="tool-dialog"' not in html
 for path in PAGES:
     _, text = get(path)
     assert "github.com/" not in text.lower(), path
@@ -66,7 +68,16 @@ home = Page(html)
 assert {node['@type'] for node in home.graph} >= {'Organization', 'WebSite', 'WebApplication'}
 org = next(node for node in home.graph if node['@type'] == 'Organization')
 assert org['contactPoint']['email'] == 'info@isurvix.com'
-assert {node.get('href') for node in home.tags['a']} >= {*PAGES[2:], 'mailto:info@isurvix.com'}
+assert {node.get('href') for node in home.tags['a']} >= {
+    '/directory.html', '/boq.html', '/about.html', '/contact.html', '/terms.html', '/privacy.html',
+    *COLLECTIONS, 'mailto:info@isurvix.com'}
+assert any(form.get('action') == '/directory.html' and form.get('method') == 'get'
+           for form in home.tags['form'])
+for path in COLLECTIONS:
+    _, collection = get(path)
+    assert 'Popular tools' in collection and 'Browse categories' in collection, path
+    assert '/directory.html?category=' in collection, path
+assert 'id="directory"' in get('/directory.html')[1]
 
 headers, robots = get('/robots.txt')
 assert headers.get_content_type() == 'text/plain'
@@ -83,11 +94,11 @@ for entry in entries:
     assert stamp == modified.isoformat() and modified <= date.today(), stamp
 headers, llms = get('/llms.txt')
 assert headers.get_content_type() == 'text/plain'
-assert all(SITE + path in llms for path in ['/index.md', '/boq.html', '/contact.html'] + ESTIMATORS)
+assert all(SITE + path in llms for path in ['/index.md', '/directory.html', '/boq.html', '/contact.html'] + ESTIMATORS + COLLECTIONS)
 headers, markdown = get('/index.md')
 assert headers.get_content_type() == 'text/markdown'
 assert markdown.startswith('# iTools')
-assert all(SITE + path in markdown for path in ESTIMATORS)
+assert all(SITE + path in markdown for path in ['/directory.html'] + ESTIMATORS + COLLECTIONS)
 for accept, content_type in [
     ('text/markdown', 'text/markdown'),
     ('text/markdown, text/html;q=0.5', 'text/markdown'),
@@ -145,6 +156,8 @@ answer = rpc('tools/call', {'name': 'calculate_percentage', 'arguments': {'perce
 assert answer['result']['structuredContent'] == {'result': 30}
 listing = rpc('tools/call', {'name': 'get_featured_itools'})
 assert any(link['url'] == SITE + '/boq.html' for link in listing['result']['structuredContent']['links'])
+assert any(link['url'] == SITE + '/directory.html#live-currency-converter'
+           for link in listing['result']['structuredContent']['links'])
 bad_input = rpc('tools/call', {'name': 'calculate_percentage', 'arguments': {'percentage': '15', 'value': 200}})
 assert bad_input['result']['isError']
 assert rpc('tools/list', origin='https://example.com', expected=403)['error']
