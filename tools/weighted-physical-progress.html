@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted physical progress calculator | iTools</title>
+<meta name="description" content="Calculate weighted physical progress from your project inputs. Review the method and save your estimate.">
+<link rel="canonical" href="https://itools.live/tools/weighted-physical-progress.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/project.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/project-model.js"></script>
+<script defer src="/project-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation project-tools" data-project-tool="weighted-physical-progress" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Project management</nav>
+<h1>Weighted physical progress</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Inputs</h2>
+
+<div class="fields"><label>Weight of package A<span><input type="number" inputmode="decimal" min="0" step="any" value="20" required>%</span></label>
+<label>Completion of package A<span><input type="number" inputmode="decimal" min="0" step="any" value="90" required>%</span></label>
+<label>Weight of package B<span><input type="number" inputmode="decimal" min="0" step="any" value="50" required>%</span></label>
+<label>Completion of package B<span><input type="number" inputmode="decimal" min="0" step="any" value="60" required>%</span></label>
+<label>Weight of package C<span><input type="number" inputmode="decimal" min="0" step="any" value="30" required>%</span></label>
+<label>Completion of package C<span><input type="number" inputmode="decimal" min="0" step="any" value="25" required>%</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button></div>
+
+<p id="project-status" role="status"></p>
+</section>
+<div class="right">
+<section class="summary"><h2>Results</h2><ul id="results" aria-live="polite"></ul></section>
+<section class="card model"><h2>Result comparison</h2><div id="project-chart"></div></section>
+<div class="row actions"><button type="button" id="project-csv" disabled>Export CSV</button><button type="button" id="project-print" disabled>Print or save as PDF</button></div>
+</div></div>
+<section class="card rules"><h2>Calculation method</h2><p>Multiply each package weight by its completed percentage. Add the contributions. Set the three work weights to a combined 100%.</p>
+<h2>Worked example</h2><p>Weight of package A 20 % · Completion of package A 90 % · Weight of package B 50 % · Completion of package B 60 % · Weight of package C 30 % · Completion of package C 25 %</p><p><strong>Package A contribution 18 % · Package B contribution 30 % · Package C contribution 7.5 % · Overall physical progress 55.5 %</strong></p>
+<p><a href="/tools/earned-value-status.html">Earned value status</a> · <a href="/tools/earned-value-forecast.html">Earned value cost forecast</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -8,7 +8,7 @@
   let pendingCatalog;
   const catalogFiles = [
     '/tools.js?v=mobile-1',
-    '/expansion.js?v=services1',
+    '/expansion.js?v=project1',
     '/document-catalog.js?v=1',
     '/currency.js',
     '/keypad.js'

@@ -27,6 +27,7 @@ const totalOutput = document.querySelector('#total');
 const status = document.querySelector('#export-status');
 const excelButton = document.querySelector('#excel');
 const pdfButton = document.querySelector('#pdf');
+const tenderButton = document.querySelector('#boq-tender');
 let exporting = false;
 let nextRow = 0;
 const draftKey = 'itools.boq.draft.v1';
@@ -156,7 +157,7 @@ function recalculate() {
   totalOutput.textContent = currency.value+' '+money(total);
   note.textContent = incomplete ? incomplete+' incomplete '+(incomplete===1?'line is':'lines are')+' excluded from the total.'
     : lines.length ? lines.length+' priced '+(lines.length===1?'line':'lines') : 'Enter dimensions and rates to price your estimate.';
-  excelButton.disabled = pdfButton.disabled = exporting || !lines.length || incomplete>0;
+  excelButton.disabled = pdfButton.disabled = tenderButton.disabled = exporting || !lines.length || incomplete>0;
   return {lines,total,subtotals:subtotals.map(value=>value/scale),project:projectName.value.trim()||'Construction estimate',currency:currency.value,precision:precision()};
 }
 function saveDraft() {
@@ -526,5 +527,13 @@ async function runExport(operation,label) {
     recalculate();
   }
 }
+tenderButton.addEventListener('click',()=>{
+  const {total,currency:code}=recalculate();
+  if(tenderButton.disabled)return;
+  try{
+    sessionStorage.setItem('itools.tender.pending',JSON.stringify({total,currency:code}));
+    location.href='/tools/tender-price-breakdown.html#boq-total';
+  }catch{status.textContent='Session storage is unavailable. Enter the BOQ total directly in the tender calculator.';}
+});
 excelButton.addEventListener('click',()=>runExport(exportExcel,'Excel workbook'));
 pdfButton.addEventListener('click',()=>runExport(exportPdf,'PDF'));
