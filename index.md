@@ -23,4 +23,5 @@ The interactive tools require JavaScript. iTools is part of the [iSurvix product
 - [Contact iTools](https://itools.live/contact.html) or email [info@isurvix.com](mailto:info@isurvix.com).
 - [Terms of use](https://itools.live/terms.html)
 - [Privacy information](https://itools.live/privacy.html)
+- [Site Map](https://itools.live/sitemap.html)
 - [Discovery links](https://itools.live/llms.txt)
