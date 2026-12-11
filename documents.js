@@ -1,7 +1,8 @@
 const documentLibraries = {
   pdf: ['PDFLib','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'],
   docx: ['mammoth','https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js'],
-  ocr: ['Tesseract','https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js']
+  ocr: ['Tesseract','https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js'],
+  zip: ['JSZip','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js']
 };
 const loadingLibraries = new Map();
 function library(name) {
@@ -38,8 +39,8 @@ function documentTool(name,subcategory,fields,calculate,help = '') {
   documentTools.set(slug,{name,category:'Documents & OCR',subcategory,slug,fields,calculate,help});
 }
 const images = '.png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff';
-documentTool('Free image OCR','Text recognition',[fileField('Image',images),['Language',['English','Arabic','Urdu','English + Arabic']]],async (file,language)=>{
-  const worker = await startOcr(language);
+documentTool('Free image OCR','Text recognition',[fileField('Image',images),['Language',['English','Arabic','Urdu','English + Arabic']]],async (file,language,progress)=>{
+  const worker = await startOcr(language,progress);
   try {
     const scan = await worker.recognize(file);
     const result = scan.data.text.trim();
@@ -49,7 +50,7 @@ documentTool('Free image OCR','Text recognition',[fileField('Image',images),['La
   }
 },'Extract text from an image. Internet is required to load the OCR engine and language files. The selected image is processed on your device.');
 
-async function startOcr(language) {
+async function startOcr(language, onProgress) {
   const {createWorker} = await library('ocr');
   const languages = {English:'eng',Arabic:'ara',Urdu:'urd','English + Arabic':['eng','ara']};
   let expire;
@@ -60,7 +61,7 @@ async function startOcr(language) {
       reject(new Error('The OCR engine took too long to start. Check your connection and retry.'));
     },60000);
   });
-  const pending = createWorker(languages[language],1,{errorHandler:()=>{}}).then(async worker=>{
+  const pending = createWorker(languages[language],1,{errorHandler:()=>{},logger:message=>onProgress?.(message)}).then(async worker=>{
     if (expired) await worker.terminate();
     return worker;
   });
@@ -235,13 +236,14 @@ async function pdfCanvas(pdf, index, maxSide) {
 const pdfField = fileField('PDF document','.pdf');
 const firstPage = ['First page','number','1'];
 const lastPage = ['Last page','number','1'];
-documentTool('Scanned PDF to text OCR','Text recognition',[pdfField,firstPage,lastPage,['Language',['English','Arabic','Urdu','English + Arabic']]],async (file,first,last,language)=>
+documentTool('Scanned PDF to text OCR','Text recognition',[pdfField,firstPage,lastPage,['Language',['English','Arabic','Urdu','English + Arabic']]],async (file,first,last,language,progress)=>
   readPdf(file,async pdf=>{
     pageRange(pdf,first,last,12);
-    const worker = await startOcr(language);
+    const worker = await startOcr(language,progress);
     const pages = [];
     try {
       for (let index=first;index<=last;index++) {
+        progress?.({status:'Reading page '+index+' of '+last});
         const canvas = await pdfCanvas(pdf,index,2400);
         try {
           const {data} = await worker.recognize(canvas);
@@ -318,3 +320,87 @@ documentTool('Plain text to PDF','Document conversion',[fileField('Text document
   }
   return download('text-document.pdf',await pdf.save(),'application/pdf');
 },'Creates an A4 PDF from a UTF-8 text file using Western European characters.');
+
+function parsePdfPageList(text,total){
+  if(typeof text!=='string'||text.length>2000||!/^[0-9,\-\s]+$/.test(text))fail('Enter page numbers or ranges, such as 4, 1-3.');
+  const pages=[];
+  const seen=new Set();
+  for(const field of text.split(',')){
+    const range=field.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if(!range)fail('Separate numbers and inclusive ranges with commas.');
+    const first=Number(range[1]),last=Number(range[2]??range[1]);
+    if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last)||first<1||last>total||first>last)fail('Choose ascending ranges within pages 1 to '+total+'.');
+    for(let n=first;n<=last;n++){
+      if(seen.has(n))fail('Enter each page only once.');
+      seen.add(n);
+      pages.push(n-1);
+      if(pages.length>120)fail('Choose at most 120 pages at once.');
+    }
+  }
+  return pages;
+}
+async function rebuildPdf(file, choose, name){
+  const {PDFDocument}=await library('pdf');
+  const source=await PDFDocument.load(await file.arrayBuffer());
+  const pages=choose(source.getPageCount());
+  if(!pages.length)fail('Keep at least one page.');
+  if(pages.length>120)fail('Choose up to 120 output pages for this tool.');
+  const output=await PDFDocument.create();
+  const copied=await output.copyPages(source,pages);
+  copied.forEach(page=>output.addPage(page));
+  return download(name,await output.save(),'application/pdf');
+}
+const pdfListField=['Page numbers or ranges','text'];
+documentTool('Extract PDF pages by list','PDF tools',[pdfField,pdfListField],(file,text)=>
+  rebuildPdf(file,count=>parsePdfPageList(text,count),'extracted-pages.pdf'),
+  'Enter a list such as 4, 1-3. The order in the list determines the order in the new PDF.');
+documentTool('Remove PDF pages','PDF tools',[pdfField,pdfListField],(file,text)=>
+  rebuildPdf(file,count=>{
+    if(count>240)fail('Use a source PDF with up to 240 pages.');
+    const removed=new Set(parsePdfPageList(text,count));
+    return Array.from({length:count},(_,i)=>i).filter(i=>!removed.has(i));
+  },'trimmed.pdf'),'Enter pages or inclusive ranges to remove. Remaining pages keep their source order.');
+documentTool('Split PDF into ZIP','PDF tools',[pdfField,firstPage,lastPage],async (file,first,last)=>{
+  const [{PDFDocument},Zip]=await Promise.all([library('pdf'),library('zip')]);
+  const source=await PDFDocument.load(await file.arrayBuffer());
+  pageRange({numPages:source.getPageCount()},first,last,30);
+  const zip=new Zip();
+  for(let index=first;index<=last;index++){
+    const output=await PDFDocument.create();
+    const [page]=await output.copyPages(source,[index-1]);
+    output.addPage(page);
+    zip.file('page-'+String(index).padStart(String(last).length,'0')+'.pdf',await output.save());
+  }
+  return download('split-pdf-pages.zip',await zip.generateAsync({type:'uint8array',compression:'STORE'}),'application/zip');
+},'Save up to 30 selected pages as separate PDFs in one ZIP download.');
+documentTool('Inspect PDF document details','PDF tools',[pdfField],async file=>{
+  const {PDFDocument}=await library('pdf');
+  const pdf=await PDFDocument.load(await file.arrayBuffer(),{updateMetadata:false});
+  const first=pdf.getPageCount()?pdf.getPage(0):null;
+  const details=[
+    ['Pages',pdf.getPageCount()],
+    ['File size',file.size+' bytes'],
+    ['First page size',first?Math.round(first.getWidth())+' × '+Math.round(first.getHeight())+' pt':null],
+    ['First page rotation',first?first.getRotation().angle+'°':null],
+    ['Title',pdf.getTitle()],['Author',pdf.getAuthor()],['Subject',pdf.getSubject()],['Producer',pdf.getProducer()]
+  ];
+  const text=details.filter(([,value])=>value!==undefined&&value!==null)
+    .map(([label,value])=>label+': '+String(value).slice(0,500)).join('\n');
+  return {...textFile('pdf-details.txt',text),text};
+},'Read the page count, first page dimensions and metadata from an unencrypted PDF.');
+documentTool('Batch image OCR','Text recognition',[fileField('Images',images,true),['Language',['English','Arabic','Urdu','English + Arabic']]],async (files,language,progress)=>{
+  if(!files.length||files.length>12)fail('Choose between 1 and 12 images.');
+  const worker=await startOcr(language,progress);
+  const results=[];
+  try{
+    for(const [i,file] of files.entries()){
+      progress?.({status:'Reading image '+(i+1)+' of '+files.length});
+      const {data}=await worker.recognize(file);
+      const name=String(file.name??'Image '+(i+1)).replace(/[\r\n]/g,' ');
+      results.push({name,text:data.text.trim()});
+    }
+  }finally{await worker.terminate();}
+  if(!results.some(result=>result.text))return 'No text was recognized. Try clearer images.';
+  const text=results.map(({name,text})=>name+'\n'+text).join('\n\n');
+  return {...textFile('batch-ocr.txt',text),text};
+},'Process up to 12 images and download recognized text grouped by filename.');

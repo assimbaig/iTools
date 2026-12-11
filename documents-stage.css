@@ -1,0 +1,22 @@
+.doc-workspace{max-width:1160px}
+.doc-workspace fieldset{padding:0;margin:0;border:0;min-width:0}
+.doc-workspace .workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.doc-workspace .document-inputs{display:grid;gap:14px;margin:12px 0 18px}
+.doc-workspace button.primary,.doc-workspace .output-download{background:var(--green);color:white}
+.doc-workspace .output-download{display:inline-block;padding:9px 14px;border-radius:8px;overflow-wrap:anywhere}
+.doc-workspace [hidden]{display:none!important}
+.doc-workspace textarea{min-height:170px;margin:12px 0;resize:vertical}
+.doc-workspace .output-preview{max-width:100%;max-height:280px;margin:12px 0;object-fit:contain}
+.doc-workspace small{font-size:14px}
+.doc-workspace .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.doc-workspace .organizer-card{margin-top:20px}
+.doc-workspace #organizer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px;list-style:none;padding:0}
+.doc-workspace #organizer-grid button{width:100%;text-align:left;padding:8px;min-width:0;background:#f8fbf9}
+.doc-workspace #organizer-grid button[aria-pressed=true]{outline:2px solid var(--green);background:var(--active)}
+.doc-workspace #organizer-grid small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-workspace .page-thumb{height:132px;display:grid;place-items:center;overflow:hidden;background:#e7eee9;margin-bottom:5px}
+.doc-workspace .page-thumb img{max-width:116px;max-height:116px;object-fit:contain;box-shadow:0 1px 5px #14271e55}
+@media(max-width:760px){
+ .doc-workspace .workspace{grid-template-columns:minmax(0,1fr)}
+ .doc-workspace #organizer-grid{grid-template-columns:repeat(auto-fill,minmax(126px,1fr))}
+}
