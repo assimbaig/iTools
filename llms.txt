@@ -12,6 +12,11 @@ The homepage and topic pages can be read without JavaScript. Using the interacti
 - [About iTools](https://itools.live/about.html): Scope of the free tool library.
 - [Contact](https://itools.live/contact.html): iSurvix contact for questions, bugs and suggestions.
 
+## Arabic and Urdu
+
+- [Arabic calculators](https://itools.live/ar/) · footing quantities, solar roof fit and loan repayment.
+- [Urdu calculators](https://itools.live/ur/) · footing quantities, solar roof fit and loan repayment.
+
 ## Tool collections
 
 - [Engineering & Construction](https://itools.live/engineering.html)

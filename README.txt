@@ -46,7 +46,16 @@ PDF, OCR and document tools
   Run node build-document-catalog.cjs and node build-document-pages.cjs
   after editing document tool definitions. Run node verify-documents-stage.cjs.
 
+Arabic and Urdu pages
+  Run node build-locales.cjs after editing locale copy or rebuilding the
+  English footing, solar or loan pages. Publish both language folders.
+
 Production files
+  ar/
+  ur/
+  localized.css
+  localized-number.js
+  localized-page.js
   document-page.js
   pdf-organizer.js
   documents-stage.css
