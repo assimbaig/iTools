@@ -7,6 +7,7 @@ The homepage and topic pages can be read without JavaScript. Using the interacti
 ## Key pages
 
 - [Homepage in Markdown](https://itools.live/index.md): Overview of the tool library and frequently used tools.
+- [Tool Finder](https://itools.live/tool-finder.html) · find tools by describing your task.
 - [Tool library](https://itools.live/directory.html): Search and browse the complete interactive catalog.
 - [Construction BOQ Builder](https://itools.live/boq.html): Excavation, concrete and rebar quantities and cost with Excel and PDF exports.
 - [About iTools](https://itools.live/about.html): Scope of the free tool library.

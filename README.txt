@@ -55,7 +55,15 @@ Partnerships
   homepage, footing estimate or solar roof fit to restore sponsorship markup.
   See PARTNERSHIPS.md for placement configuration and testing.
 
+Tool Finder
+  Run node verify-tool-discovery.cjs to check the local request matching,
+  localized workflows and case-sensitive unit searches.
+
 Production files
+  tool-finder.html
+  tool-finder.js
+  tool-finder.css
+  tool-discovery.js
   partnerships.html
   partnerships.css
   partner-inquiry.js
