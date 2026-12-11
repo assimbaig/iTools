@@ -1,6 +1,6 @@
 iTools — Free online tools
 
-The directory includes 1,206 free tools across 21 main categories, including
+The directory includes 1,231 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
 conversions, 16 document/image/OCR tools and a daily-updated currency converter.
 The homepage introduces five tool collections and searches the dedicated directory.
@@ -17,7 +17,18 @@ Foundation and earthwork
   Run node build-foundation.cjs after modifying foundation-model.js.
   Run node verify-foundation.cjs to verify examples and BOQ transfers.
 
+Reinforcement and concrete
+  Run node build-reinforcement.cjs after modifying reinforcement-model.js.
+  Run node verify-reinforcement.cjs for quantity, schedule and transfer checks.
+
 Production files
+  reinforcement-model.js
+  reinforcement-page.js
+  reinforcement-view.js
+  reinforcement-handoff.js
+  reinforcement.css
+  bbs.js
+  New tools pages listed in reinforcement-routes.json
   foundation-model.js
   foundation-page.js
   foundation-view.js

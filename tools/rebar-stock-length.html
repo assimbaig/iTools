@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebar stock bars calculator | iTools</title>
+<meta name="description" content="Measure rebar stock bars using metric project inputs. See formulas and a worked example.">
+<link rel="canonical" href="https://itools.live/tools/rebar-stock-length.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/reinforcement.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/reinforcement-model.js"></script>
+<script defer src="/reinforcement-handoff.js"></script>
+<script defer src="/reinforcement-view.js"></script>
+<script defer src="/reinforcement-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+
+<main class="wrap iso foundation reinforcement" data-reinforcement="rebar-stock-length" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Reinforcement and concrete</nav>
+<h1>Rebar stock bars</h1><p>Divide stock length by cut length and round down to get pieces per bar.</p>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Stock length<span><input type="number" inputmode="decimal" min="0" step="any" value="12" required>m</span></label>
+<label>Identical cut length<span><input type="number" inputmode="decimal" min="0" step="any" value="2.6" required>m</span></label>
+<label>Pieces required<span><input type="number" inputmode="numeric" min="0" step="1" value="30" required>qty</span></label>
+<label>Bar diameter<span><input type="number" inputmode="decimal" min="0" step="any" value="16" required>mm</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="reinforcement-status" role="status"></p>
+<small>Enter unit rates and export Excel or PDF in the BOQ.</small>
+</section>
+<div class="right">
+<section class="card model"><h2>Measurement sketch</h2><svg id="scene" viewBox="0 0 400 204" role="img" aria-label="Rebar stock bars schematic"></svg></section>
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Divide stock length by cut length and round down to get pieces per bar. Round stock bars up. Zero kerf. Remnants are counted across the entire order.</p>
+<h2>Worked example</h2><p>Stock length 12 m · Identical cut length 2.6 m · Pieces required 30 qty · Bar diameter 16 mm</p><p><strong>Stock bars 8 bars · Total unused length 18 m · Stock mass 151.5203 kg</strong></p>
+<p><a href="/tools/bar-bending-schedule.html">Bar bending schedule</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

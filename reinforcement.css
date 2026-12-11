@@ -1,0 +1,27 @@
+.reinforcement #reinforcement-status{margin:6px 0 0}
+.reinforcement #reinforcement-status:not(:empty),.bbs #bbs-status:not(:empty){color:#912910}
+.reinforcement .no-sketch .summary{min-height:190px}
+.reinforcement .model svg{max-height:250px}
+.bbs .bbs-summary{margin:18px 0}
+.bbs #bbs-total{font-size:30px}
+.bbs #bbs-count{color:inherit}
+.bbs table{width:100%;border-collapse:collapse;text-align:left}
+.bbs td,.bbs th{padding:8px;border-bottom:1px solid var(--border);vertical-align:middle}
+.bbs th{font-size:13px;color:var(--muted);white-space:nowrap}
+.bbs td label span{display:none}
+.bbs td label input[type=number],.bbs td label input,.bbs td select{background:white;border:1px solid var(--border);padding:8px 7px;font-size:15px}
+.bbs .mark-weight{font-weight:700;white-space:nowrap}
+.bbs .actions{justify-content:flex-start}
+.bbs #bbs-boq{background:var(--green);color:white}
+.bbs #bbs-status{margin:9px 0}
+@media(max-width:820px){
+ .bbs table,.bbs tbody,.bbs tr,.bbs td{display:block}
+ .bbs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .bbs tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--border);padding:10px 0}
+ .bbs td{border:0;padding:4px}
+ .bbs td label span{display:block;border:0;background:none;padding:0}
+ .bbs .mark-weight::before{content:'Mass ';font-weight:400}
+}
+@media(min-width:821px){
+ .bbs td select{min-width:105px}
+}

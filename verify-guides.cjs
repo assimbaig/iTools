@@ -3,8 +3,8 @@ const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8');
 const {model,readTakeoff,measure}=vm.runInNewContext(['tools.js','expansion.js','guide-model.js','takeoff.js'].map(read).join('\n')+'\n({model,readTakeoff,measure})',{URLSearchParams});
 const pages=require('./guide-routes.json');
 const urls=[...read('sitemap.xml').matchAll(/<loc>https:\/\/itools.live([^<]+)<\/loc>/g)].map(match=>match[1]);
-assert.equal(new Set(urls).size,65);
-assert.equal(urls.length,65);
+assert.equal(new Set(urls).size,90);
+assert.equal(urls.length,90);
 assert.equal(pages.length,34);
 let transfers=0;
 for(const path of pages){
@@ -37,4 +37,4 @@ assert.equal(measure('Width (mm)',true)[1],25.4);
 const [e,c,s]=model('footing-estimate').solve([4,3,1.5,200,12,8,10]);
 assert.equal(e,18);assert.equal(c,2.4);assert.equal(s.toFixed(3),'71.025');
 assert.equal((e*45+c*310+s*3.2).toFixed(2),'1781.28');
-console.log('65 unique sitemap URLs, 68 worked cases, 30 BOQ transfers and sample costs passed.');
+console.log('90 unique sitemap URLs, 68 worked cases, 30 BOQ transfers and sample costs passed.');

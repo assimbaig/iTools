@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar bending schedule | iTools</title>
+<meta name="description" content="Build a bar bending schedule with bar marks, shape, diameter, cut length, quantity and theoretical mass. Export CSV or transfer to a BOQ.">
+<link rel="canonical" href="https://itools.live/tools/bar-bending-schedule.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/reinforcement.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/reinforcement-model.js"></script>
+<script defer src="/reinforcement-handoff.js"></script>
+<script defer src="/bbs.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+
+<main class="wrap iso bbs" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Reinforcement and concrete</nav>
+<h1>Bar bending schedule</h1>
+<p>Enter developed cut lengths and bar counts from your drawings. Select a shape for each bar mark.</p>
+<section class="summary bbs-summary"><div class="row"><div><small>TOTAL THEORETICAL STEEL</small><strong id="bbs-total" aria-live="polite"></strong></div><span id="bbs-count"></span></div></section>
+<section class="card">
+<table><thead><tr><th scope="col">Bar mark</th><th scope="col">Shape</th><th scope="col">Diameter (mm)</th><th scope="col">Cut length (m)</th><th scope="col">Quantity</th><th scope="col">Mass</th><th scope="col">Action</th></tr></thead>
+<tbody id="bbs-rows"></tbody></table>
+<p id="bbs-status" role="status"></p>
+<div class="row actions">
+<button id="bbs-restore">Add bar mark</button><button id="bbs-example">Load example</button><button id="bbs-csv" disabled>Export CSV</button><button id="bbs-boq" disabled>Send to BOQ →</button>
+</div>
+<small>The draft stays in this tab. Export CSV to retain the schedule, or price it in the BOQ and export Excel or PDF.</small>
+</section>
+<section class="card rules" style="margin-top:18px"><h2>Measurement method</h2>
+<p>Mass equals steel density of 7,850 kg/m³ × circular bar area × developed cut length × quantity.</p>
+<p>Use the cut length for each bar, including the specified bends, hooks and laps. Select the shape as a schedule label. Measure an <a href="/tools/l-bar-cut-length.html">L-bar</a>, <a href="/tools/u-bar-cut-length.html">U-bar</a> or <a href="/tools/rectangular-link-cut-length.html">rectangular link</a> from its centreline geometry.</p></section>
+</main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>
