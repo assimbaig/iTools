@@ -56,8 +56,6 @@ for (const tool of catalog) {
   const group = categoryMap.get(tool.category);
   group.set(tool.subcategory,(group.get(tool.subcategory)||0)+1);
 }
-document.querySelector('#home-tool-count').textContent = catalog.length.toLocaleString();
-document.querySelector('#home-category-count').textContent = categoryMap.size.toLocaleString();
 const priorityCategories = ['Engineering calculators','Documents & OCR','Forex and currency','Everyday math','Unit converters','Construction estimates'];
 const categoryNames = ['All tools',...priorityCategories,...[...categoryMap.keys()].filter(name=>!priorityCategories.includes(name))];
 const categorySymbols = {
@@ -137,10 +135,18 @@ const buildSearchIndex = () => new Map(catalog.map(tool=>[tool, {
   name: tool.name.toLowerCase(),
   text: [tool.name,tool.category,tool.subcategory,tool.help].join(' ').toLowerCase()
 }]));
-document.querySelector('.home-shortcuts').hidden = false;
 
 const subcategories = document.querySelector('#subcategories');
+const params = new URLSearchParams(location.search);
+const requestedCategory = params.get('category');
+const requestedSubcategory = params.get('subcategory');
+const initialQuery = (params.get('q') || '').trim().slice(0,150);
 let expanded = 'Everyday math';
+if (initialQuery) search.value = initialQuery;
+else if (categoryMap.has(requestedCategory)) {
+  selected = expanded = requestedCategory;
+  if (categoryMap.get(selected).has(requestedSubcategory)) selectedSubcategory = requestedSubcategory;
+}
 let navigationState;
 let searchFrame = 0;
 function chooseCategory(name, child = '') {
@@ -205,12 +211,27 @@ function renderNavigation() {
   }
 }
 
+function updateDirectoryUrl() {
+  const url = new URL(location.href);
+  const input = search.value.trim();
+  url.searchParams.delete('q');
+  url.searchParams.delete('category');
+  url.searchParams.delete('subcategory');
+  if (input) url.searchParams.set('q',input);
+  else if (selected !== 'All tools') {
+    url.searchParams.set('category',selected);
+    if (selectedSubcategory) url.searchParams.set('subcategory',selectedSubcategory);
+  }
+  if (url.search !== location.search) history.replaceState(history.state,'',url);
+}
+
 function renderDirectory() {
   if (searchFrame) {
     cancelAnimationFrame(searchFrame);
     searchFrame = 0;
   }
   const query = searchTerms(search.value);
+  updateDirectoryUrl();
   if (query) searchIndex ??= buildSearchIndex();
   const terms = query ? query.split(/\s+/) : [];
   const categoryIsFiltered = selected !== 'All tools' || Boolean(selectedSubcategory);
@@ -444,13 +465,12 @@ function syncHash() {
     requestAnimationFrame(()=>(target.isConnected ? target : search).focus({preventScroll:true}));
   }
 }
-const sameHomePath = path => path.replace(/index\.html$/, '');
 document.addEventListener('click',event=>{
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href]');
   if (!link || link.target || link.hasAttribute('download')) return;
   const target = new URL(link.href);
-  if (target.origin !== location.origin || sameHomePath(target.pathname) !== sameHomePath(location.pathname)
+  if (target.origin !== location.origin || target.pathname !== location.pathname
       || target.search !== location.search || !target.hash) return;
   const tool = catalog.find(item=>!item.href && '#' + item.slug === target.hash);
   if (!tool) return;
@@ -488,12 +508,6 @@ document.querySelector('#home-search').addEventListener('submit',event=>{
   if (searchFrame) renderDirectory();
   showResults();
 });
-document.querySelectorAll('[data-query]').forEach(button=>button.addEventListener('click',()=>{
-  search.value = button.dataset.query;
-  page = 0;
-  renderDirectory();
-  showResults();
-}));
 resetDirectory.addEventListener('click',()=>{
   expanded = 'Everyday math';
   chooseCategory('All tools');
@@ -570,3 +584,4 @@ copy.addEventListener('click',async()=>{
 });
 renderDirectory();
 syncHash();
+if (initialQuery && !location.hash) showResults();

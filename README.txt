@@ -3,10 +3,19 @@ iTools — Free online tools
 The directory includes 1,187 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
 conversions, 16 document/image/OCR tools and a daily-updated currency converter.
-The desktop layout shows main categories, subcategories and results side by side.
+The homepage introduces five tool collections and searches the dedicated directory.
+The directory shows main categories, subcategories and results side by side on desktop.
 
 Production files
   index.html
+  directory.html
+  engineering.html
+  documents.html
+  calculators.html
+  converters.html
+  everyday.html
+  navigation.css
+  home-entry.js
   boq.html
   boq.css
   boq.js
