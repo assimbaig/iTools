@@ -27,10 +27,10 @@ for(const [id,m] of entries){
 <link rel="stylesheet" href="/isolated.css">
 <link rel="stylesheet" href="/foundation.css">
 <link rel="stylesheet" href="/project.css">
-<link rel="stylesheet" href="/finance.css">
+<link rel="stylesheet" href="/finance.css">${id==='loan-amortization'?'\n<link rel="stylesheet" href="/interactive-visuals.css"><script defer src="/visual-controls.js"></script>':''}
 <script src="/palette.js?v=1"></script>
 <script defer src="/finance-model.js"></script>
-<script defer src="/finance-page.js"></script>
+<script defer src="/finance-page.js${id==='loan-amortization'?'?v=visual1':''}"></script>
 </head>
 ${header}
 <main class="wrap iso foundation project-tools finance" data-finance-tool="${id}" id="main">
@@ -48,7 +48,7 @@ ${currency?'<label class="currency-select">Currency <select id="project-currency
 <section class="summary"><h2>Results</h2><ul id="results" aria-live="polite"></ul></section>
 ${m.bars.length?'<section class="card model"><h2>Result comparison</h2><div id="project-chart"></div></section>':''}
 <div class="row actions"><button type="button" id="project-csv" disabled>Export CSV</button><button type="button" id="project-print" disabled>Print or save as PDF</button></div>
-</div></div>
+</div></div>${id==='loan-amortization'?'\n<section class="card loan-visual" id="loan-visual" hidden><h2>Remaining loan balance</h2><figure><svg id="loan-curve" viewBox="0 0 460 190" role="img" aria-label="Remaining balance over time"></svg></figure><label for="loan-month">Inspect repayment month</label><input id="loan-month" type="range" min="0" max="60" value="0"><p class="month-detail" id="loan-month-detail" role="status"></p></section>':''}
 ${id==='loan-amortization'?'<section class="card schedule" id="schedule" hidden><h2>Monthly repayment schedule · <span id="schedule-currency"></span></h2><div class="table-scroll" tabindex="0" aria-label="Monthly repayment schedule"><table><thead><tr><th scope="col">Month</th><th scope="col">Payment</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Balance</th></tr></thead><tbody id="amortization-rows"></tbody></table></div><small>Amounts are rounded for display. CSV retains added precision.</small></section>':''}
 <section class="card rules"><h2>Calculation method</h2><p>${m.rule}</p>
 ${id==='loan-amortization'?'<p><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/">CFPB guide to loan amortization</a></p>':''}

@@ -8,8 +8,34 @@
   const status=page.querySelector('#finish-status');
   const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:3});
   let payload;
+  let roomView=0;
+  const roomButtons=[...page.querySelectorAll('[data-room-view]')];
+  const roomNote=page.querySelector('#room-view-note');
+  roomButtons.forEach((button,index)=>button.addEventListener('click',()=>{
+    roomView=index;
+    visualControls.select(roomButtons,index);
+    refresh();
+  }));
+  function drawRoom(values){
+    const [l,w,h,openings]=values;
+    const width=roomView===2?w:l, height=roomView===0?w:h;
+    const scale=Math.min(320/width,115/height);
+    const boxWidth=width*scale,boxHeight=height*scale;
+    const x=220-boxWidth/2,y=83-boxHeight/2;
+    visualControls.rect(drawing,x,y,boxWidth,boxHeight,'#dbefe4');
+    for(let i=1;i<6;i++){
+      const position=x+i*boxWidth/6;
+      visualControls.line(drawing,position,y,position,y+boxHeight,'#bbd3c5');
+    }
+    visualControls.label(drawing,220,171,format(width)+' m × '+format(height)+' m');
+    const title=['Floor plan','Long wall elevation','Short wall elevation'][roomView];
+    drawing.setAttribute('aria-label',title+' '+format(width)+' by '+format(height)+' metres');
+    roomNote.textContent=roomView===0?'Net room perimeter: '+format(2*(l+w)-values[4])+' m after door widths.':
+      title+' · gross face '+format(width*height)+' m². The combined '+format(openings)+' m² opening deduction applies to all walls.';
+  }
   function draw(values){
     if(!drawing)return;
+    if(roomButtons.length){drawRoom(values);return;}
     const ns='http://www.w3.org/2000/svg';
     const shape=finishes.models[id].sketch;
     function add(tag,attributes,text){
@@ -52,6 +78,7 @@
     status.textContent='';
     output.replaceChildren();
     drawing?.replaceChildren();
+    if(roomNote)roomNote.textContent='';
     send.disabled=true;
     payload=null;
     try{

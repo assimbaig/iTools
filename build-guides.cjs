@@ -30,6 +30,7 @@ for(const [id,unit,formula,b,description,note] of guides){
  const related=groups.get(section).filter(s=>s!==id).slice(0,3);
  const schema={'@context':'https://schema.org','@graph':[{'@type':'WebApplication',name:title(id),url:'https://itools.live'+url(id),description,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:0,priceCurrency:'USD'}}]};
  const config={id,units,cases,boq:isQuantity(id)};
+ const visualMember=['slab-concrete','beam-concrete','column-concrete'].includes(id);
  const html=`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,11 +40,11 @@ for(const [id,unit,formula,b,description,note] of guides){
 <link rel="icon" href="/itools-icon.svg">
 <link rel="stylesheet" href="/style.css?v=ticker-1">
 <link rel="stylesheet" href="/palette.css?v=1">
-<link rel="stylesheet" href="/guides.css?v=1">
+<link rel="stylesheet" href="/guides.css?v=1">${visualMember?'\n<link rel="stylesheet" href="/interactive-visuals.css"><script defer src="/visual-controls.js"></script>':''}
 <script src="/palette.js?v=1"></script>
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script type="application/json" id="guide-config">${JSON.stringify(config)}</script>
-${['tools','expansion','guide-model','guides'].map(name=>'<script defer src="/'+name+'.js?v=stage2"></script>').join('\n')}
+${['tools','expansion','guide-model','guides'].map(name=>'<script defer src="/'+name+'.js?v='+(visualMember&&name==='guides'?'visual1':'stage2')+'"></script>').join('\n')}
 </head>
 ${header}
 <main class="wrap guide" id="main">
@@ -55,7 +56,7 @@ ${header}
 <div class="bar"><small id="edited">Example 1 loaded</small><button id="clear">Clear</button></div>
 </section>
 <section class="answer"><div class="bar"><h2>${footing?'Quantity takeoff':'Result'}</h2><small>LIVE ESTIMATE</small></div>
-<output aria-live="polite" id="answers"></output><div id="diagram"></div>
+<output aria-live="polite" id="answers"></output><div id="diagram"></div>${visualMember?'\n<div class="visual-toolbar" id="member-controls" aria-label="Concrete member view"><button type="button" id="member-plan" aria-pressed="false">Plan view</button><button type="button" id="member-left">Rotate left</button><button type="button" id="member-right">Rotate right</button></div>':''}
 <div class="actions">${config.boq?'<a id="send">Add to BOQ →</a>':''}<button id="copy-result">Copy result</button><button id="print">Print / PDF</button></div>
 ${config.boq?'<small>Enter rates and export Excel or PDF in the BOQ.</small>':''}
 </section></div>
@@ -77,10 +78,14 @@ ${footer}`;
 }
 function replace(file,marker,content,end){
  const start='<!-- '+marker+' -->',stop='<!-- end '+marker+' -->';
- let s=read(file);
- if(s.includes(start))s=s.slice(0,s.indexOf(start))+s.slice(s.indexOf(stop)+stop.length).replace(/^\n/,'');
+ const s=read(file);
+ const block=start+'\n'+content+'\n'+stop;
+ if(s.includes(start)){
+   write(file,s.slice(0,s.indexOf(start))+block+s.slice(s.indexOf(stop)+stop.length));
+   return;
+ }
  if(!s.includes(end))throw Error(file);
- write(file,s.replace(end,start+'\n'+content+'\n'+stop+'\n'+end));
+ write(file,s.replace(end,block+'\n'+end));
 }
 const hubs=[...groups].map(([k,list])=>'<section class="hub-panel"><h2>'+k+'</h2><ul class="hub-links">'+list.map(id=>'<li>'+link(id)+'</li>').join('')+'</ul></section>').join('\n');
 for(const file of ['engineering.html','sitemap.html'])replace(file,'guides','<div class="hub-details">'+hubs+'</div>','</main>');

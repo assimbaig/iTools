@@ -11,6 +11,24 @@
  const values=()=>metric.slice();
  const original=solve(cases[0]);
  let resultText='';
+ let memberAngle=.57,memberPlan=false;
+ const memberControls=$('#member-controls');
+ if(memberControls){
+   $('#member-plan').onclick=()=>{
+     memberPlan=!memberPlan;
+     $('#member-plan').setAttribute('aria-pressed',memberPlan);
+     refresh();
+   };
+   $('#member-left').onclick=()=>{memberAngle-=Math.PI/12;refresh();};
+   $('#member-right').onclick=()=>{memberAngle+=Math.PI/12;refresh();};
+ }
+ function drawMember(l,w,h){
+   const node=visualControls.element(diagram,'svg',{viewBox:'0 0 420 200',class:'member-diagram',role:'img'});
+   const dims=[l,w,h].map(q=>display(q/(us() ? .3048 : 1))).join(' × ')+(us()?' ft':' m');
+   node.setAttribute('aria-label',(memberPlan?'Plan':'3D')+' view of member measuring '+dims);
+   visualControls.member(node,l,w,h,memberAngle,memberPlan);
+   visualControls.label(node,210,183,dims+' per member');
+ }
  if(![...fields,...units].some(s=>measure(s,true)[1]!==1))system.remove();
  function fill(v){
    inputs.forEach((el,i)=>{
@@ -24,6 +42,7 @@
    let svg='';
    if(footing||['slab-concrete','column-concrete','beam-concrete'].includes(id)){
      const [l,w,h]=footing?[v[0],v[1],v[3]/1000]:id==='column-concrete'?[v[1]/1000,v[2]/1000,v[0]]:[v[0],v[1]/(id==='beam-concrete'?1000:1),v[2]/1000];
+     if(memberControls){drawMember(l,w,h);return;}
      const scale=Math.min(282/(l+w),134/(h+0.34*(l+w)));
      const a=l*scale,b=w*scale,t=Math.max(4,h*scale),x=210+(b-a)/2,y=24;
      const p=(i,j,k)=>[x+i-j,y+.34*(i+j)+k].join(',');
@@ -42,6 +61,7 @@
  }
  function refresh(){
    answer.replaceChildren();diagram.replaceChildren();
+   if(memberControls)memberControls.hidden=true;
    $('#copy-result').disabled=$('#print').disabled=true;
    if(send){send.hidden=true;send.removeAttribute('href');}
    try{
@@ -57,6 +77,7 @@
      });
      resultText=summary.join(' · ');
      draw(v,r);
+     if(memberControls)memberControls.hidden=false;
      $('#copy-result').disabled=$('#print').disabled=false;
      if(boq&&r.every(q=>q>0)){
        send.href='/boq.html#takeoff?'+new URLSearchParams({id,values:v.join(',')});
