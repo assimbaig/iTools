@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excavation bulking and shrinkage calculator | iTools</title>
+<meta name="description" content="Estimate quantities for excavation bulking and shrinkage. Adjust metric dimensions, view the result and transfer quantities to your BOQ.">
+<link rel="canonical" href="https://itools.live/tools/excavation-bulking.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/foundation-model.js"></script>
+<script defer src="/foundation-view.js"></script>
+<script defer src="/foundation-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation" data-foundation="excavation-bulking" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Foundation and earthwork</nav>
+<h1>Excavation bulking and shrinkage</h1>
+<p>Estimate quantities for excavation bulking and shrinkage. Adjust metric dimensions, view the result and transfer quantities to your BOQ.</p>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2>
+<div class="fields"><label>In-place volume<span><input type="number" inputmode="decimal" min="0" step="any" value="120" required>m³</span></label>
+<label>Excavated bulking<span><input type="number" inputmode="decimal" min="0" step="any" value="25" required>%</span></label>
+<label>Shrinkage from in-place to compacted<span><input type="number" inputmode="decimal" min="0" step="any" value="12" required>%</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="foundation-status" role="status"></p>
+<small>Enter unit rates and export Excel or PDF in the BOQ.</small>
+</section>
+<div class="right">
+<section class="card model"><div class="row"><h2>Quantity sketch</h2>
+<div class="view-controls" hidden><button id="switch-view">Show plan</button><button id="rotate">Rotate ↻</button></div></div>
+<svg id="scene" viewBox="0 0 600 278" role="img" aria-label="Excavation bulking and shrinkage schematic"></svg>
+<small>Schematic · One element or section is shown.</small>
+</section>
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul>
+
+<small>Exports loose haul. Compacted yield is shown for comparison.</small>
+</section></div></div>
+<section class="card rules"><h2>Measurement method</h2>
+<p>Loose haul = in-place volume × (1 + bulking ÷ 100). Compacted yield = in-place volume × (1 − shrinkage ÷ 100). These quantities describe the same material at different states.</p><h2>Worked example</h2>
+<p>In-place volume 120 m³ · Excavated bulking 25 % · Shrinkage from in-place to compacted 12 %</p>
+<p><strong>Loose haul 150 m³ · Compacted yield 105.6 m³</strong></p>
+<p>For quantity and cost estimation. Use geometry and construction assumptions from approved project documents.</p>
+<p><a href="/tools/isolated-footing.html">Isolated footing</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

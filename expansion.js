@@ -240,3 +240,21 @@ catalog.push({name:'Footing estimate',slug:'footing-estimate',category:parentCat
 
 catalog.push({name:'Isolated footing',slug:'isolated-footing',category:'Construction estimates',subcategory:'Material quantities',
   href:'/tools/isolated-footing.html',fields:[],help:'3D footing quantities, straight bars, excavation, formwork and costs.'});
+
+// foundation catalog
+catalog.push({"slug":"combined-footing","name":"Combined footing","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/combined-footing.html","fields":[]});
+catalog.push({"slug":"strip-footing","name":"Strip footing","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/strip-footing.html","fields":[]});
+catalog.push({"slug":"raft-foundation","name":"Raft foundation","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/raft-foundation.html","fields":[]});
+catalog.push({"slug":"stepped-footing","name":"Stepped footing","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/stepped-footing.html","fields":[]});
+catalog.push({"slug":"circular-footing","name":"Circular footing","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/circular-footing.html","fields":[]});
+catalog.push({"slug":"pile-concrete","name":"Pile concrete","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/pile-concrete.html","fields":[]});
+catalog.push({"slug":"pile-cap","name":"Pile cap","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/pile-cap.html","fields":[]});
+catalog.push({"slug":"sloped-excavation","name":"Sloped pit excavation","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/sloped-excavation.html","fields":[]});
+catalog.push({"slug":"sloped-trench","name":"Trench excavation with side slopes","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/sloped-trench.html","fields":[]});
+catalog.push({"slug":"soil-replacement","name":"Soil replacement","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/soil-replacement.html","fields":[]});
+catalog.push({"slug":"engineering-fill","name":"Engineering fill","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/engineering-fill.html","fields":[]});
+catalog.push({"slug":"excavation-bulking","name":"Excavation bulking and shrinkage","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/excavation-bulking.html","fields":[]});
+catalog.push({"slug":"lean-blinding","name":"Lean concrete and blinding","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/lean-blinding.html","fields":[]});
+catalog.push({"slug":"cut-fill-balance","name":"Cut-and-fill balance","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/cut-fill-balance.html","fields":[]});
+// end foundation catalog
+// end of expansion

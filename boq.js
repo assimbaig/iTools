@@ -198,6 +198,18 @@ function loadDraft(replace = false) {
 }
 
 function receiveCalculatorLine() {
+  if(location.hash==='#foundation'){
+    history.replaceState(history.state,'',location.pathname+location.search);
+    try{
+      const payload=JSON.parse(sessionStorage.getItem('itools.foundation.pending'));
+      sessionStorage.removeItem('itools.foundation.pending');
+      const lines=foundationBOQ(payload.id,payload.values);
+      if(!lines.length)throw Error('No quantities to transfer.');
+      lines.forEach(insertLine);
+      importStatus.textContent=lines.length+' foundation and earthwork item(s) added. Enter unit rates in the project currency.';
+    }catch{importStatus.textContent='Could not import quantities. Return to the calculator and try again.';}
+    return;
+  }
   if(location.hash==='#isolated'){
     history.replaceState(history.state,'',location.pathname+location.search);
     try{
