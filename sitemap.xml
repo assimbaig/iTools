@@ -99,6 +99,38 @@
   <url><loc>https://itools.live/tools/road-marking-paint.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://itools.live/tools/guardrail-layout-quantity.html</loc><lastmod>2026-12-11</lastmod></url>
 <!-- end roads pages -->
+<!-- services pages -->
+  <url><loc>https://itools.live/tools/single-phase-current.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/three-phase-current.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/dc-cable-drop.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/balanced-three-phase-demand.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/motor-input-energy.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/battery-load-runtime.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/electrical-cable-order.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/tray-support-count.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/conduit-stock-lengths.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/lighting-fixture-quantity.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/duct-air-velocity.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/rectangular-duct-wrap.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/pipe-insulation-jacket.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/full-pipe-water-volume.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/pump-input-energy.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/water-heating-runtime.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/water-tank-fill-time.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/chilled-water-flow.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/hydronic-expansion-volume.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/pipe-hanger-count.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-roof-fit.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-target-module-count.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-yield-estimate.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-dc-ac-ratio.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-self-consumption.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-energy-value.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-simple-payback.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-battery-autonomy.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-array-rail-order.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://itools.live/tools/solar-module-clamp-order.html</loc><lastmod>2026-12-11</lastmod></url>
+<!-- end services pages -->
 <!-- guides -->
   <url><loc>https://itools.live/tools/footing-estimate.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://itools.live/tools/slab-concrete.html</loc><lastmod>2026-12-11</lastmod></url>

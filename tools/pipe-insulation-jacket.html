@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipe insulation jacket calculator | iTools</title>
+<meta name="description" content="Estimate pipe insulation jacket using metric measurements. Review the method and transfer order quantities into a priced BOQ.">
+<link rel="canonical" href="https://itools.live/tools/pipe-insulation-jacket.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/finishes.css">
+<link rel="stylesheet" href="/services.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/services-model.js"></script>
+<script defer src="/services-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation finishes services" data-services="pipe-insulation-jacket" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Mechanical and plumbing</nav>
+<h1>Pipe insulation jacket</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Outside pipe diameter<span><input type="number" inputmode="decimal" min="0" step="any" value="110" required>mm</span></label>
+<label>Radial insulation thickness<span><input type="number" inputmode="decimal" min="0" step="any" value="25" required>mm</span></label>
+<label>Insulated straight length<span><input type="number" inputmode="decimal" min="0" step="any" value="32" required>m</span></label>
+<label>Overlap and waste<span><input type="number" inputmode="decimal" min="0" step="any" value="10" required>%</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="service-status" role="status"></p>
+<small>Transfer quantities for pricing and Excel or PDF export.</small>
+</section>
+<div class="right">
+<section class="card model"><h2>Measurement sketch</h2><svg id="service-drawing" viewBox="0 0 440 200" role="img" aria-label="Pipe insulation jacket schematic"></svg><small>Schematic · dimensions and allowances follow the entered detail.</small></section>
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Use the outside diameter of the insulated pipe. Jacket area equals outside circumference × run plus entered allowance.</p>
+<h2>Worked example</h2><p>Outside pipe diameter 110 mm · Radial insulation thickness 25 mm · Insulated straight length 32 m · Overlap and waste 10 %</p><p><strong>Jacket area to order 17.693 m²</strong></p>
+<p><a href="/tools/duct-air-velocity.html">Rectangular duct air velocity</a> · <a href="/tools/rectangular-duct-wrap.html">Rectangular duct insulation wrap</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>
