@@ -11,6 +11,7 @@
 <link rel="icon" href="./itools-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css?v=ticker-1">
 <link rel="stylesheet" href="./home-layout.css?v=1">
+<link rel="stylesheet" href="./tool-layout.css?v=1">
 <script defer src="./tools.js?v=mobile-1"></script>
 <script defer src="./expansion.js?v=mobile-1"></script>
 <script defer src="./documents.js"></script>
@@ -18,7 +19,7 @@
 <script defer src="./keypad.js"></script>
 <script defer src="./visuals.js"></script>
 <script defer src="./webmcp.js?v=agent-2"></script>
-<script defer src="./app.js?v=home-1"></script>
+<script defer src="./app.js?v=tool-1"></script>
 <script defer src="./ticker.js?v=1"></script>
 <script type="application/ld+json">
 {
@@ -183,19 +184,50 @@
     <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:info@isurvix.com">Email iSurvix</a>
   </nav>
 </footer>
-<dialog id="tool-dialog" aria-labelledby="tool-title">
-  <div class="dialog-header"><div><div id="tool-category"></div><h2 id="tool-title"></h2></div><button type="button" id="close" aria-label="Close tool">×</button></div>
-  <p id="tool-help"></p>
-  <form id="tool-form">
-    <div id="fields"></div>
-    <div id="keypad" hidden></div>
-    <div class="actions"><button class="primary" type="submit">Run tool</button><button type="reset">Reset</button></div>
-  </form>
-  <div class="result-panel">
-    <div class="result-header"><label for="tool-output">Result</label><a id="download" class="button-link" hidden>Download file</a><button id="copy" type="button" disabled>Copy result</button></div>
-    <textarea id="tool-output" readonly rows="3" placeholder="Your result will appear here"></textarea>
-    <p id="feedback" role="status"></p>
-    <div id="visual-result" hidden></div>
+<dialog id="tool-dialog" aria-labelledby="tool-title" aria-describedby="tool-help">
+  <div class="tool-topbar">
+    <button type="button" id="close" autofocus><span aria-hidden="true">←</span> Back to tools</button>
+    <span class="tool-workspace-label">iTools workbench</span>
+  </div>
+  <div class="tool-scroll">
+    <header class="tool-heading">
+      <p id="tool-category"></p>
+      <h2 id="tool-title"></h2>
+      <p id="tool-help"></p>
+    </header>
+    <div class="tool-columns">
+      <form id="tool-form" aria-labelledby="tool-input-title">
+        <div class="tool-card-heading">
+          <span class="tool-section-number" aria-hidden="true">01</span>
+          <h3 id="tool-input-title">Inputs</h3>
+        </div>
+        <div id="fields"></div>
+        <div id="keypad" hidden></div>
+        <div class="tool-actions">
+          <button class="primary" id="tool-run" type="submit">Run tool</button>
+          <button type="reset">Reset</button>
+        </div>
+      </form>
+      <section class="result-panel" aria-labelledby="tool-result-title" data-state="idle">
+        <div class="tool-card-heading">
+          <span class="tool-section-number" aria-hidden="true">02</span>
+          <h3 id="tool-result-title">Result</h3>
+          <span id="tool-state" class="tool-state" aria-hidden="true">Ready to run</span>
+        </div>
+        <div id="tool-result-empty" class="tool-result-empty">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="4"/><path d="M11 11h10m-10 5h10m-10 5h5"/></svg>
+          <p>Your result will appear here.</p>
+          <span>Complete the inputs, then run the tool.</span>
+        </div>
+        <textarea id="tool-output" aria-labelledby="tool-result-title" readonly rows="5" hidden></textarea>
+        <p id="feedback" role="status"></p>
+        <div class="tool-result-actions">
+          <a id="download" hidden>Download file</a>
+          <button id="copy" type="button" hidden disabled>Copy result</button>
+        </div>
+        <div id="visual-result" hidden></div>
+      </section>
+    </div>
   </div>
 </dialog>
 </body>
