@@ -1,6 +1,16 @@
 (() => {
-  const context = document.modelContext || navigator.modelContext;
+  // Recent Chromium uses Document. Older implementations used Navigator.
+  // Check capability before selecting a context and register only once.
+  const modern = document.modelContext;
+  const context = typeof modern?.registerTool === 'function' ? modern : navigator.modelContext;
   if (typeof context?.registerTool !== 'function') return;
+
+  function toolCatalog() {
+    if (typeof catalog === 'undefined' || !Array.isArray(catalog)) {
+      throw new Error('The iTools catalog could not load. Reload the page and try again.');
+    }
+    return catalog;
+  }
 
   const tools = [
     {
@@ -16,7 +26,7 @@
         const query = typeof input?.query === 'string' && input.query.trim();
         if (!query || query.length > 100) throw new Error('Enter a search term of 1 to 100 characters.');
         const terms = query.toLowerCase().split(/\s+/);
-        const matches = catalog.filter(tool => {
+        const matches = toolCatalog().filter(tool => {
           const content = [tool.name, tool.category, tool.subcategory, tool.help].join(' ').toLowerCase();
           return terms.every(term => content.includes(term));
         }).slice(0,12).map(tool => ({
@@ -39,7 +49,9 @@
       execute(input) {
         const {percentage,value} = input || {};
         if (!Number.isFinite(percentage) || !Number.isFinite(value)) throw new Error('Both inputs must be finite numbers.');
-        const result = catalog.find(tool => tool.slug === 'percentage-calculator').calculate(percentage,value);
+        const calculator = toolCatalog().find(tool => tool.slug === 'percentage-calculator');
+        if (!calculator) throw new Error('The percentage calculator could not load.');
+        const result = calculator.calculate(percentage,value);
         if (!Number.isFinite(result)) throw new Error('The result is outside the supported numeric range.');
         return {result};
       }
