@@ -27,6 +27,9 @@ const excelButton = document.querySelector('#excel');
 const pdfButton = document.querySelector('#pdf');
 let exporting = false;
 let nextRow = 0;
+const draftKey = 'itools.boq.draft.v1';
+let syncedDraft = null;
+const importStatus = document.querySelector('#boq-import-status');
 
 function make(tag,text = '',className = '') {
   const el = document.createElement(tag);
@@ -74,6 +77,7 @@ function addRow(index, example = [], focus = true) {
     row.closest('.boq-group').querySelector('button').focus();
     row.remove();
     recalculate();
+    saveDraft();
   });
   const error = make('p','','row-error');
   error.hidden = true;
@@ -81,6 +85,8 @@ function addRow(index, example = [], focus = true) {
   groups.querySelectorAll('.boq-row-body')[index].append(row);
   if (focus) row.querySelector('input').focus();
   recalculate();
+  if (focus) saveDraft();
+  return row;
 }
 
 for (const [index,group] of boqGroups.entries()) {
@@ -146,8 +152,81 @@ function recalculate() {
   excelButton.disabled = pdfButton.disabled = exporting || !lines.length || incomplete>0;
   return {lines,total,subtotals:subtotals.map(value=>value/scale),project:projectName.value.trim()||'Construction estimate',currency:currency.value,precision:precision()};
 }
-groups.addEventListener('input',recalculate);
-currency.addEventListener('change',recalculate);
+function saveDraft() {
+  try {
+    const rows = [...groups.querySelectorAll('.boq-row')].map(row => ({
+      group:Number(row.dataset.group),
+      values:Object.fromEntries([...row.querySelectorAll('input')].map(input => [input.dataset.key,input.value]))
+    }));
+    const serialized = JSON.stringify({project:projectName.value,currency:currency.value,rows});
+    sessionStorage.setItem(draftKey,serialized);
+    syncedDraft = serialized;
+  } catch {
+    // The worksheet still works when the browser disables or exhausts storage.
+  }
+}
+
+function loadDraft(replace = false) {
+  try {
+    const serialized = sessionStorage.getItem(draftKey);
+    if (replace && serialized === syncedDraft) return true;
+    const draft = JSON.parse(serialized);
+    if (!draft || typeof draft.project !== 'string' || !Array.isArray(draft.rows)
+        || !draft.rows.every(row => Number.isInteger(row?.group) && boqGroups[row.group]
+          && row.values && typeof row.values === 'object')) return false;
+    if (replace) groups.querySelectorAll('.boq-row-body').forEach(body => body.replaceChildren());
+    projectName.value = draft.project.slice(0,projectName.maxLength);
+    if ([...currency.options].some(option => option.value === draft.currency)) currency.value = draft.currency;
+    for (const {group,values} of draft.rows) {
+      const keep = key => typeof values[key] === 'string' ? values[key] : '';
+      const dimensions = Object.fromEntries(boqGroups[group].fields.map(({key}) => [key,keep(key)]));
+      addRow(group,[keep('description').slice(0,95),dimensions,keep('rate')],false);
+    }
+    syncedDraft = serialized;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function receiveCalculatorLine() {
+  const transfer = boqHandoff.parse(location.hash);
+  if (transfer === undefined) return;
+  history.replaceState(history.state,'',location.pathname+location.search);
+  if (!transfer || !Number.isFinite(boqGroups[transfer.group].quantity(transfer.dimensions))) {
+    importStatus.textContent = 'Could not add that calculator line. Recalculate it and try again.';
+    return;
+  }
+  const {group,description,dimensions} = transfer;
+  const section = groups.querySelectorAll('.boq-row-body')[group];
+  const unused = [...section.querySelectorAll('.boq-row')].find(row =>
+    [...row.querySelectorAll('input')].every(input => !input.validity.badInput
+      && (input.dataset.key === 'count' ? input.value === '1' : input.value === '')));
+  const row = unused || addRow(group,[description,dimensions],false);
+  if (unused) {
+    unused.querySelector('[data-key="description"]').value = description;
+    for (const [key,value] of Object.entries(dimensions)) unused.querySelector('[data-key="'+key+'"]').value = value;
+  }
+  const message = boqGroups[group].name+' line added. Enter a unit rate to price it.';
+  row.dataset.imported = '';
+  row.prepend(make('p',message,'boq-import-note'));
+  importStatus.textContent = message;
+  recalculate();
+  saveDraft();
+  row.tabIndex = -1;
+  requestAnimationFrame(()=>{
+    row.focus({preventScroll:true});
+    row.scrollIntoView({block:'nearest'});
+  });
+}
+
+function editDraft() {
+  recalculate();
+  saveDraft();
+}
+groups.addEventListener('input',editDraft);
+currency.addEventListener('change',editDraft);
+projectName.addEventListener('input',saveDraft);
 document.querySelector('#sample').addEventListener('click',()=>{
   const edited = [...groups.querySelectorAll('input')].some(input=>
     input.dataset.key==='count'?input.value!=='1':input.value.trim()!=='');
@@ -157,8 +236,19 @@ document.querySelector('#sample').addEventListener('click',()=>{
   [...groups.querySelectorAll('.boq-row-body')].forEach(body=>body.replaceChildren());
   demoLines.forEach((line,index)=>addRow(index,line,false));
   status.textContent = 'Example loaded.';
+  importStatus.textContent = '';
+  saveDraft();
 });
-boqGroups.forEach((_,index)=>addRow(index,[],false));
+if (!loadDraft()) boqGroups.forEach((_,index)=>addRow(index,[],false));
+recalculate();
+receiveCalculatorLine();
+addEventListener('hashchange',receiveCalculatorLine);
+addEventListener('pageshow',event => {
+  if (!event.persisted) return;
+  loadDraft(true);
+  recalculate();
+  receiveCalculatorLine();
+});
 
 const exportLibraries = {
   ExcelJS:'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',

@@ -12,6 +12,12 @@ The site can be read without JavaScript. Using the interactive tools requires a 
 - [About iTools](https://itools.live/about.html): Scope of the free tool library.
 - [Contact](https://itools.live/contact.html): iSurvix contact for questions, bugs and suggestions.
 
+## Standalone construction calculators
+
+- [Rebar Weight Calculator](https://itools.live/tools/rebar-weight.html)
+- [Concrete Volume Calculator](https://itools.live/tools/concrete-volume.html)
+- [Excavation Volume Calculator](https://itools.live/tools/excavation-volume.html)
+
 ## Optional
 
 - [Terms of use](https://itools.live/terms.html): Intended use and limitations of calculator and converter results.

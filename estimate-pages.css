@@ -1,0 +1,30 @@
+.estimate-page {max-width:1160px;padding-top:1rem}
+.estimate-page a {color:var(--green);text-underline-offset:.17em}
+.estimate-crumb {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;font-size:.84rem;color:var(--muted)}
+.estimate-intro {background:linear-gradient(125deg,#102d25,#214e3c);color:#f5fcf5;border-radius:1rem;padding:clamp(1.22rem,4vw,3rem)}
+.estimate-intro h1 {font-size:clamp(2rem,4.4vw,3.65rem);line-height:1.05}
+.estimate-intro p {max-width:65ch;margin-top:.7rem;color:#e0ede4}
+.estimate-intro .estimate-kicker {margin:0 0 .45rem;color:#d0ee9c;font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700}
+.estimate-grid,.estimate-notes {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1rem}
+.estimate-card {min-width:0;padding:clamp(.9rem,2.4vw,1.55rem);background:white;border:1px solid var(--border);border-radius:.85rem}
+.estimate-card h2,.estimate-related h2 {font-size:1.16rem;letter-spacing:-.022em;margin-bottom:.65rem}
+.estimate-card fieldset {border:0;padding:0;margin:0;min-width:0;display:grid;gap:.64rem}
+.estimate-card input,.estimate-actions button,#estimate-copy {min-height:44px}
+.estimate-card input {font-size:1rem}
+.estimate-unit {font-weight:400;color:var(--muted);margin-left:.45rem}
+.estimate-actions {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem}
+.estimate-result {background:#edf6ee}
+.estimate-result output:not([hidden]) {display:block;color:#16462d;background:#fff;border:1px solid #ceded0;border-radius:.6rem;padding:.6rem .8rem;font-size:clamp(1.45rem,3.2vw,2.15rem);font-weight:700;overflow-wrap:anywhere}
+.estimate-result #estimate-feedback:not(:empty) {margin-top:.55rem}
+#estimate-copy:not([hidden]) {margin-top:.7rem}
+.estimate-notes li+li {margin-top:.5rem}
+.estimate-notes ul {margin:0;padding-left:1.2rem}
+.estimate-formula {margin-bottom:.65rem;border-left:3px solid #4a8a5d;background:#edf5ec;padding:.55rem .7rem;overflow-wrap:anywhere}
+.estimate-related {margin-top:1.25rem}
+.estimate-related nav {display:flex;flex-wrap:wrap;gap:.6rem 1.15rem;margin-top:.55rem}
+@media (max-width:720px) {.estimate-grid,.estimate-notes {grid-template-columns:minmax(0,1fr)}}
+
+.estimate-output-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.7rem}
+.estimate-output-actions:has(>[hidden]+[hidden]) {margin-top:0}
+.estimate-output-actions #estimate-copy {margin-top:0}
+.estimate-send:not([hidden]) {display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--green);border-radius:.45rem;padding:.52rem .75rem;color:white;text-decoration:none}

@@ -10,9 +10,15 @@ Production files
   boq.html
   boq.css
   boq.js
+  boq-handoff.js
   style.css
   home-layout.css
   tool-layout.css
+  estimate-pages.css
+  estimate-pages.js
+  tools/rebar-weight.html
+  tools/concrete-volume.html
+  tools/excavation-volume.html
   tools.js
   expansion.js
   documents.js
@@ -75,7 +81,7 @@ Run python3 verify-agent.py https://YOUR-STAGING-DOMAIN against staging after
 deployment, and run it again against https://itools.live after publication.
 The script checks response types and headers, crawl files, page metadata,
 accessible links, and the remote MCP handshake and tools.
-The six sitemap entries are full HTML pages. Calculator and converter links
+The sitemap entries are full HTML pages. Calculator and converter links
 using /#slug are client-side views of the homepage. Update a URL's sitemap
 lastmod date when its content, metadata or structured data changes
 significantly. Use the date of the change, and leave unchanged URLs alone.
@@ -90,3 +96,8 @@ Run node verify-webmcp.cjs to check the WebMCP adapters with simulated browser
 APIs. For native verification use a compatible Chromium with WebMCP enabled.
 A browser without WebMCP support will continue to show the interactive site,
 with no WebMCP tools registered.
+
+Send to BOQ transfers dimensions from the three standalone calculators. Enter
+a unit rate in the worksheet to price each imported line. Worksheet edits are
+kept in session storage where available, so you can use the linked calculators
+in the same tab and return to the draft. No estimate data is sent to a server.

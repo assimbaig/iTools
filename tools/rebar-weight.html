@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebar Weight Calculator | iTools</title>
+<meta name="description" content="Estimate the theoretical weight of reinforcing steel in kilograms from bar diameter, cut length and bar count.">
+<link rel="canonical" href="https://itools.live/tools/rebar-weight.html">
+<link rel="icon" href="/itools-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/estimate-pages.css?v=2">
+<script defer src="/tools.js?v=mobile-1"></script>
+<script defer src="/boq-handoff.js?v=1"></script>
+<script defer src="/estimate-pages.js?v=2"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/#browse" class="header-link">Browse tools</a></nav>
+  </div>
+</header>
+<main class="wrap estimate-page" id="main">
+  <nav class="estimate-crumb" aria-label="Breadcrumb"><a href="/">Tool library</a><span aria-hidden="true">/</span><span>Construction estimates</span></nav>
+  <section class="estimate-intro" aria-labelledby="estimate-title">
+    <p class="estimate-kicker">Construction calculator</p>
+    <h1 id="estimate-title">Rebar Weight Calculator</h1>
+    <p>Estimate the theoretical weight of reinforcing steel in kilograms from bar diameter, cut length and bar count.</p>
+  </section>
+  <div class="estimate-grid">
+    <form class="estimate-card" id="estimate-form" data-tool="rebar-weight-calculator" aria-labelledby="estimate-inputs">
+      <h2 id="estimate-inputs">Inputs</h2>
+      <fieldset disabled>
+        <label for="estimate-0">
+          <span>Diameter</span><span class="estimate-unit">mm</span>
+          <input id="estimate-0" type="number" min="0" step="any" inputmode="decimal" required>
+        </label>
+        <label for="estimate-1">
+          <span>Length per bar</span><span class="estimate-unit">m</span>
+          <input id="estimate-1" type="number" min="0" step="any" inputmode="decimal" required>
+        </label>
+        <label for="estimate-2">
+          <span>Number of bars</span><span class="estimate-unit">bars</span>
+          <input id="estimate-2" type="number" min="0" step="1" inputmode="numeric" required>
+        </label>
+        <div class="estimate-actions">
+          <button type="submit" class="primary">Calculate</button>
+          <button type="button" id="estimate-example" data-values="12,8,10">Load example</button>
+          <button type="reset">Reset</button>
+        </div>
+      </fieldset>
+      <noscript><p>Enable JavaScript to calculate a result. The formula and worked example are available below.</p></noscript>
+    </form>
+    <section class="estimate-card estimate-result" aria-labelledby="estimate-result-label">
+      <h2 id="estimate-result-label">Result</h2>
+      <p id="estimate-empty">Enter your measurements, or load the worked example.</p>
+      <output id="estimate-value" form="estimate-form" hidden></output>
+      <p id="estimate-feedback" role="status"></p>
+      <div class="estimate-output-actions">
+        <a id="estimate-send" class="primary estimate-send" hidden>Send to BOQ</a>
+        <button type="button" id="estimate-copy" hidden>Copy result</button>
+      </div>
+    </section>
+  </div>
+  <div class="estimate-notes">
+    <section class="estimate-card"><h2>Formula and worked example</h2>
+      <p class="estimate-formula">Weight = π × (diameter in metres ÷ 2)² × length per bar × bar count × 7,850 kg/m³</p>
+      <p>Ten 12 mm bars, each 8 m long, weigh approximately <strong>71.03 kg</strong> using a steel density of 7,850 kg/m³.</p>
+    </section>
+    <section class="estimate-card"><h2>What the result includes</h2>
+      <ul><li>Uses theoretical steel density. Supplier weights and manufacturing tolerances can differ.</li><li>Use the full cut length if your estimate includes hooks or bends. Add laps, waste and allowances separately when they are outside the cut length.</li></ul>
+    </section>
+  </div>
+  <section class="estimate-related" aria-labelledby="estimate-related-title">
+    <h2 id="estimate-related-title">Continue your estimate</h2>
+    <p>Use the <a href="/boq.html">Construction BOQ Builder</a> to price your estimate and export an Excel workbook or PDF. Use Send to BOQ to carry the calculator inputs into the worksheet.</p>
+    <nav aria-label="Related construction calculators">
+      <a href="/tools/concrete-volume.html">Concrete Volume Calculator</a>
+      <a href="/tools/excavation-volume.html">Excavation Volume Calculator</a>
+    </nav>
+  </section>
+</main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>
+  </nav>
+</footer>
+</body>
+</html>

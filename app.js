@@ -25,6 +25,11 @@ const resultTitle = document.querySelector('#tool-result-title');
 const resultEmpty = document.querySelector('#tool-result-empty');
 const resultState = document.querySelector('#tool-state');
 const narrowToolLayout = matchMedia('(max-width:700px)');
+const standaloneToolPages = new Map([
+  ['rebar-weight-calculator','/tools/rebar-weight.html'],
+  ['concrete-volume-calculator','/tools/concrete-volume.html'],
+  ['rectangular-excavation','/tools/excavation-volume.html'],
+]);
 const legacySections = {
   'Everyday math': ['Percentages and proportions','Powers and rounding'],
   'Unit converters': ['General-purpose converters'],
@@ -268,6 +273,11 @@ function openTool(tool) {
   document.querySelector('#tool-category').textContent = tool.category;
   document.querySelector('#tool-title').textContent = tool.name;
   document.querySelector('#tool-help').textContent = tool.help;
+  const standaloneLink = document.querySelector('#tool-page-link');
+  const pageUrl = standaloneToolPages.get(tool.slug);
+  standaloneLink.hidden = !pageUrl;
+  if (pageUrl) standaloneLink.href = pageUrl;
+  else standaloneLink.removeAttribute('href');
   fields.replaceChildren();
   keypad.replaceChildren();
   keypad.hidden = tool.scientific === undefined;
