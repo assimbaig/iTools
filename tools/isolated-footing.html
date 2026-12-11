@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isolated footing calculator | Quantities and costs | iTools</title>
+<meta name="description" content="Measure excavation, blinding, concrete, reinforcement and formwork for rectangular isolated footings. Explore a 3D view and price an editable BOQ.">
+<link rel="canonical" href="https://itools.live/tools/isolated-footing.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/isolated-model.js"></script>
+<script defer src="/isolated.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Isolated footing calculator","url":"https://itools.live/tools/isolated-footing.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+<main class="wrap iso" id="main">
+<nav><a href="/engineering.html">Engineering</a> &nbsp; / &nbsp; Foundations</nav>
+<div class="row"><h1>Isolated footing</h1><button id="reset">Reset example</button></div>
+<p>Estimate quantities and costs for identical rectangular footings. Use dimensions from your approved drawings.</p>
+<div class="workspace">
+<section class="card left">
+<h2>Dimensions</h2><div class="fields"><label>Length X<span><input type="number" required inputmode="decimal" min="0" step="any" value="3">m</span></label>
+<label>Width Y<span><input type="number" required inputmode="decimal" min="0" step="any" value="2.4">m</span></label>
+<label>Thickness<span><input type="number" required inputmode="decimal" min="0" step="any" value="450">mm</span></label>
+<label>Footings<span><input type="number" required inputmode="decimal" min="0" step="1" value="2">qty</span></label>
+</div><h2>Earthwork</h2><div class="fields"><label>Excavation depth<span><input type="number" required inputmode="decimal" min="0" step="any" value="1.5">m</span></label>
+<label>Side clearance<span><input type="number" required inputmode="decimal" min="0" step="any" value="0.3">m</span></label>
+<label>Blinding<span><input type="number" required inputmode="decimal" min="0" step="any" value="75">mm</span></label>
+</div><h2>Bar schedule</h2><div class="fields"><label>Bar diameter<span><input type="number" required inputmode="decimal" min="0" step="any" value="16">mm</span></label>
+<label>End deduction<span><input type="number" required inputmode="decimal" min="0" step="any" value="50">mm</span></label>
+<label>Bars along X<span><input type="number" required inputmode="decimal" min="0" step="1" value="12">qty</span></label>
+<label>Bars along Y<span><input type="number" required inputmode="decimal" min="0" step="1" value="15">qty</span></label>
+</div><small>Clearance applies on each side. Deduct the end allowance from each end of a straight bar.</small></section>
+<div class="right">
+<section class="card model"><div class="row"><h2>Footing detail</h2><div class="modes"><button aria-pressed="true">3D</button><button aria-pressed="false">Plan</button><button aria-pressed="false">Section</button></div></div>
+<svg id="scene" viewBox="0 0 680 348" role="img" aria-label="Dimensioned footing illustration"></svg>
+<div class="row controls"><button aria-label="Rotate left" id="left">↶</button><button aria-label="Rotate right" id="right">↷</button><span>Drag to rotate</span><label><input type="checkbox" id="layers" checked> Separate layers</label></div>
+<small>One footing · Bars shown schematically above the pour for visibility.</small></section>
+<section class="summary"><div class="row"><div><small id="iso-count">ESTIMATED TOTAL</small><strong id="cost" aria-live="polite"></strong></div><a href="#pricing">Edit rates ↓</a></div><div id="strip"></div><div id="figures"></div></section>
+</div></div>
+<p id="error" role="alert"></p>
+<section class="card" id="pricing"><div class="row"><h2>Quantity and cost breakdown</h2><b>SAR · before tax</b></div>
+<p>Illustrative rates only. Replace them with your project rates. Steel costs are rounded per direction.</p>
+<div class="price heading"><span>Item</span><span>Quantity</span><span>Unit rate</span><span>Amount</span></div><div class="price"><label for="rate0">Excavation</label><span class="qty"></span><input type="number" id="rate0" min="0" step="any" inputmode="decimal" required value="45"><b></b></div><div class="price"><label for="rate1">Blinding</label><span class="qty"></span><input type="number" id="rate1" min="0" step="any" inputmode="decimal" required value="240"><b></b></div><div class="price"><label for="rate2">Concrete</label><span class="qty"></span><input type="number" id="rate2" min="0" step="any" inputmode="decimal" required value="310"><b></b></div><div class="price"><label for="rate3">Rebar</label><span class="qty"></span><input type="number" id="rate3" min="0" step="any" inputmode="decimal" required value="3.2"><b></b></div><div class="price"><label for="rate4">Formwork</label><span class="qty"></span><input type="number" id="rate4" min="0" step="any" inputmode="decimal" required value="45"><b></b></div><div class="row bottom"><span id="subtotal"></span><button id="add">Add to BOQ →</button></div>
+<small>Appends these items to your SAR estimate in this tab. Review and export Excel or PDF in the BOQ builder.</small></section>
+<details class="card"><summary>Measurement rules and worked examples</summary>
+<p>Excavation uses a rectangular pit with vertical sides and the entered working clearance. Blinding and footing volumes use the same plan area. Side formwork equals perimeter × thickness. Each straight bar weighs π × (diameter in mm ÷ 2,000)² × 7,850 × cut length in metres, in kg. Counts come from your bar schedule.</p>
+<p>Two 3 × 2.4 m footings at 450 mm thickness need 6.48 m³ of concrete. With 300 mm clearance per side and a 1.5 m pit depth, excavation is 3.6 × 3 × 1.5 × 2 = 32.4 m³.</p>
+<p>One 2 × 2 m footing at 400 mm thickness needs 1.6 m³ of concrete and 8 × 0.4 = 3.2 m² of side formwork.</p>
+<p>Excluded items include pedestals, laps, hooks, waste, backfill, shoring and taxes. This estimate does not verify structural capacity, reinforcement adequacy or excavation safety.</p></details>
+</main><footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

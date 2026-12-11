@@ -1,0 +1,59 @@
+.iso{max-width:1180px;padding:26px 0 48px;color:var(--ink)}
+.iso nav,.iso p,.iso small{font-size:14px;color:var(--muted)}
+.iso a{color:var(--green);text-decoration:none;font-weight:bold}
+.iso .row,.iso #figures{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.iso h1{font-size:clamp(27px,4vw,40px);line-height:1.2;letter-spacing:-.045em;margin:12px 0 4px}
+.iso p{margin:6px 0 18px}
+.iso h2{font-size:19px;letter-spacing:-.03em;margin:0}
+.iso .card,.iso .summary{background:white;border:1px solid var(--border);padding:22px;border-radius:18px;box-shadow:0 5px 15px #16342105}
+.iso .workspace{display:grid;grid-template-columns:345px minmax(0,1fr);gap:18px}
+.iso .left h2:not(:first-child){border-top:1px solid var(--border);padding-top:14px}
+.iso .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:10px 0 15px}
+.iso label{font-size:13px;font-weight:600}
+.iso label span{border:1px solid var(--border);border-radius:9px;padding:0 10px;display:flex;align-items:center;font-size:12px;color:var(--muted);margin-top:4px;background:#fafcfa}
+.iso label span:focus-within{outline:2px solid var(--green)}
+.iso label input[type=number]{appearance:textfield;outline:none;min-width:0;background:none;border:none;margin:0;padding:8px 0;color:var(--ink);font-size:17px}
+.iso input::-webkit-inner-spin-button{appearance:none}
+.iso .right{display:flex;flex-direction:column;gap:16px}
+.iso .model{display:flex;flex-direction:column;flex:1;justify-content:space-between;background:radial-gradient(#dce8e3 .8px,transparent 1px) 0 0/17px 17px,white}
+.iso button{font-size:14px;font-weight:bold;color:var(--green)}
+.iso .modes{display:flex;background:#edf2f0;padding:4px;border-radius:10px}
+.iso .modes button{background:none;border:0;padding:7px 14px}
+.iso .modes button[aria-pressed=true],.iso #add{background:var(--green);color:white}
+.iso #scene{width:100%;touch-action:pan-y;cursor:grab;user-select:none;min-height:190px}
+.iso .controls{justify-content:flex-start;color:var(--muted);font-size:13px}
+.iso .controls label{display:flex;align-items:center;gap:7px;margin-left:auto}
+.iso .controls input{margin:0;width:17px;height:17px;accent-color:var(--green)}
+.iso .controls button{font-size:19px;padding:3px 12px}
+.iso small{display:block;font-size:12px;margin-top:8px}
+.iso .summary{background:linear-gradient(115deg,var(--hero-start,#10382c),var(--hero-end,#185641));color:white;border:none}
+.iso .summary small{color:#e2eee8;margin:0;letter-spacing:.04em}
+.iso #cost{font-size:30px;letter-spacing:-.04em}
+.iso .summary a{color:white;font-size:14px;border:1px solid #ffffff60;border-radius:9px;padding:8px 14px}
+.iso #strip{display:flex;gap:3px;border-radius:4px;overflow:hidden;margin:13px 0;height:8px}
+.iso #figures b{font-size:16px}
+.iso #pricing,.iso details{margin-top:16px}
+.iso .price{display:grid;grid-template-columns:1.3fr 1fr .7fr 1fr;align-items:center;text-align:right;gap:18px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px;font-variant-numeric:tabular-nums}
+.iso .price :first-child{text-align:left}
+.iso .price label{font-size:15px}
+.iso .price input{text-align:right;min-width:0;margin:0;font-size:16px}
+.iso .heading{font-size:12px;color:var(--muted)}
+.iso .bottom{margin-top:18px;font-weight:bold;font-size:20px}
+.iso #add{padding:13px 24px}
+.iso button:disabled{opacity:.45}
+.iso summary{font-weight:bold;cursor:pointer}
+.iso #error:not(:empty){position:sticky;bottom:5px;padding:12px;color:#92280e;background:#fff0e6;border-radius:10px}
+@media(max-width:890px){
+.iso{width:calc(100% - 26px)}
+.iso .workspace{grid-template-columns:minmax(0,1fr)}
+.iso .card,.iso .summary{padding:15px}
+.iso .price{grid-template-columns:1.05fr 1fr .8fr 1fr;gap:5px;font-size:12px;overflow-wrap:anywhere}
+.iso .price label{font-size:12px}
+.iso .price input{padding:7px 4px}
+.iso .modes button{padding:7px 10px}
+.iso .controls span{display:none}
+.iso #cost{font-size:23px}
+.iso #figures{justify-content:flex-start;gap:14px}
+.iso #scene{min-height:0}
+.iso #add{width:100%}
+}
