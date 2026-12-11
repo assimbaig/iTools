@@ -1,0 +1,135 @@
+/* Green keeps the original iTools colors. Alternatives share the same interface tokens. */
+:root[data-palette="blue"] {
+  --ink:#12263b; --muted:#435970; --border:#bccfe1; --green:#145286;
+  --active:#dceefa; --leaf:#2b78b0; --page:#f4f8fc; --soft:#eaf3fa;
+  --hero-start:#0c2540; --hero-end:#153d64; --hero-glow:#23557b;
+  --hero-line:#6588aa; --hero-light:#dfeeff; --hero-accent:#a9dcff;
+  --hero-hover:#d0ecff; --art-hue:92deg;
+}
+:root[data-palette="violet"] {
+  --ink:#2a2042; --muted:#59506a; --border:#d5c8e4; --green:#5e4085;
+  --active:#eee3f7; --leaf:#7b56a1; --page:#faf7fc; --soft:#f3ecf8;
+  --hero-start:#261b3c; --hero-end:#44315f; --hero-glow:#584573;
+  --hero-line:#8d79a5; --hero-light:#f0e7ff; --hero-accent:#e2c6ff;
+  --hero-hover:#f1ddff; --art-hue:150deg;
+}
+:root[data-palette="copper"] {
+  --ink:#39251c; --muted:#684d40; --border:#decabc; --green:#873e20;
+  --active:#fae5d6; --leaf:#a9572e; --page:#fcf8f4; --soft:#f9eee5;
+  --hero-start:#3b241a; --hero-end:#603725; --hero-glow:#794b35;
+  --hero-line:#ad8069; --hero-light:#ffeadd; --hero-accent:#ffcda8;
+  --hero-hover:#ffe5cf; --art-hue:-128deg;
+}
+
+.header-inner.has-palette {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  column-gap:clamp(.5rem, 2vw, 1.5rem);
+}
+.palette-picker {
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  font-size:.8rem;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.palette-picker select {
+  min-height:44px;
+  width:auto;
+  padding:.35rem .5rem;
+  background:#fff;
+  color:var(--ink);
+  font-size:1rem;
+}
+.palette-swatch {
+  width:.85rem;
+  height:.85rem;
+  border-radius:50%;
+  background:var(--green);
+}
+@media (max-width:560px) {
+  .header-inner.has-palette {
+    grid-template-columns:minmax(0,1fr) auto;
+    row-gap:.2rem;
+    padding-block:.15rem .5rem;
+  }
+  .palette-picker {
+    grid-column:1/-1;
+    justify-self:end;
+  }
+}
+@media (max-width:360px) {
+  .has-palette .logo img {width:min(100%,135px)}
+}
+
+html[data-palette] {color:var(--ink);background:var(--page);accent-color:var(--green)}
+html[data-palette] :focus-visible {outline-color:var(--green)}
+
+[data-palette] :is(.home-intro,.estimate-intro,.boq-heading) {
+  border-color:var(--hero-end);
+  background:radial-gradient(ellipse at 103% 8%,var(--hero-glow),transparent 48%),
+    linear-gradient(130deg,var(--hero-start),var(--hero-end));
+}
+[data-palette] :is(.home-summary,.home-search label,.home-shortcuts>span,.home-overview,
+  .estimate-intro p,.boq-breadcrumb,.boq-heading p) {color:var(--hero-light)}
+[data-palette] :is(.home-intro .home-kicker,.estimate-intro .estimate-kicker) {color:var(--hero-accent)}
+[data-palette] .home-search-field:focus-within {outline-color:var(--hero-accent)}
+[data-palette] :is(.home-intro,.workbench-title) button:focus-visible {outline-color:var(--hero-light)}
+[data-palette] .home-search-row button {
+  background:var(--hero-accent);
+  border-color:var(--hero-accent);
+  color:var(--hero-start);
+}
+[data-palette] .home-search-row button:hover {background:var(--hero-hover)}
+[data-palette] .home-shortcuts button {
+  border-color:var(--hero-line);
+  background:var(--hero-end);
+  color:var(--hero-light);
+}
+[data-palette] .home-shortcuts button:hover {background:var(--hero-glow)}
+[data-palette] :is(.overview-stats,.overview-stats>div+div) {border-color:var(--hero-line)}
+[data-palette] .overview-drawing {filter:hue-rotate(var(--art-hue))}
+[data-palette] .home-search-field svg {stroke:var(--green)}
+
+[data-palette] :is(.home-ticker,.home-library .pane-heading,.boq-group-header,
+  .boq-value output,.estimate-result,.estimate-formula) {background:var(--soft)}
+[data-palette] .home-library .directory-heading {background:var(--page)}
+[data-palette] :is(.home-ticker,.home-feature,#tool-dialog,#tool-form,#tool-dialog .result-panel,
+  .tool-topbar,#tool-dialog #tool-output,.tool-result-empty,.estimate-result output:not([hidden])) {
+  border-color:var(--border);
+}
+[data-palette] .home-feature:hover {border-color:var(--green);background:var(--soft)}
+[data-palette] :is(.pane-number,.feature-mark:not(.feature-math,.feature-fx,.feature-doc),
+  .tool-section-number,.result-panel:not([data-state=busy],[data-state=error]) .tool-state,.boq-total) {
+  background:var(--active);
+  color:var(--green);
+}
+[data-palette] :is(#tool-dialog,#tool-dialog .result-panel) {background:var(--page)}
+[data-palette] #tool-dialog::backdrop {background:var(--hero-start);opacity:.8}
+[data-palette] .tool-result-empty {background:var(--soft);color:var(--muted)}
+[data-palette] .tool-result-empty svg {stroke:var(--green)}
+[data-palette] :is(#close,.tool-heading #tool-category,.estimate-result output:not([hidden]),
+  #tool-dialog #tool-output,.boq-total span,#sample) {color:var(--green)}
+[data-palette] :is(.tool-workspace-label,.tool-heading #tool-help) {color:var(--muted)}
+[data-palette] :is(.estimate-formula,.boq-row[data-imported]) {border-color:var(--green)}
+[data-palette] .tool-result-actions a:not([hidden]) {background:var(--green);border-color:var(--green)}
+[data-palette] #tool-form input[type=file]::file-selector-button {
+  background:var(--soft);
+  border-color:var(--border);
+  color:var(--green);
+}
+[data-palette] .pane-heading::before {background:var(--leaf)}
+[data-palette] :is(.category-button,.subcategory-button):hover,
+[data-palette] :is(.outline-toggle,.key-special,#count) {background:var(--soft)}
+[data-palette] :is(.category-button,.subcategory-button)[aria-pressed=true] {
+  background:var(--active);
+  color:var(--green);
+  box-shadow:inset 3px 0 var(--green);
+}
+[data-palette] :is(.tool-icon,.outline-toggle[aria-expanded=true]) {
+  background:var(--active);
+  color:var(--green);
+}
+[data-palette] :is(.outline-toggle,#count,input,select,textarea) {border-color:var(--border)}
+[data-palette] .tool-link:hover {background:var(--soft);border-color:var(--green)}
