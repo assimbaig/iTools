@@ -9,7 +9,7 @@
   const catalogFiles = [
     '/tools.js?v=mobile-1',
     '/expansion.js?v=finance1',
-    '/document-catalog.js?v=1',
+    '/document-catalog.js?v=2',
     '/currency.js',
     '/keypad.js'
   ];

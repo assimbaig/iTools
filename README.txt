@@ -1,8 +1,8 @@
 iTools — Free online tools
 
-The directory includes 1,326 free tools across 21 main categories, including
+The directory includes 1,332 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
-conversions, 16 document/image/OCR tools and a daily-updated currency converter.
+conversions, 22 document/image/OCR tools and a daily-updated currency converter.
 The homepage introduces five tool collections and searches the dedicated directory.
 The directory shows main categories, subcategories and results side by side on desktop.
 
@@ -42,7 +42,15 @@ Finance and business estimates
   Run node build-finance.cjs after modifying finance-model.js.
   Run node verify-finance.cjs for example, validation and schedule checks.
 
+PDF, OCR and document tools
+  Run node build-document-catalog.cjs and node build-document-pages.cjs
+  after editing document tool definitions. Run node verify-documents-stage.cjs.
+
 Production files
+  document-page.js
+  pdf-organizer.js
+  documents-stage.css
+  Tool pages listed in document-routes.json
   finance-model.js
   finance-page.js
   finance.css
