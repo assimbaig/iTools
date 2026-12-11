@@ -1,6 +1,6 @@
 iTools — Free online tools
 
-The directory includes 1,311 free tools across 21 main categories, including
+The directory includes 1,326 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
 conversions, 16 document/image/OCR tools and a daily-updated currency converter.
 The homepage introduces five tool collections and searches the dedicated directory.
@@ -38,7 +38,15 @@ Project management and commercial estimating
   Run node verify-project.cjs for worked examples and validation.
   Price a fully rated BOQ as a tender to prefill direct costs and currency.
 
+Finance and business estimates
+  Run node build-finance.cjs after modifying finance-model.js.
+  Run node verify-finance.cjs for example, validation and schedule checks.
+
 Production files
+  finance-model.js
+  finance-page.js
+  finance.css
+  New tool pages listed in finance-routes.json
   project-model.js
   project-page.js
   project.css

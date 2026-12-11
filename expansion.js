@@ -372,4 +372,21 @@ catalog.push({"slug":"material-reconciliation","name":"Material reconciliation",
 catalog.push({"slug":"milestone-payment-allocation","name":"Milestone payment allocation","category":"Business","subcategory":"Commercial estimating","href":"/tools/milestone-payment-allocation.html","fields":[]});
 catalog.push({"slug":"indexed-cost-escalation","name":"Indexed cost escalation","category":"Business","subcategory":"Commercial estimating","href":"/tools/indexed-cost-escalation.html","fields":[]});
 // end project catalog
+// finance catalog
+catalog.push({"slug":"loan-amortization","name":"Fixed-rate loan amortization","category":"Business","subcategory":"Loans and savings","href":"/tools/loan-amortization.html","fields":[]});
+catalog.push({"slug":"simple-interest-term","name":"Simple interest for a fixed term","category":"Business","subcategory":"Loans and savings","href":"/tools/simple-interest-term.html","fields":[]});
+catalog.push({"slug":"compound-savings-plan","name":"Compound savings with deposits","category":"Business","subcategory":"Loans and savings","href":"/tools/compound-savings-plan.html","fields":[]});
+catalog.push({"slug":"effective-annual-interest","name":"Effective annual interest rate","category":"Business","subcategory":"Loans and savings","href":"/tools/effective-annual-interest.html","fields":[]});
+catalog.push({"slug":"monthly-savings-target","name":"Monthly savings target","category":"Business","subcategory":"Loans and savings","href":"/tools/monthly-savings-target.html","fields":[]});
+catalog.push({"slug":"target-profit-sales","name":"Sales volume for profit target","category":"Business","subcategory":"Business finance","href":"/tools/target-profit-sales.html","fields":[]});
+catalog.push({"slug":"operating-profit-summary","name":"Operating profit summary","category":"Business","subcategory":"Business finance","href":"/tools/operating-profit-summary.html","fields":[]});
+catalog.push({"slug":"cash-runway-estimate","name":"Cash runway estimate","category":"Business","subcategory":"Business finance","href":"/tools/cash-runway-estimate.html","fields":[]});
+catalog.push({"slug":"three-month-cash-flow","name":"Three-month cash flow forecast","category":"Business","subcategory":"Business finance","href":"/tools/three-month-cash-flow.html","fields":[]});
+catalog.push({"slug":"inventory-reorder-point","name":"Inventory reorder point","category":"Business","subcategory":"Business finance","href":"/tools/inventory-reorder-point.html","fields":[]});
+catalog.push({"slug":"inventory-turnover-days","name":"Inventory turnover and days","category":"Business","subcategory":"Business finance","href":"/tools/inventory-turnover-days.html","fields":[]});
+catalog.push({"slug":"receivable-days","name":"Accounts receivable days","category":"Business","subcategory":"Business finance","href":"/tools/receivable-days.html","fields":[]});
+catalog.push({"slug":"early-payment-discount","name":"Early-payment discount comparison","category":"Business","subcategory":"Business finance","href":"/tools/early-payment-discount.html","fields":[]});
+catalog.push({"slug":"shipment-landed-cost","name":"Shipment landed cost","category":"Business","subcategory":"Business finance","href":"/tools/shipment-landed-cost.html","fields":[]});
+catalog.push({"slug":"straight-line-depreciation","name":"Straight-line depreciation estimate","category":"Business","subcategory":"Business finance","href":"/tools/straight-line-depreciation.html","fields":[]});
+// end finance catalog
 // end of expansion
