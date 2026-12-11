@@ -12,7 +12,7 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://itools.live').rstrip('/')
 SITE = 'https://itools.live'
 ESTIMATORS = ['/tools/rebar-weight.html', '/tools/concrete-volume.html', '/tools/excavation-volume.html']
 COLLECTIONS = ['/engineering.html', '/documents.html', '/calculators.html', '/converters.html', '/everyday.html']
-PAGES = ['/', '/directory.html', *COLLECTIONS, '/boq.html', '/about.html', '/contact.html', '/terms.html', '/privacy.html'] + ESTIMATORS
+PAGES = ['/', '/sitemap.html', '/directory.html', *COLLECTIONS, '/boq.html', '/about.html', '/contact.html', '/terms.html', '/privacy.html'] + ESTIMATORS
 
 
 def get(path, headers=None, payload=None, expected=200):
@@ -62,6 +62,7 @@ for path in PAGES:
     assert "github.com/" not in text.lower(), path
     page = Page(text)
     assert page.tags['title']
+    assert any(tag.get('href') == '/sitemap.html' for tag in page.tags['a']), path
     assert any(tag.get('name') == 'description' and tag.get('content') for tag in page.tags['meta'])
     assert {'rel': 'canonical', 'href': SITE + path} in page.tags['link']
 home = Page(html)
@@ -79,6 +80,10 @@ for path in COLLECTIONS:
     assert '/directory.html?category=' in collection, path
 assert 'id="directory"' in get('/directory.html')[1]
 
+map_page = Page(get('/sitemap.html')[1])
+map_links = {tag.get('href') for tag in map_page.tags['a']}
+assert {*PAGES, '/sitemap.xml'} <= map_links
+
 headers, robots = get('/robots.txt')
 assert headers.get_content_type() == 'text/plain'
 assert {'User-agent: *', 'Allow: /', 'Content-Signal: search=yes, ai-train=no',
@@ -94,11 +99,11 @@ for entry in entries:
     assert stamp == modified.isoformat() and modified <= date.today(), stamp
 headers, llms = get('/llms.txt')
 assert headers.get_content_type() == 'text/plain'
-assert all(SITE + path in llms for path in ['/index.md', '/directory.html', '/boq.html', '/contact.html'] + ESTIMATORS + COLLECTIONS)
+assert all(SITE + path in llms for path in ['/index.md', '/sitemap.html', '/directory.html', '/boq.html', '/contact.html'] + ESTIMATORS + COLLECTIONS)
 headers, markdown = get('/index.md')
 assert headers.get_content_type() == 'text/markdown'
 assert markdown.startswith('# iTools')
-assert all(SITE + path in markdown for path in ['/directory.html'] + ESTIMATORS + COLLECTIONS)
+assert all(SITE + path in markdown for path in ['/sitemap.html', '/directory.html'] + ESTIMATORS + COLLECTIONS)
 for accept, content_type in [
     ('text/markdown', 'text/markdown'),
     ('text/markdown, text/html;q=0.5', 'text/markdown'),

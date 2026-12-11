@@ -30,5 +30,6 @@ The homepage and topic pages can be read without JavaScript. Using the interacti
 
 - [Terms of use](https://itools.live/terms.html): Intended use and limitations of calculator and converter results.
 - [Privacy information](https://itools.live/privacy.html): Browser file processing and external requests.
-- [Sitemap](https://itools.live/sitemap.xml): Canonical web pages.
+- [Site Map](https://itools.live/sitemap.html): Main pages grouped by purpose.
+- [XML sitemap](https://itools.live/sitemap.xml): Canonical web pages.
 - [MCP server card](https://itools.live/.well-known/mcp/server-card.json): Public metadata for retrieving featured links and calculating percentages.

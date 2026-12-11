@@ -45,6 +45,7 @@ Production files
   terms.html
   privacy.html
   robots.txt
+  sitemap.html
   sitemap.xml
   llms.txt
   index.md
