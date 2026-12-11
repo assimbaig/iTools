@@ -6,8 +6,10 @@
 <meta name="theme-color" content="#ffffff">
 <title>iTools — Free calculators, converters and OCR</title>
 <meta name="description" content="Free online calculators, document converters, OCR, text tools and construction estimators. No account required.">
+<link rel="canonical" href="https://itools.live/">
+<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown homepage">
 <link rel="icon" href="./itools-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=mobile-1">
+<link rel="stylesheet" href="./style.css?v=agent-1">
 <script defer src="./tools.js?v=mobile-1"></script>
 <script defer src="./expansion.js?v=mobile-1"></script>
 <script defer src="./documents.js"></script>
@@ -15,6 +17,63 @@
 <script defer src="./keypad.js"></script>
 <script defer src="./visuals.js"></script>
 <script defer src="./app.js?v=mobile-1"></script>
+<script defer src="./webmcp.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://itools.live/#organization",
+      "name": "iTools",
+      "url": "https://itools.live/",
+      "logo": "https://itools.live/itools-logo.svg",
+      "description": "A free online tool library in the iSurvix product family.",
+      "sameAs": [
+        "https://github.com/assimbaig/iTools"
+      ],
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "iSurvix",
+        "url": "https://isurvix.com/"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "general inquiries",
+        "email": "info@isurvix.com",
+        "url": "https://itools.live/contact.html"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://itools.live/#website",
+      "name": "iTools",
+      "url": "https://itools.live/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://itools.live/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://itools.live/#application",
+      "url": "https://itools.live/",
+      "name": "iTools tool library",
+      "description": "Free calculators, converters, OCR and other browser tools.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any operating system with a supported web browser",
+      "isPartOf": {
+        "@id": "https://itools.live/#website"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,9 +105,23 @@
       <nav id="pagination" aria-label="Tool results pages"></nav>
     </section>
   </div>
-  <noscript>Enable JavaScript to use the tools.</noscript>
+  <section class="site-guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">What you can do with iTools</h2>
+    <p>iTools is a free collection of over 1,000 calculators and utilities. Browse by category or search by task. You can use the tools without creating an account.</p>
+    <div class="site-guide-grid">
+      <section><h3>Engineering and construction</h3><p>Find civil, electrical and mechanical calculators for quantities, loads, power and flow. The <a href="/boq.html">Construction BOQ Builder</a> prices excavation, concrete and rebar using your inputs and exports Excel or PDF.</p></section>
+      <section><h3>Documents and OCR</h3><p>Combine or split PDFs, convert office and data files, and <a href="/#scanned-pdf-to-text-ocr">extract text from scanned PDFs</a>. File conversion and OCR run in your browser. Some tools download processing libraries on first use.</p></section>
+      <section><h3>Currency, units and everyday math</h3><p>Use the <a href="/#live-currency-converter">currency converter</a> for daily reference rates, convert metric and imperial units, or work through a calculation with the <a href="/#standard-calculator">standard calculator</a>.</p></section>
+    </div>
+  </section>
+  <noscript><p>JavaScript is required to run the calculators and converters. The tool descriptions and site information are available above.</p></noscript>
 </main>
-<footer class="wrap"><span>© 2026 iTools. Smart tools. Clear results.</span><span>Part of the iSurvix product family · <a href="https://isurvix.com/">isurvix.com</a></span></footer>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:info@isurvix.com">Email iSurvix</a>
+  </nav>
+</footer>
 <dialog id="tool-dialog" aria-labelledby="tool-title">
   <div class="dialog-header"><div><div id="tool-category"></div><h2 id="tool-title"></h2></div><button type="button" id="close" aria-label="Close tool">×</button></div>
   <p id="tool-help"></p>

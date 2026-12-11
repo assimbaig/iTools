@@ -1,0 +1,6 @@
+<FilesMatch "^server-card(\.schema)?\.json$">
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET"
+    Header always set Access-Control-Allow-Headers "Content-Type"
+    Header always set Cache-Control "public, max-age=3600"
+</FilesMatch>

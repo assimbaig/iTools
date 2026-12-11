@@ -20,10 +20,31 @@ Production files
   app.js
   itools-logo.svg
   itools-icon.svg
+  about.html
+  contact.html
+  terms.html
+  privacy.html
+  robots.txt
+  sitemap.xml
+  llms.txt
+  index.md
+  webmcp.js
+  .htaccess
+  representation.php
+  mcp.php
+  .well-known/mcp/.htaccess
+  .well-known/mcp/server-card.json
+  .well-known/mcp/server-card.schema.json
 
 Hostinger
 Back up the existing site and confirm its serving directory in hPanel.
-Upload the fourteen production files together to a staging directory first.
+Upload the production files together before testing on staging, including the
+two .htaccess files and the nested .well-known directory. If the destination
+already has .htaccess rules, merge the iTools rules with them and keep unrelated
+hosting settings. The homepage is static for ordinary visits. Markdown
+negotiation and remote MCP require a PHP-enabled Apache or LiteSpeed hosting
+target, with rewrite and response-header directives allowed. Check that the CDN
+does not serve cached HTML for Markdown requests or vice versa.
 Verify desktop and mobile category navigation, search, direct links, calculators,
 and document downloads. Then publish the files together to the serving directory
 and check the domain over HTTPS. Restore the previous files if release fails.
@@ -45,3 +66,17 @@ in each tool. Unit factors follow NIST SP 330 and NIST Handbook 44.
 
 The Construction BOQ builder exports editable XLSX formulas and a paginated
 PDF report. Export engines load on demand and estimates stay in the browser.
+
+Agent discovery verification
+Run python3 verify-agent.py https://YOUR-STAGING-DOMAIN against staging after
+deployment, and run it again against https://itools.live after publication.
+The script checks response types and headers, crawl files, page metadata,
+accessible links, and the remote MCP handshake and tools.
+The six sitemap entries are full HTML pages. Calculator and converter links
+using /#slug are client-side views of the homepage.
+WebMCP can search the browser catalog and calculate a percentage. The separate
+remote service at /mcp.php provides the featured links and percentage tools.
+The server card follows the proposed SEP-1649 format and points to a local
+schema for the fields this site publishes. WebMCP availability depends on the
+browser. The proposed robots.txt policy permits search and signals
+ai-train=no. It does not specify an ai-input preference.

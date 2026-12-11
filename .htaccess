@@ -1,0 +1,15 @@
+# Hostinger Apache/LiteSpeed release settings for iTools.
+AddType text/markdown .md
+AddType application/json .json
+
+RewriteEngine On
+# Only the homepage is negotiated. Normal HTML visits remain static.
+RewriteCond %{HTTP:Accept} "(^|,)[[:space:]]*text/markdown([[:space:]]*(;|,|$))" [NC]
+RewriteRule ^(?:index\.html)?$ representation.php [L]
+
+<FilesMatch "^(index\.html|representation\.php)$">
+    Header always merge Vary "Accept"
+    Header always set Cache-Control "private, no-store"
+    Header always add Link "<https://itools.live/index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header always add Link "<https://itools.live/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+</FilesMatch>
