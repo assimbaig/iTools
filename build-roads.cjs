@@ -10,6 +10,7 @@ for(const [id,m] of catalog){
   const example=calculate(id,m.fields.map(field=>field[2])).map(q=>q.name+' '+format(q.quantity)+' '+q.unit).join(' · ');
   const fields=m.fields.map(([name,unit,value,type])=>
     '<label>'+name+'<span><input type="number" inputmode="'+(type==='integer'?'numeric':'decimal')+'" min="0" step="'+(type==='integer'?'1':'any')+'" value="'+value+'" required>'+unit+'</span></label>').join('\n');
+  const pavementControls='<div class="visual-toolbar" aria-label="Pavement views"><button type="button" data-pavement-view="0" aria-pressed="true">Section</button><button type="button" data-pavement-view="1" aria-pressed="false">Compare material mass</button></div><small class="visual-note" id="pavement-view-note" role="status"></small>';
   const description='Estimate '+m.name.toLowerCase()+' using metric measurements. Review the method and transfer order quantities into a priced BOQ.';
   const related=catalog.filter(([key,entry])=>key!==id&&entry.category===m.category).slice(0,2);
   fs.writeFileSync('.'+route(id),`<!doctype html>
@@ -25,10 +26,10 @@ for(const [id,m] of catalog){
 <link rel="stylesheet" href="/isolated.css">
 <link rel="stylesheet" href="/foundation.css">
 <link rel="stylesheet" href="/finishes.css">
-<link rel="stylesheet" href="/roads.css">
+<link rel="stylesheet" href="/roads.css">${id==='pavement-layer-takeoff'?'\n<link rel="stylesheet" href="/interactive-visuals.css"><script defer src="/visual-controls.js"></script>':''}
 <script src="/palette.js?v=1"></script>
 <script defer src="/roads-model.js"></script>
-<script defer src="/roads-page.js"></script>
+<script defer src="/roads-page.js${id==='pavement-layer-takeoff'?'?v=visual1':''}"></script>
 </head>
 ${header}
 <main class="wrap iso foundation finishes roads" data-roads="${id}" id="main">
@@ -42,7 +43,7 @@ ${header}
 <small>Transfer quantities for pricing and Excel or PDF export.</small>
 </section>
 <div class="right">
-${m.sketch?'<section class="card model"><h2>Measurement sketch</h2><svg id="road-drawing" viewBox="0 0 440 200" role="img" aria-label="'+m.name+' schematic"></svg><small>Schematic · dimensions and allowances follow the entered detail.</small></section>':''}
+${m.sketch?'<section class="card model"><h2>Measurement sketch</h2><svg id="road-drawing" viewBox="0 0 440 200" role="img" aria-label="'+m.name+' schematic"></svg>'+(id==='pavement-layer-takeoff'?pavementControls:'<small>Schematic · dimensions and allowances follow the entered detail.</small>')+'</section>':''}
 <section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
 </div></div>
 <section class="card rules"><h2>Measurement method</h2><p>${m.rule}</p>

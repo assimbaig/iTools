@@ -12,9 +12,10 @@
 <link rel="stylesheet" href="/foundation.css">
 <link rel="stylesheet" href="/finishes.css">
 <link rel="stylesheet" href="/services.css">
+<link rel="stylesheet" href="/interactive-visuals.css">
 <script src="/palette.js?v=1"></script>
 <script defer src="/services-model.js"></script>
-<script defer src="/services-page.js"></script>
+<script defer src="/services-page.js?v=visual1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -44,7 +45,7 @@
 <small>Transfer quantities for pricing and Excel or PDF export.</small>
 </section>
 <div class="right">
-<section class="card model"><h2>Measurement sketch</h2><svg id="service-drawing" viewBox="0 0 440 200" role="img" aria-label="Solar roof fit and module count schematic"></svg><small>Schematic · dimensions and allowances follow the entered detail.</small></section>
+<section class="card model"><h2>Measurement sketch</h2><svg id="service-drawing" viewBox="0 0 440 200" role="img" aria-label="Solar roof fit and module count schematic"></svg><div class="visual-toolbar"><button type="button" id="rotate-modules">Rotate modules 90°</button></div><small class="visual-note" id="roof-alternate" role="status"></small><small>Schematic · dimensions and allowances follow the entered detail.</small></section>
 <section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
 </div></div>
 <section class="card rules"><h2>Measurement method</h2><p>Count whole modules along each rectangular axis using the module footprint on plan and gaps only between adjacent modules. Use net roof dimensions after deducting access strips, obstacles and setbacks.</p>

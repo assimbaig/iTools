@@ -13,6 +13,38 @@
   const currency=page.querySelector('#project-currency');
   const headers=['Month','Payment','Principal','Interest','Balance'];
   let latest;
+  const loanVisual=page.querySelector('#loan-visual');
+  const loanMonth=page.querySelector('#loan-month');
+  function drawLoan(){
+    if(!loanVisual||!latest?.payments)return;
+    const svg=page.querySelector('#loan-curve');
+    svg.replaceChildren();
+    const [principal]=latest.values;
+    const term=latest.payments.length;
+    const series=[principal,...latest.payments.map(payment=>payment[4])];
+    loanMonth.max=term;
+    const month=Math.min(Number(loanMonth.value),term);
+    const x=i=>42+i*375/term;
+    const y=value=>144-value*120/principal;
+    visualControls.line(svg,42,144,417,144,'#a9c1b7');
+    visualControls.line(svg,42,24,42,144,'#a9c1b7');
+    visualControls.element(svg,'polyline',{
+      points:series.map((value,i)=>x(i)+','+y(value)).join(' '),
+      fill:'none',stroke:'#207353','stroke-width':3,'stroke-linejoin':'round'
+    });
+    visualControls.line(svg,x(month),24,x(month),144,'#8eaa9a');
+    visualControls.element(svg,'circle',{cx:x(month),cy:y(series[month]),r:5,fill:'#17573d'});
+    visualControls.label(svg,46,168,'Start');
+    visualControls.label(svg,411,168,'Month '+term);
+    let detail='Month '+month+' · Balance '+format(series[month],'currency')+' '+currency.value;
+    if(month>0){
+      const [, , paid,interest]=latest.payments[month-1];
+      detail+=' · Principal '+format(paid,'currency')+' · Interest '+format(interest,'currency');
+    }
+    loanMonth.setAttribute('aria-valuetext','Month '+month);
+    page.querySelector('#loan-month-detail').textContent=detail;
+  }
+  loanMonth?.addEventListener('input',drawLoan);
   const unitLabel=unit=>currency?unit.replace('currency',currency.value):unit;
   function format(quantity,unit){
     const digits=['OMR','KWD','BHD'].includes(currency?.value)?3:2;
@@ -25,6 +57,7 @@
     schedule?.replaceChildren();
     status.textContent='';
     if(scheduleBox)scheduleBox.hidden=true;
+    if(loanVisual)loanVisual.hidden=true;
     csv.disabled=print.disabled=true;
     latest=null;
     try{
@@ -71,6 +104,7 @@
         page.querySelector('#schedule-currency').textContent=currency.value;
       }
       latest={values,results,payments};
+      if(loanVisual&&payments){loanVisual.hidden=false;drawLoan();}
       csv.disabled=print.disabled=false;
     }catch(error){status.textContent=error.message;}
   }
@@ -80,6 +114,7 @@
   page.querySelector('#reset').addEventListener('click',()=>{
     inputs.forEach(input=>{input.value=input.defaultValue;});
     if(currency)currency.value='SAR';
+    if(loanMonth)loanMonth.value=0;
     refresh();
   });
   function saveCsv(lines){

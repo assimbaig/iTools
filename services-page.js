@@ -9,6 +9,8 @@
   const status=page.querySelector('#service-status');
   const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:3});
   let payload;
+  const rotate=page.querySelector('#rotate-modules');
+  const alternate=page.querySelector('#roof-alternate');
   function draw(values,results){
     if(!drawing)return;
     const svg='http://www.w3.org/2000/svg';
@@ -57,6 +59,7 @@
     output.replaceChildren();
     drawing?.replaceChildren();
     if(send)send.disabled=true;
+    if(rotate){rotate.disabled=true;alternate.textContent='';}
     payload=null;
     try{
       const values=inputs.map(input=>input.valueAsNumber);
@@ -69,6 +72,13 @@
         output.append(item);
       }
       draw(values,results);
+      if(rotate){
+        const rotated=values.slice();
+        [rotated[2],rotated[3]]=[rotated[3],rotated[2]];
+        const [, ,fit,capacity]=services.calculate(id,rotated);
+        alternate.textContent='Rotating fits '+format(fit.quantity)+' modules · '+format(capacity.quantity)+' kWp.';
+        rotate.disabled=false;
+      }
       if(send&&services.boq({id,values}).length){
         payload={id,values};
         send.disabled=false;
@@ -78,6 +88,10 @@
   inputs.forEach(input=>input.addEventListener('input',refresh));
   page.querySelector('#reset').addEventListener('click',()=>{
     inputs.forEach(input=>{input.value=input.defaultValue;});
+    refresh();
+  });
+  rotate?.addEventListener('click',()=>{
+    [inputs[2].value,inputs[3].value]=[inputs[3].value,inputs[2].value];
     refresh();
   });
   send?.addEventListener('click',()=>{

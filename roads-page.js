@@ -8,8 +8,16 @@
   const status=page.querySelector('#road-status');
   const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:3});
   let payload;
+  const pavementButtons=[...page.querySelectorAll('[data-pavement-view]')];
+  const pavementNote=page.querySelector('#pavement-view-note');
+  let pavementView=0;
+  pavementButtons.forEach((button,index)=>button.addEventListener('click',()=>{
+    pavementView=index;
+    visualControls.select(pavementButtons,index);
+    refresh();
+  }));
 
-  function draw(values){
+  function draw(values,quantities){
     if(!drawing)return;
     const svg='http://www.w3.org/2000/svg';
     const kind=roads.models[id].sketch;
@@ -28,6 +36,19 @@
         ['Asphalt',values[2],'#b1beb8'],['Base',values[4],'#cab995'],['Subbase',values[6],'#e7d9b9']
       ];
       const total=layers.reduce((sum,[,depth])=>sum+depth,0);
+      if(pavementView===1){
+        const max=Math.max(...quantities.map(q=>q.quantity));
+        quantities.forEach((q,index)=>{
+          const y=23+index*54;
+          label(y,layers[index][0]+' · '+format(q.quantity)+' t');
+          rect(55,y+7,max===0?0:330*q.quantity/max,14,layers[index][2]);
+        });
+        drawing.setAttribute('aria-label','Comparison of compacted layer material mass');
+        pavementNote.textContent='Bars compare asphalt, base and subbase mass from the entered thicknesses and densities.';
+        return;
+      }
+      drawing.setAttribute('aria-label','Pavement section with layer thickness labels');
+      pavementNote.textContent='Combined compacted thickness: '+format(total)+' mm. Thin layers are enlarged for readability.';
       let top=30;
       for(const [name,depth,color] of layers){
         const height=21+57*depth/total;
@@ -92,6 +113,7 @@
     status.textContent='';
     output.replaceChildren();
     drawing?.replaceChildren();
+    if(pavementNote)pavementNote.textContent='';
     send.disabled=true;
     payload=null;
     try{
@@ -104,7 +126,7 @@
         item.append(name,figure);
         output.append(item);
       }
-      draw(values);
+      draw(values,quantities);
       if(roads.boq({id,values}).length){
         payload={id,values};
         send.disabled=false;

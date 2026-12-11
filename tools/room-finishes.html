@@ -11,9 +11,10 @@
 <link rel="stylesheet" href="/isolated.css">
 <link rel="stylesheet" href="/foundation.css">
 <link rel="stylesheet" href="/finishes.css">
+<link rel="stylesheet" href="/interactive-visuals.css"><script defer src="/visual-controls.js"></script>
 <script src="/palette.js?v=1"></script>
 <script defer src="/finishes-model.js"></script>
-<script defer src="/finishes-page.js"></script>
+<script defer src="/finishes-page.js?v=visual1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -42,7 +43,7 @@
 <small>Transfer quantities for pricing and Excel or PDF export.</small>
 </section>
 <div class="right">
-<section class="card model"><h2>Measurement sketch</h2><svg id="finish-drawing" viewBox="0 0 440 200" role="img" aria-label="Room finishes takeoff schematic"></svg><small>Schematic · see inputs for deductions and allowances.</small></section>
+<section class="card model"><h2>Measurement sketch</h2><svg id="finish-drawing" viewBox="0 0 440 200" role="img" aria-label="Room finishes takeoff schematic"></svg><div class="visual-toolbar" aria-label="Room views"><button type="button" data-room-view="0" aria-pressed="true">Floor plan</button><button type="button" data-room-view="1" aria-pressed="false">Long wall</button><button type="button" data-room-view="2" aria-pressed="false">Short wall</button></div><small class="visual-note" id="room-view-note" role="status"></small></section>
 <section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
 </div></div>
 <section class="card rules"><h2>Measurement method</h2><p>Area for a rectangular room. Deduct openings from wall finishes and subtract door widths separately from the skirting run. Apply the allowance to flooring only.</p>
