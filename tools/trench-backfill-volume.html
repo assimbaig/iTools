@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trench backfill volume calculator | iTools</title>
+<meta name="description" content="Calculate the net space to refill after installing buried services.">
+<link rel="canonical" href="https://itools.live/tools/trench-backfill-volume.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/guides.css?v=1">
+<script src="/palette.js?v=1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Trench backfill volume","url":"https://itools.live/tools/trench-backfill-volume.html","description":"Calculate the net space to refill after installing buried services.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
+<script type="application/json" id="guide-config">{"id":"trench-backfill-volume","units":["m³"],"cases":[[20,1,1.5,5],[30,0.8,1.2,3]],"boq":true}</script>
+<script defer src="/tools.js?v=stage2"></script>
+<script defer src="/expansion.js?v=stage2"></script>
+<script defer src="/guide-model.js?v=stage2"></script>
+<script defer src="/guides.js?v=stage2"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+<main class="wrap guide" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering &amp; construction</a> &nbsp; / &nbsp; Civil engineering</nav>
+<h1>Trench backfill volume</h1><p>Calculate the net space to refill after installing buried services.</p>
+<div class="panes"><section class="sheet">
+<div class="bar"><h2>Inputs</h2><select aria-label="Unit system" id="system"><option>Metric</option><option>US customary</option></select></div>
+<div class="inputs"><label><span>Trench length (m)</span><input type="number" required inputmode="decimal" step="any" value="20"></label><label><span>Width (m)</span><input type="number" required inputmode="decimal" step="any" value="1"></label><label><span>Depth (m)</span><input type="number" required inputmode="decimal" step="any" value="1.5"></label><label><span>Occupied volume (m³)</span><input type="number" required inputmode="decimal" step="any" value="5"></label></div>
+<div class="bar"><small id="edited">Example 1 loaded</small><button id="clear">Clear</button></div>
+</section>
+<section class="answer"><div class="bar"><h2>Result</h2><small>LIVE ESTIMATE</small></div>
+<output aria-live="polite" id="answers"></output><div id="diagram"></div>
+<div class="actions"><a id="send">Add to BOQ →</a><button id="copy-result">Copy result</button><button id="print">Print / PDF</button></div>
+<small>Enter rates and export Excel or PDF in the BOQ.</small>
+</section></div>
+<noscript>Enable JavaScript for live results. Both worked examples are available below.</noscript>
+<section class="method"><h2>How it works</h2><p class="equation">Length × width × depth − occupied volume </p>
+<small>Formulas and examples use metric inputs. Quantities are for estimating only.</small></section>
+<h2>Worked examples</h2><div class="panes"><article class="sheet"><div class="bar"><strong>Example 1</strong><button data-case="0">Load inputs ↗</button></div><p>Trench length (m) = 20 · Width (m) = 1 · Depth (m) = 1.5 · Occupied volume (m³) = 5</p><b>25 m³</b></article><article class="sheet"><div class="bar"><strong>Example 2</strong><button data-case="1">Load inputs ↗</button></div><p>Trench length (m) = 30 · Width (m) = 0.8 · Depth (m) = 1.2 · Occupied volume (m³) = 3</p><b>25.8 m³</b></article></div>
+<h2>Common questions</h2>
+<details><summary>What should I check before using this result?</summary><p>Deduct ducts and bedding already measured elsewhere. Convert the net volume separately if ordering loose fill.</p></details>
+<details><summary>How can I price this quantity?</summary><p>Choose Add to BOQ. Review the metric quantities and enter your own unit rates. The BOQ keeps existing lines in this tab and exports Excel and PDF.</p></details>
+<h2>Related tools</h2><nav class="related"><a href="/tools/earthwork-by-average-end-area.html">Earthwork by average end area</a> <a href="/tools/road-surfacing-quantity.html">Road surfacing quantity</a> <a href="/tools/circular-pipe-cross-section.html">Circular pipe cross-section</a> <a href="/boq.html">BOQ builder</a></nav>
+<aside id="sponsor" hidden aria-label="Sponsored placement"></aside></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

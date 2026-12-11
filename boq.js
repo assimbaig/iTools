@@ -9,7 +9,9 @@ const boqGroups = [
     quantity:({length,width,thickness,count})=>length*width*thickness/1000*count},
   {name:'Rebar',unit:'kg',help:'Theoretical mass using steel density of 7,850 kg/m³.',
     fields:[size('diameter','Diameter (mm)'),size('length','Length / bar (m)'),size('count','Bars',true)],
-    quantity:({diameter,length,count})=>Math.PI/4*(diameter/1000)**2*steelDensity*length*count}
+    quantity:({diameter,length,count})=>Math.PI/4*(diameter/1000)**2*steelDensity*length*count},
+  {name:'Materials',unit:'unit',help:'Enter the measured quantity and price per unit. Imported quantities use metric units.',
+   fields:[size('measured','Measured quantity')],quantity:({measured})=>measured}
 ];
 const demoLines = [
   ['Foundation trenches',{length:12,width:.8,depth:1.2,count:4},42],
@@ -62,12 +64,17 @@ function addRow(index, example = [], focus = true) {
   const group = boqGroups[index];
   const [description,dimensions = {},rate] = example;
   const row = make('div','','boq-row');
-  row.style.setProperty('--fields',group.fields.length);
+  row.style.setProperty('--fields',index===3?2:group.fields.length);
   row.dataset.group = index;
   nextRow++;
   row.append(field('Description','description','text',description));
   for (const {key,label,whole} of group.fields)
     row.append(field(label,key,'number',dimensions[key] ?? (key==='count'?1:null),whole));
+  if(index===3){
+    const unit=field('Unit','unit','text',dimensions.unit);
+    unit.querySelector('input').maxLength=10;
+    row.append(unit);
+  }
   row.append(field('Rate / '+group.unit,'rate','number',rate),
     outputField('Quantity ('+group.unit+')','quantity'),outputField('Amount','amount'));
   const remove = make('button','Remove','remove');
@@ -119,7 +126,7 @@ function recalculate() {
     const inputs = [...row.querySelectorAll('input')];
     const values = Object.fromEntries(inputs.map(input=>[input.dataset.key,input.type==='number'?input.valueAsNumber:input.value.trim()]));
     const used = inputs.some(input=>input.dataset.key!=='count' && (input.value.trim()!==''||input.validity.badInput));
-    const valid = group.fields.every(({key,whole})=>Number.isFinite(values[key]) && values[key]>0 && (!whole||Number.isSafeInteger(values[key])));
+    const valid = (index!==3||Boolean(values.unit)) && group.fields.every(({key,whole})=>Number.isFinite(values[key]) && values[key]>0 && (!whole||Number.isSafeInteger(values[key])));
     const quantity = valid?group.quantity(values):NaN;
     const amount = quantity*values.rate;
     const minor = Math.round((amount+Number.EPSILON)*scale);
@@ -132,11 +139,11 @@ function recalculate() {
     if (used && (!Number.isFinite(quantity)||!validTotal)) {
       incomplete++;
       error.hidden = false;
-      error.textContent = !valid?'Enter positive dimensions and a whole-number count.':!Number.isFinite(values.rate)||values.rate<0
+      error.textContent = !valid?'Enter positive dimensions, a whole count or a measured quantity and unit.':!Number.isFinite(values.rate)||values.rate<0
         ?'Enter a nonnegative unit rate.':'The quantity or cost is outside the supported range.';
     } else if (used) {
       const description = values.description || group.name+' line '+(lines.length+1);
-      lines.push({index,group,description,values,quantity,amount:minor/scale});
+      lines.push({index,group:index===3?{...group,unit:values.unit}:group,description,values,quantity,amount:minor/scale});
       subtotals[index] += minor;
     }
   }
@@ -180,6 +187,7 @@ function loadDraft(replace = false) {
     for (const {group,values} of draft.rows) {
       const keep = key => typeof values[key] === 'string' ? values[key] : '';
       const dimensions = Object.fromEntries(boqGroups[group].fields.map(({key}) => [key,keep(key)]));
+      if(group===3)dimensions.unit=keep('unit').slice(0,10);
       addRow(group,[keep('description').slice(0,95),dimensions,keep('rate')],false);
     }
     syncedDraft = serialized;
@@ -190,6 +198,14 @@ function loadDraft(replace = false) {
 }
 
 function receiveCalculatorLine() {
+  if(location.hash.startsWith('#takeoff?')){
+    const records=readTakeoff(location.hash);
+    history.replaceState(history.state,'',location.pathname+location.search);
+    if(!records){importStatus.textContent='Check the takeoff inputs and try again.';return;}
+    records.forEach(insertLine);
+    importStatus.textContent=(records.length===1?'1 line added.':records.length+' lines added.')+' Enter rates in the project currency.';
+    return;
+  }
   const transfer = boqHandoff.parse(location.hash);
   if (transfer === undefined) return;
   history.replaceState(history.state,'',location.pathname+location.search);
@@ -197,7 +213,9 @@ function receiveCalculatorLine() {
     importStatus.textContent = 'Could not add that calculator line. Recalculate it and try again.';
     return;
   }
-  const {group,description,dimensions} = transfer;
+  insertLine(transfer);
+}
+function insertLine({group,description,dimensions}) {
   const section = groups.querySelectorAll('.boq-row-body')[group];
   const unused = [...section.querySelectorAll('.boq-row')].find(row =>
     [...row.querySelectorAll('input')].every(input => !input.validity.badInput
@@ -305,7 +323,7 @@ async function exportExcel(estimate) {
     const row = sheet.addRow([line.group.name,line.description,length,width,depth,thickness,diameter,count,null,line.group.unit,rate]);
     const n = row.number;
     const formulas = [`C${n}*D${n}*E${n}*H${n}`,`C${n}*D${n}*F${n}*H${n}/1000`,`PI()/4*(G${n}/1000)^2*${steelDensity}*C${n}*H${n}`];
-    row.getCell(9).value = {formula:formulas[line.index],result:line.quantity};
+    row.getCell(9).value = line.index===3 ? line.quantity : {formula:formulas[line.index],result:line.quantity};
     row.getCell(12).value = {formula:`ROUND(I${n}*K${n},${estimate.precision})`,result:line.amount};
     row.getCell(9).numFmt = '#,##0.000';
     row.getCell(11).numFmt = row.getCell(12).numFmt = costFormat;
@@ -402,7 +420,7 @@ async function exportPdf(estimate) {
     ctx.fillStyle = '#d8e2db';
     ctx.fillRect(left,y-5,right-left,2);
   }
-  if (y+176>1020) {
+  if (y+200>1020) {
     await finishPage();
     startPage();
   }
@@ -410,9 +428,9 @@ async function exportPdf(estimate) {
     write(boqGroups[index].name+' subtotal',990,y+26+index*27);
     write(formatCost(amount),1343,y+26+index*27);
   });
-  write('Estimated total · '+estimate.currency,990,y+118,true);
-  write(formatCost(estimate.total),1343,y+118,true);
-  write('Taxes, waste and allowances are excluded unless reflected in rates or dimensions.',left,y+160,false,19);
+  write('Estimated total · '+estimate.currency,990,y+142,true);
+  write(formatCost(estimate.total),1343,y+142,true);
+  write('Taxes, waste and allowances are excluded unless reflected in rates or dimensions.',left,y+181,false,19);
   await finishPage();
   triggerDownload(await pdf.save(),'application/pdf','construction-boq.pdf');
 }

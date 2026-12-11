@@ -1,3 +1,4 @@
+const rawTakeoff = {};
 const catalog = [];
 let category;
 const group = name => { category = name; };
@@ -112,9 +113,12 @@ numeric('Bill splitter','Total amount|People',(total,people)=>result(nonnegative
 group('Construction estimates');
 numeric('Concrete volume calculator','Length (m)|Width (m)|Thickness (mm)',(l,w,t)=>result(positive(l)*positive(w)*positive(t)/1000,'m³'),'Rectangular volume before waste.');
 numeric('Rebar weight calculator','Diameter (mm)|Length per bar (m)|Number of bars',(d,l,n)=>result(Math.PI/4*(positive(d)/1000)**2*7850*positive(l)*nonnegative(integer(n)),'kg'),'Theoretical mass using 7,850 kg/m³.');
-numeric('Tile quantity','Floor area (m²)|Tile length (mm)|Tile width (mm)|Waste (%)',(a,l,w,x)=>result(Math.ceil(nonnegative(a)*(1+nonnegative(x)/100)/(positive(l)*positive(w)/1e6)),'tiles'),'Area-based estimate. Check the layout and cuts separately.');
-numeric('Paint coverage','Net wall area (m²)|Coverage per litre (m²)|Coats',(a,c,n)=>result(nonnegative(a)/positive(c)*positive(integer(n)),'L'));
-numeric('Brick wall quantity','Net wall area (m²)|Nominal face length incl. joint (mm)|Nominal face height incl. joint (mm)',(a,l,h)=>result(Math.ceil(nonnegative(a)*1e6/(positive(l)*positive(h))),'bricks'),'Estimate for one leaf. Add waste and check bond separately.');
+rawTakeoff['Tile quantity']=(a,l,w,x)=>Math.ceil(nonnegative(a)*(1+nonnegative(x)/100)/(positive(l)*positive(w)/1e6));
+numeric('Tile quantity','Floor area (m²)|Tile length (mm)|Tile width (mm)|Waste (%)',(...args)=>result(rawTakeoff['Tile quantity'](...args),'tiles'),'Area-based estimate. Check the layout and cuts separately.');
+rawTakeoff['Paint coverage']=(a,c,n)=>nonnegative(a)/positive(c)*positive(integer(n));
+numeric('Paint coverage','Net wall area (m²)|Coverage per litre (m²)|Coats',(...args)=>result(rawTakeoff['Paint coverage'](...args),'L'));
+rawTakeoff['Brick wall quantity']=(a,l,h)=>Math.ceil(nonnegative(a)*1e6/(positive(l)*positive(h)));
+numeric('Brick wall quantity','Net wall area (m²)|Nominal face length incl. joint (mm)|Nominal face height incl. joint (mm)',(...args)=>result(rawTakeoff['Brick wall quantity'](...args),'bricks'),'Estimate for one leaf. Add waste and check bond separately.');
 numeric('Rectangular excavation','Length (m)|Width (m)|Depth (m)',(l,w,d)=>result(positive(l)*positive(w)*positive(d),'m³'),'Vertical-sided volume before bulking.');
 numeric('Fill haul trips','Loose fill volume (m³)|Truck capacity (m³)',(v,c)=>result(Math.ceil(nonnegative(v)/positive(c)),'trips'),'Volume-based estimate. Confirm payload separately.');
 numeric('Flooring carton quantity','Floor area (m²)|Coverage per carton (m²)|Waste (%)',(a,c,w)=>result(Math.ceil(nonnegative(a)*(1+nonnegative(w)/100)/positive(c)),'cartons'));
