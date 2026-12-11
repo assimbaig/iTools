@@ -10,7 +10,8 @@ from urllib.parse import urlsplit
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://itools.live').rstrip('/')
 SITE = 'https://itools.live'
-PAGES = ['/', '/boq.html', '/about.html', '/contact.html', '/terms.html', '/privacy.html']
+ESTIMATORS = ['/tools/rebar-weight.html', '/tools/concrete-volume.html', '/tools/excavation-volume.html']
+PAGES = ['/', '/boq.html', '/about.html', '/contact.html', '/terms.html', '/privacy.html'] + ESTIMATORS
 
 
 def get(path, headers=None, payload=None, expected=200):
@@ -82,10 +83,11 @@ for entry in entries:
     assert stamp == modified.isoformat() and modified <= date.today(), stamp
 headers, llms = get('/llms.txt')
 assert headers.get_content_type() == 'text/plain'
-assert all(SITE + path in llms for path in ['/index.md', '/boq.html', '/contact.html'])
+assert all(SITE + path in llms for path in ['/index.md', '/boq.html', '/contact.html'] + ESTIMATORS)
 headers, markdown = get('/index.md')
 assert headers.get_content_type() == 'text/markdown'
 assert markdown.startswith('# iTools')
+assert all(SITE + path in markdown for path in ESTIMATORS)
 for accept, content_type in [
     ('text/markdown', 'text/markdown'),
     ('text/markdown, text/html;q=0.5', 'text/markdown'),

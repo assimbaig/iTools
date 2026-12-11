@@ -6,6 +6,12 @@ iTools offers over 1,000 free online calculators and utilities without an accoun
 
 The catalog covers civil, electrical and mechanical calculations for quantities, loads, power and flow. Use the [Construction BOQ Builder](https://itools.live/boq.html) to estimate and price excavation, concrete and rebar. It exports an editable Excel workbook or a PDF report. Enter project rates and check assumptions before using the estimate.
 
+## Standalone construction calculators
+
+- [Rebar Weight Calculator](https://itools.live/tools/rebar-weight.html)
+- [Concrete Volume Calculator](https://itools.live/tools/concrete-volume.html)
+- [Excavation Volume Calculator](https://itools.live/tools/excavation-volume.html)
+
 ## Documents and OCR
 
 The library includes tools to merge and split PDFs, extract DOCX text, convert data files and [extract text from scanned PDFs using OCR](https://itools.live/#scanned-pdf-to-text-ocr). Files are processed within the browser for these tools. Some tools download processing libraries and language data on first use.
