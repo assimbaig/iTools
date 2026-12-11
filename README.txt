@@ -1,6 +1,6 @@
 iTools — Free online tools
 
-The directory includes 1,191 free tools across 21 main categories, including
+The directory includes 1,192 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
 conversions, 16 document/image/OCR tools and a daily-updated currency converter.
 The homepage introduces five tool collections and searches the dedicated directory.
@@ -14,6 +14,10 @@ Stage 2
   a separate advertising and consent rollout is approved.
 
 Production files
+  tools/isolated-footing.html
+  isolated.js
+  isolated-model.js
+  isolated.css
   ads.txt
   guide-links.js
   guide-model.js

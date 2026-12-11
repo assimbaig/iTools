@@ -198,6 +198,21 @@ function loadDraft(replace = false) {
 }
 
 function receiveCalculatorLine() {
+  if(location.hash==='#isolated'){
+    history.replaceState(history.state,'',location.pathname+location.search);
+    try{
+      const payload=JSON.parse(sessionStorage.getItem('itools.isolated.pending'));
+      sessionStorage.removeItem('itools.isolated.pending');
+      const {lines}=isolatedTakeoff(payload.values,payload.rates);
+      if(currency.value!=='SAR'){
+        importStatus.textContent='This estimate uses a different currency. No SAR items were added.';
+        return;
+      }
+      lines.forEach(insertLine);
+      importStatus.textContent=lines.length+' isolated footing lines added with SAR rates.';
+    }catch{importStatus.textContent='Could not import footing. Return to the calculator and retry.';}
+    return;
+  }
   if(location.hash.startsWith('#takeoff?')){
     const records=readTakeoff(location.hash);
     history.replaceState(history.state,'',location.pathname+location.search);
@@ -215,7 +230,7 @@ function receiveCalculatorLine() {
   }
   insertLine(transfer);
 }
-function insertLine({group,description,dimensions}) {
+function insertLine({group,description,dimensions,rate}) {
   const section = groups.querySelectorAll('.boq-row-body')[group];
   const unused = [...section.querySelectorAll('.boq-row')].find(row =>
     [...row.querySelectorAll('input')].every(input => !input.validity.badInput
@@ -225,7 +240,8 @@ function insertLine({group,description,dimensions}) {
     unused.querySelector('[data-key="description"]').value = description;
     for (const [key,value] of Object.entries(dimensions)) unused.querySelector('[data-key="'+key+'"]').value = value;
   }
-  const message = boqGroups[group].name+' line added. Enter a unit rate to price it.';
+  if(rate!==undefined)row.querySelector('[data-key="rate"]').value=rate;
+  const message = boqGroups[group].name+(rate===undefined?' line added. Enter a unit rate to price it.':' added with SAR rate.');
   row.dataset.imported = '';
   row.prepend(make('p',message,'boq-import-note'));
   importStatus.textContent = message;

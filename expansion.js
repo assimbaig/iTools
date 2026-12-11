@@ -237,3 +237,6 @@ for (const [name,labels,calculate] of [
 ]) addCalculator(name,labels,calculate,'Gross volume in m³ for identical rectangular members.');
 catalog.push({name:'Footing estimate',slug:'footing-estimate',category:parentCategory,subcategory,
   href:'/tools/footing-estimate.html',fields:[],help:'Excavation, concrete and reinforcing steel in one BOQ.'});
+
+catalog.push({name:'Isolated footing',slug:'isolated-footing',category:'Construction estimates',subcategory:'Material quantities',
+  href:'/tools/isolated-footing.html',fields:[],help:'3D footing quantities, straight bars, excavation, formwork and costs.'});
