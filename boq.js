@@ -198,6 +198,18 @@ function loadDraft(replace = false) {
 }
 
 function receiveCalculatorLine() {
+  if(location.hash==='#reinforcement'){
+    history.replaceState(history.state,'',location.pathname+location.search);
+    try{
+      const payload=JSON.parse(sessionStorage.getItem('itools.reinforcement.pending'));
+      sessionStorage.removeItem('itools.reinforcement.pending');
+      const lines=reinforcement.boq(payload);
+      if(!lines.length)throw Error('No quantities to transfer.');
+      lines.forEach(insertLine);
+      importStatus.textContent=lines.length+' reinforcement or concrete item(s) added. Enter unit rates in the project currency.';
+    }catch{importStatus.textContent='Could not import quantities. Return to the calculator and try again.';}
+    return;
+  }
   if(location.hash==='#foundation'){
     history.replaceState(history.state,'',location.pathname+location.search);
     try{

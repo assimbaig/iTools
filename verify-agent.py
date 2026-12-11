@@ -13,7 +13,7 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://itools.live').rstrip('/')
 SITE = 'https://itools.live'
 ESTIMATORS = ['/tools/rebar-weight.html', '/tools/concrete-volume.html', '/tools/excavation-volume.html']
 COLLECTIONS = ['/engineering.html', '/documents.html', '/calculators.html', '/converters.html', '/everyday.html']
-PAGES = ['/', '/sitemap.html', '/directory.html', *COLLECTIONS, '/boq.html', '/about.html', '/contact.html', '/terms.html', '/privacy.html'] + ESTIMATORS + ['/tools/isolated-footing.html'] + json.loads(Path(__file__).with_name("foundation-routes.json").read_text()) + json.loads(Path(__file__).with_name("guide-routes.json").read_text())
+PAGES = ['/', '/sitemap.html', '/directory.html', *COLLECTIONS, '/boq.html', '/about.html', '/contact.html', '/terms.html', '/privacy.html'] + ESTIMATORS + ['/tools/isolated-footing.html'] + json.loads(Path(__file__).with_name("foundation-routes.json").read_text()) + json.loads(Path(__file__).with_name("reinforcement-routes.json").read_text()) + json.loads(Path(__file__).with_name("guide-routes.json").read_text())
 
 
 def get(path, headers=None, payload=None, expected=200):

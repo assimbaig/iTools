@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete from approved mix quantities calculator | iTools</title>
+<meta name="description" content="Measure concrete from approved mix quantities using metric project inputs. See formulas and a worked example.">
+<link rel="canonical" href="https://itools.live/tools/concrete-mix-quantities.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/reinforcement.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/reinforcement-model.js"></script>
+<script defer src="/reinforcement-handoff.js"></script>
+<script defer src="/reinforcement-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+
+<main class="wrap iso foundation reinforcement" data-reinforcement="concrete-mix-quantities" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Reinforcement and concrete</nav>
+<h1>Concrete from approved mix quantities</h1><p>Scale each component from the approved per-cubic-metre dosage.</p>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Concrete volume<span><input type="number" inputmode="decimal" min="0" step="any" value="10" required>m³</span></label>
+<label>Cement dosage<span><input type="number" inputmode="decimal" min="0" step="any" value="330" required>kg/m³</span></label>
+<label>Sand dosage<span><input type="number" inputmode="decimal" min="0" step="any" value="680" required>kg/m³</span></label>
+<label>Coarse aggregate dosage<span><input type="number" inputmode="decimal" min="0" step="any" value="1080" required>kg/m³</span></label>
+<label>Specified mixing water<span><input type="number" inputmode="decimal" min="0" step="any" value="175" required>L/m³</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="reinforcement-status" role="status"></p>
+<small>Enter unit rates and export Excel or PDF in the BOQ.</small>
+</section>
+<div class="right no-sketch">
+
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Scale each component from the approved per-cubic-metre dosage. Apply moisture and batching corrections separately.</p>
+<h2>Worked example</h2><p>Concrete volume 10 m³ · Cement dosage 330 kg/m³ · Sand dosage 680 kg/m³ · Coarse aggregate dosage 1,080 kg/m³ · Specified mixing water 175 L/m³</p><p><strong>Cement 3,300 kg · Sand 6,800 kg · Coarse aggregate 10,800 kg · Mixing water 1,750 L</strong></p>
+<p><a href="/tools/bar-bending-schedule.html">Bar bending schedule</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links along a beam calculator | iTools</title>
+<meta name="description" content="Measure links along a beam using metric project inputs. See formulas and a worked example.">
+<link rel="canonical" href="https://itools.live/tools/link-spacing-count.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/reinforcement.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/reinforcement-model.js"></script>
+<script defer src="/reinforcement-handoff.js"></script>
+<script defer src="/reinforcement-view.js"></script>
+<script defer src="/reinforcement-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+
+<main class="wrap iso foundation reinforcement" data-reinforcement="link-spacing-count" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Reinforcement and concrete</nav>
+<h1>Links along a beam</h1><p>Count spaces by rounding up the clear run divided by maximum spacing, then include a link at both ends.</p>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Clear run between end link centrelines<span><input type="number" inputmode="decimal" min="0" step="any" value="5.2" required>m</span></label>
+<label>Maximum spacing<span><input type="number" inputmode="decimal" min="0" step="any" value="180" required>mm</span></label>
+<label>Identical runs<span><input type="number" inputmode="numeric" min="0" step="1" value="3" required>qty</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="reinforcement-status" role="status"></p>
+<small>Enter unit rates and export Excel or PDF in the BOQ.</small>
+</section>
+<div class="right">
+<section class="card model"><h2>Measurement sketch</h2><svg id="scene" viewBox="0 0 400 204" role="img" aria-label="Links along a beam schematic"></svg></section>
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Count spaces by rounding up the clear run divided by maximum spacing, then include a link at both ends. For separate spacing zones, avoid double counting shared end links.</p>
+<h2>Worked example</h2><p>Clear run between end link centrelines 5.2 m · Maximum spacing 180 mm · Identical runs 3 qty</p><p><strong>Links required 90 links</strong></p>
+<p><a href="/tools/bar-bending-schedule.html">Bar bending schedule</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

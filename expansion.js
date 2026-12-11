@@ -257,4 +257,31 @@ catalog.push({"slug":"excavation-bulking","name":"Excavation bulking and shrinka
 catalog.push({"slug":"lean-blinding","name":"Lean concrete and blinding","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/lean-blinding.html","fields":[]});
 catalog.push({"slug":"cut-fill-balance","name":"Cut-and-fill balance","category":"Construction estimates","subcategory":"Foundation and earthwork","href":"/tools/cut-fill-balance.html","fields":[]});
 // end foundation catalog
+// reinforcement catalog
+catalog.push({"slug":"bar-bending-schedule","name":"Bar bending schedule","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/bar-bending-schedule.html","fields":[]});
+catalog.push({"slug":"rebar-weight-per-metre","name":"Rebar mass per metre","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/rebar-weight-per-metre.html","fields":[]});
+catalog.push({"slug":"rebar-stock-length","name":"Rebar stock bars","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/rebar-stock-length.html","fields":[]});
+catalog.push({"slug":"rebar-mesh-grid","name":"Rebar mesh grid","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/rebar-mesh-grid.html","fields":[]});
+catalog.push({"slug":"rebar-lap-allowance","name":"Rebar lap allowance","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/rebar-lap-allowance.html","fields":[]});
+catalog.push({"slug":"link-spacing-count","name":"Links along a beam","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/link-spacing-count.html","fields":[]});
+catalog.push({"slug":"l-bar-cut-length","name":"L-bar cut length","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/l-bar-cut-length.html","fields":[]});
+catalog.push({"slug":"u-bar-cut-length","name":"U-bar cut length","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/u-bar-cut-length.html","fields":[]});
+catalog.push({"slug":"z-bar-cut-length","name":"Z-bar cut length","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/z-bar-cut-length.html","fields":[]});
+catalog.push({"slug":"rectangular-link-cut-length","name":"Rectangular link cut length","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/rectangular-link-cut-length.html","fields":[]});
+catalog.push({"slug":"circular-link-cut-length","name":"Circular link cut length","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/circular-link-cut-length.html","fields":[]});
+catalog.push({"slug":"spiral-rebar-length","name":"Spiral rebar length","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/spiral-rebar-length.html","fields":[]});
+catalog.push({"slug":"rebar-bend-arc","name":"Rebar bend arc","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/rebar-bend-arc.html","fields":[]});
+catalog.push({"slug":"rebar-delivery-bundle","name":"Rebar delivery bundles","category":"Construction estimates","subcategory":"Reinforcement","href":"/tools/rebar-delivery-bundle.html","fields":[]});
+catalog.push({"slug":"circular-column-concrete","name":"Circular column concrete","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/circular-column-concrete.html","fields":[]});
+catalog.push({"slug":"hollow-core-concrete","name":"Hollow rectangular concrete","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/hollow-core-concrete.html","fields":[]});
+catalog.push({"slug":"tapered-member-concrete","name":"Tapered rectangular member","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/tapered-member-concrete.html","fields":[]});
+catalog.push({"slug":"concrete-stair-flight","name":"Concrete stair flight","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-stair-flight.html","fields":[]});
+catalog.push({"slug":"concrete-curb-run","name":"Trapezoidal curb concrete","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-curb-run.html","fields":[]});
+catalog.push({"slug":"concrete-truck-loads","name":"Ready-mix truck loads","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-truck-loads.html","fields":[]});
+catalog.push({"slug":"bagged-concrete-yield","name":"Bagged concrete yield","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/bagged-concrete-yield.html","fields":[]});
+catalog.push({"slug":"concrete-cement-bags","name":"Cement bags from mix rate","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-cement-bags.html","fields":[]});
+catalog.push({"slug":"concrete-mix-quantities","name":"Concrete from approved mix quantities","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-mix-quantities.html","fields":[]});
+catalog.push({"slug":"concrete-pour-duration","name":"Concrete pour duration","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-pour-duration.html","fields":[]});
+catalog.push({"slug":"concrete-sampling-plan","name":"Concrete sample count","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-sampling-plan.html","fields":[]});
+// end reinforcement catalog
 // end of expansion
