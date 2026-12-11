@@ -8,13 +8,14 @@
 <link rel="stylesheet" href="/style.css?v=ticker-1">
 <link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/guides.css?v=1">
+<link rel="stylesheet" href="/interactive-visuals.css"><script defer src="/visual-controls.js"></script>
 <script src="/palette.js?v=1"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Slab concrete","url":"https://itools.live/tools/slab-concrete.html","description":"Estimate the concrete for repeated floor or roof slabs.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
 <script type="application/json" id="guide-config">{"id":"slab-concrete","units":["m³"],"cases":[[5,4,200,1],[6,4,150,2]],"boq":true}</script>
 <script defer src="/tools.js?v=stage2"></script>
 <script defer src="/expansion.js?v=stage2"></script>
 <script defer src="/guide-model.js?v=stage2"></script>
-<script defer src="/guides.js?v=stage2"></script>
+<script defer src="/guides.js?v=visual1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,6 +36,7 @@
 </section>
 <section class="answer"><div class="bar"><h2>Result</h2><small>LIVE ESTIMATE</small></div>
 <output aria-live="polite" id="answers"></output><div id="diagram"></div>
+<div class="visual-toolbar" id="member-controls" aria-label="Concrete member view"><button type="button" id="member-plan" aria-pressed="false">Plan view</button><button type="button" id="member-left">Rotate left</button><button type="button" id="member-right">Rotate right</button></div>
 <div class="actions"><a id="send">Add to BOQ →</a><button id="copy-result">Copy result</button><button id="print">Print / PDF</button></div>
 <small>Enter rates and export Excel or PDF in the BOQ.</small>
 </section></div>

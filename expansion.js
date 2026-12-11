@@ -284,4 +284,109 @@ catalog.push({"slug":"concrete-mix-quantities","name":"Concrete from approved mi
 catalog.push({"slug":"concrete-pour-duration","name":"Concrete pour duration","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-pour-duration.html","fields":[]});
 catalog.push({"slug":"concrete-sampling-plan","name":"Concrete sample count","category":"Construction estimates","subcategory":"Concrete quantities","href":"/tools/concrete-sampling-plan.html","fields":[]});
 // end reinforcement catalog
+// finishes catalog
+catalog.push({"slug":"room-finishes","name":"Room finishes takeoff","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/room-finishes.html","fields":[]});
+catalog.push({"slug":"masonry-block-order","name":"Concrete block order","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/masonry-block-order.html","fields":[]});
+catalog.push({"slug":"double-leaf-wall","name":"Double-leaf wall quantity","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/double-leaf-wall.html","fields":[]});
+catalog.push({"slug":"block-cell-grout","name":"Block cell grout","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/block-cell-grout.html","fields":[]});
+catalog.push({"slug":"masonry-mortar-volume","name":"Masonry mortar volume","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/masonry-mortar-volume.html","fields":[]});
+catalog.push({"slug":"thin-bed-adhesive","name":"Thin-bed block adhesive","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/thin-bed-adhesive.html","fields":[]});
+catalog.push({"slug":"wall-ties-count","name":"Wall ties quantity","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/wall-ties-count.html","fields":[]});
+catalog.push({"slug":"gable-masonry","name":"Gable masonry area","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/gable-masonry.html","fields":[]});
+catalog.push({"slug":"render-material","name":"Render mortar order","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/render-material.html","fields":[]});
+catalog.push({"slug":"pointing-mortar","name":"Repointing mortar","category":"Construction estimates","subcategory":"Masonry and render","href":"/tools/pointing-mortar.html","fields":[]});
+catalog.push({"slug":"floor-screed-order","name":"Screed volume and bags","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/floor-screed-order.html","fields":[]});
+catalog.push({"slug":"self-leveling-compound","name":"Self-leveling compound","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/self-leveling-compound.html","fields":[]});
+catalog.push({"slug":"tile-adhesive-bags","name":"Tile adhesive bags","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/tile-adhesive-bags.html","fields":[]});
+catalog.push({"slug":"tile-grout-estimate","name":"Tile grout estimate","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/tile-grout-estimate.html","fields":[]});
+catalog.push({"slug":"tile-trim-stock","name":"Tile trim stock lengths","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/tile-trim-stock.html","fields":[]});
+catalog.push({"slug":"paint-pack-planner","name":"Paint pack planner","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/paint-pack-planner.html","fields":[]});
+catalog.push({"slug":"primer-coverage-packs","name":"Primer coverage packs","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/primer-coverage-packs.html","fields":[]});
+catalog.push({"slug":"wallpaper-roll-count","name":"Wallpaper rolls from drops","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/wallpaper-roll-count.html","fields":[]});
+catalog.push({"slug":"skirting-stock-lengths","name":"Skirting stock lengths","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/skirting-stock-lengths.html","fields":[]});
+catalog.push({"slug":"drywall-sheet-order","name":"Drywall sheet order","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/drywall-sheet-order.html","fields":[]});
+catalog.push({"slug":"ceiling-panel-order","name":"Ceiling panel order","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/ceiling-panel-order.html","fields":[]});
+catalog.push({"slug":"partition-stud-count","name":"Partition studs and tracks","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/partition-stud-count.html","fields":[]});
+catalog.push({"slug":"waterproofing-membrane-rolls","name":"Waterproofing membrane rolls","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/waterproofing-membrane-rolls.html","fields":[]});
+catalog.push({"slug":"joint-sealant-cartridges","name":"Joint sealant cartridges","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/joint-sealant-cartridges.html","fields":[]});
+catalog.push({"slug":"cabinet-panel-takeoff","name":"Cabinet panel takeoff","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/cabinet-panel-takeoff.html","fields":[]});
+// end finishes catalog
+// roads catalog
+catalog.push({"slug":"pavement-layer-takeoff","name":"Pavement layer takeoff","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/pavement-layer-takeoff.html","fields":[]});
+catalog.push({"slug":"road-shoulder-wedge","name":"Road shoulder wedge","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/road-shoulder-wedge.html","fields":[]});
+catalog.push({"slug":"road-spray-binder","name":"Road spray binder quantity","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/road-spray-binder.html","fields":[]});
+catalog.push({"slug":"precast-curb-units","name":"Precast curb units","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/precast-curb-units.html","fields":[]});
+catalog.push({"slug":"crossing-protection-slab","name":"Utility crossing protection slab","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/crossing-protection-slab.html","fields":[]});
+catalog.push({"slug":"pipe-bedding-surround","name":"Pipe bedding and surround","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/pipe-bedding-surround.html","fields":[]});
+catalog.push({"slug":"rectangular-manhole-concrete","name":"Rectangular manhole concrete","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/rectangular-manhole-concrete.html","fields":[]});
+catalog.push({"slug":"culvert-barrel-units","name":"Precast culvert barrel units","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/culvert-barrel-units.html","fields":[]});
+catalog.push({"slug":"road-marking-paint","name":"Road marking paint","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/road-marking-paint.html","fields":[]});
+catalog.push({"slug":"guardrail-layout-quantity","name":"Guardrail rail and posts","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/guardrail-layout-quantity.html","fields":[]});
+// end roads catalog
+// services catalog
+catalog.push({"slug":"single-phase-current","name":"Single-phase load current","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/single-phase-current.html","fields":[]});
+catalog.push({"slug":"three-phase-current","name":"Balanced three-phase load current","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/three-phase-current.html","fields":[]});
+catalog.push({"slug":"dc-cable-drop","name":"DC two-wire voltage drop","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/dc-cable-drop.html","fields":[]});
+catalog.push({"slug":"balanced-three-phase-demand","name":"Balanced three-phase demand estimate","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/balanced-three-phase-demand.html","fields":[]});
+catalog.push({"slug":"motor-input-energy","name":"Motor input energy","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/motor-input-energy.html","fields":[]});
+catalog.push({"slug":"battery-load-runtime","name":"Battery runtime from usable capacity","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/battery-load-runtime.html","fields":[]});
+catalog.push({"slug":"electrical-cable-order","name":"Cable run order length","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/electrical-cable-order.html","fields":[]});
+catalog.push({"slug":"tray-support-count","name":"Cable tray supports","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/tray-support-count.html","fields":[]});
+catalog.push({"slug":"conduit-stock-lengths","name":"Conduit stock lengths","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/conduit-stock-lengths.html","fields":[]});
+catalog.push({"slug":"lighting-fixture-quantity","name":"Lighting fixture quantity","category":"Construction estimates","subcategory":"Electrical estimating","href":"/tools/lighting-fixture-quantity.html","fields":[]});
+catalog.push({"slug":"duct-air-velocity","name":"Rectangular duct air velocity","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/duct-air-velocity.html","fields":[]});
+catalog.push({"slug":"rectangular-duct-wrap","name":"Rectangular duct insulation wrap","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/rectangular-duct-wrap.html","fields":[]});
+catalog.push({"slug":"pipe-insulation-jacket","name":"Pipe insulation jacket","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/pipe-insulation-jacket.html","fields":[]});
+catalog.push({"slug":"full-pipe-water-volume","name":"Full pipe water volume","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/full-pipe-water-volume.html","fields":[]});
+catalog.push({"slug":"pump-input-energy","name":"Pump input energy","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/pump-input-energy.html","fields":[]});
+catalog.push({"slug":"water-heating-runtime","name":"Water heating runtime","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/water-heating-runtime.html","fields":[]});
+catalog.push({"slug":"water-tank-fill-time","name":"Tank fill time with draw-off","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/water-tank-fill-time.html","fields":[]});
+catalog.push({"slug":"chilled-water-flow","name":"Chilled-water flow estimate","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/chilled-water-flow.html","fields":[]});
+catalog.push({"slug":"hydronic-expansion-volume","name":"Hydronic fluid expansion volume","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/hydronic-expansion-volume.html","fields":[]});
+catalog.push({"slug":"pipe-hanger-count","name":"Pipe hanger quantity","category":"Construction estimates","subcategory":"Mechanical and plumbing","href":"/tools/pipe-hanger-count.html","fields":[]});
+catalog.push({"slug":"solar-roof-fit","name":"Solar roof fit and module count","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-roof-fit.html","fields":[]});
+catalog.push({"slug":"solar-target-module-count","name":"Solar modules for target capacity","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-target-module-count.html","fields":[]});
+catalog.push({"slug":"solar-yield-estimate","name":"Solar energy yield estimate","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-yield-estimate.html","fields":[]});
+catalog.push({"slug":"solar-dc-ac-ratio","name":"Solar DC to AC ratio","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-dc-ac-ratio.html","fields":[]});
+catalog.push({"slug":"solar-self-consumption","name":"Solar self-consumption balance","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-self-consumption.html","fields":[]});
+catalog.push({"slug":"solar-energy-value","name":"Solar energy value estimate","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-energy-value.html","fields":[]});
+catalog.push({"slug":"solar-simple-payback","name":"Solar simple payback","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-simple-payback.html","fields":[]});
+catalog.push({"slug":"solar-battery-autonomy","name":"Solar battery autonomy estimate","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-battery-autonomy.html","fields":[]});
+catalog.push({"slug":"solar-array-rail-order","name":"Solar mounting rail order","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-array-rail-order.html","fields":[]});
+catalog.push({"slug":"solar-module-clamp-order","name":"Solar module clamp count","category":"Construction estimates","subcategory":"Solar estimation","href":"/tools/solar-module-clamp-order.html","fields":[]});
+// end services catalog
+// project catalog
+catalog.push({"slug":"tender-price-breakdown","name":"Tender price breakdown","category":"Business","subcategory":"Commercial estimating","href":"/tools/tender-price-breakdown.html","fields":[]});
+catalog.push({"slug":"earned-value-status","name":"Earned value status","category":"Project management","subcategory":"Project management","href":"/tools/earned-value-status.html","fields":[]});
+catalog.push({"slug":"earned-value-forecast","name":"Earned value cost forecast","category":"Project management","subcategory":"Project management","href":"/tools/earned-value-forecast.html","fields":[]});
+catalog.push({"slug":"to-complete-performance-index","name":"To-complete performance index","category":"Project management","subcategory":"Project management","href":"/tools/to-complete-performance-index.html","fields":[]});
+catalog.push({"slug":"weighted-physical-progress","name":"Weighted physical progress","category":"Project management","subcategory":"Project management","href":"/tools/weighted-physical-progress.html","fields":[]});
+catalog.push({"slug":"pert-activity-duration","name":"PERT activity duration","category":"Project management","subcategory":"Project management","href":"/tools/pert-activity-duration.html","fields":[]});
+catalog.push({"slug":"parallel-path-duration","name":"Two parallel schedule paths","category":"Project management","subcategory":"Project management","href":"/tools/parallel-path-duration.html","fields":[]});
+catalog.push({"slug":"crew-size-estimate","name":"Crew size from planned output","category":"Project management","subcategory":"Project management","href":"/tools/crew-size-estimate.html","fields":[]});
+catalog.push({"slug":"earned-hours-productivity","name":"Earned hours productivity","category":"Project management","subcategory":"Project management","href":"/tools/earned-hours-productivity.html","fields":[]});
+catalog.push({"slug":"equipment-unit-cost","name":"Equipment cost per installed unit","category":"Business","subcategory":"Commercial estimating","href":"/tools/equipment-unit-cost.html","fields":[]});
+catalog.push({"slug":"progress-payment-certificate","name":"Progress payment certificate","category":"Business","subcategory":"Commercial estimating","href":"/tools/progress-payment-certificate.html","fields":[]});
+catalog.push({"slug":"variation-price-estimate","name":"Variation price estimate","category":"Business","subcategory":"Commercial estimating","href":"/tools/variation-price-estimate.html","fields":[]});
+catalog.push({"slug":"material-reconciliation","name":"Material reconciliation","category":"Business","subcategory":"Commercial estimating","href":"/tools/material-reconciliation.html","fields":[]});
+catalog.push({"slug":"milestone-payment-allocation","name":"Milestone payment allocation","category":"Business","subcategory":"Commercial estimating","href":"/tools/milestone-payment-allocation.html","fields":[]});
+catalog.push({"slug":"indexed-cost-escalation","name":"Indexed cost escalation","category":"Business","subcategory":"Commercial estimating","href":"/tools/indexed-cost-escalation.html","fields":[]});
+// end project catalog
+// finance catalog
+catalog.push({"slug":"loan-amortization","name":"Fixed-rate loan amortization","category":"Business","subcategory":"Loans and savings","href":"/tools/loan-amortization.html","fields":[]});
+catalog.push({"slug":"simple-interest-term","name":"Simple interest for a fixed term","category":"Business","subcategory":"Loans and savings","href":"/tools/simple-interest-term.html","fields":[]});
+catalog.push({"slug":"compound-savings-plan","name":"Compound savings with deposits","category":"Business","subcategory":"Loans and savings","href":"/tools/compound-savings-plan.html","fields":[]});
+catalog.push({"slug":"effective-annual-interest","name":"Effective annual interest rate","category":"Business","subcategory":"Loans and savings","href":"/tools/effective-annual-interest.html","fields":[]});
+catalog.push({"slug":"monthly-savings-target","name":"Monthly savings target","category":"Business","subcategory":"Loans and savings","href":"/tools/monthly-savings-target.html","fields":[]});
+catalog.push({"slug":"target-profit-sales","name":"Sales volume for profit target","category":"Business","subcategory":"Business finance","href":"/tools/target-profit-sales.html","fields":[]});
+catalog.push({"slug":"operating-profit-summary","name":"Operating profit summary","category":"Business","subcategory":"Business finance","href":"/tools/operating-profit-summary.html","fields":[]});
+catalog.push({"slug":"cash-runway-estimate","name":"Cash runway estimate","category":"Business","subcategory":"Business finance","href":"/tools/cash-runway-estimate.html","fields":[]});
+catalog.push({"slug":"three-month-cash-flow","name":"Three-month cash flow forecast","category":"Business","subcategory":"Business finance","href":"/tools/three-month-cash-flow.html","fields":[]});
+catalog.push({"slug":"inventory-reorder-point","name":"Inventory reorder point","category":"Business","subcategory":"Business finance","href":"/tools/inventory-reorder-point.html","fields":[]});
+catalog.push({"slug":"inventory-turnover-days","name":"Inventory turnover and days","category":"Business","subcategory":"Business finance","href":"/tools/inventory-turnover-days.html","fields":[]});
+catalog.push({"slug":"receivable-days","name":"Accounts receivable days","category":"Business","subcategory":"Business finance","href":"/tools/receivable-days.html","fields":[]});
+catalog.push({"slug":"early-payment-discount","name":"Early-payment discount comparison","category":"Business","subcategory":"Business finance","href":"/tools/early-payment-discount.html","fields":[]});
+catalog.push({"slug":"shipment-landed-cost","name":"Shipment landed cost","category":"Business","subcategory":"Business finance","href":"/tools/shipment-landed-cost.html","fields":[]});
+catalog.push({"slug":"straight-line-depreciation","name":"Straight-line depreciation estimate","category":"Business","subcategory":"Business finance","href":"/tools/straight-line-depreciation.html","fields":[]});
+// end finance catalog
 // end of expansion

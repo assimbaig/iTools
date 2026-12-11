@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF page organizer | iTools</title>
+<meta name="description" content="Combine PDFs and rearrange, rotate, remove or split pages using thumbnails.">
+<link rel="canonical" href="https://itools.live/tools/pdf-page-organizer.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/documents-stage.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/tools.js?v=stage2"></script>
+<script defer src="/documents.js?v=stage5"></script>
+<script defer src="/pdf-organizer.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso doc-workspace" id="main">
+<nav aria-label="Breadcrumb"><a href="/documents.html">Documents and OCR</a> / File tools</nav>
+<h1>PDF page organizer</h1><p>Combine PDFs and rearrange, rotate, remove or split pages using thumbnails.</p>
+<noscript><p>Enable JavaScript to process your files.</p></noscript>
+
+<section class="card organizer-card">
+<label>Add PDF files<input id="organizer-files" type="file" accept=".pdf,application/pdf" multiple></label>
+<p>Select thumbnails, then use the toolbar to change their order or orientation.</p>
+<div class="toolbar" aria-label="Page actions">
+<button id="organizer-earlier" disabled>Move earlier</button><button id="organizer-later" disabled>Move later</button>
+<button id="organizer-rotate" disabled>Rotate 90°</button><button id="organizer-remove" disabled>Remove</button>
+<button id="organizer-undo" disabled>Undo remove</button>
+<button id="organizer-export" class="primary" disabled>Prepare PDF</button><button id="organizer-split" disabled>Prepare selected pages as ZIP</button>
+</div>
+<p id="organizer-count">0 pages · 0 selected</p>
+<p id="organizer-status" role="status"></p>
+<a class="output-download" id="organizer-download" hidden></a>
+<ol id="organizer-grid" aria-label="PDF pages in export order"></ol>
+<small>Use up to 12 unencrypted files, 40 MB and 120 total pages. A ZIP can contain up to 30 selected pages.</small>
+<small>Exports preserve page content. Review form fields, signatures, bookmarks and annotations separately.</small>
+</section>
+<section class="card organizer-card"><h2>File handling</h2>
+<p>Files are processed in this browser. Internet access may be needed to load processing and language libraries. Review converted text and documents before use.</p>
+<p><a href="/tools/merge-pdf-files.html">Merge PDF files</a> · <a href="/tools/extract-pdf-page-range.html">Extract PDF page range</a> · <a href="/tools/jpg-or-png-to-pdf.html">JPG or PNG to PDF</a></p></section>
+</main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

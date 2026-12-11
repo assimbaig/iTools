@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skirting stock lengths calculator | iTools</title>
+<meta name="description" content="Estimate skirting stock lengths using metric measurements. Review the method and transfer order quantities into a priced BOQ.">
+<link rel="canonical" href="https://itools.live/tools/skirting-stock-lengths.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/finishes.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/finishes-model.js"></script>
+<script defer src="/finishes-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation finishes" data-finishes="skirting-stock-lengths" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Finishes and interiors</nav>
+<h1>Skirting stock lengths</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Total perimeter<span><input type="number" inputmode="decimal" min="0" step="any" value="32" required>m</span></label>
+<label>Door openings<span><input type="number" inputmode="decimal" min="0" step="any" value="4.5" required>m</span></label>
+<label>Stock length<span><input type="number" inputmode="decimal" min="0" step="any" value="2.4" required>m</span></label>
+<label>Cutting allowance<span><input type="number" inputmode="decimal" min="0" step="any" value="10" required>%</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="finish-status" role="status"></p>
+<small>Transfer quantities for pricing and Excel or PDF export.</small>
+</section>
+<div class="right">
+
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Subtract door openings, apply cutting allowance and round up to whole stock lengths. Confirm cuts against individual wall lengths.</p>
+<h2>Worked example</h2><p>Total perimeter 32 m · Door openings 4.5 m · Stock length 2.4 m · Cutting allowance 10 %</p><p><strong>Net skirting 27.5 m · Skirting stock lengths 13 lengths</strong></p>
+<p><a href="/tools/room-finishes.html">Room finishes takeoff</a> · <a href="/tools/floor-screed-order.html">Screed volume and bags</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

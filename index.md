@@ -1,12 +1,14 @@
 # iTools free tool library
 
-Find 1,231 free tools across 21 categories, with no account required. Use the [searchable tool directory](https://itools.live/directory.html) or start with a collection.
+Find 1,332 free tools across 21 categories, with no account required. Use the [searchable tool directory](https://itools.live/directory.html) or start with a collection.
 
 - [Engineering & Construction](https://itools.live/engineering.html) — Civil, electrical and mechanical calculators and construction estimates.
 - [Documents & OCR](https://itools.live/documents.html) — PDF tools, text recognition and file conversion.
 - [Calculators & Math](https://itools.live/calculators.html) — Keypad calculators, percentages, geometry and statistics.
 - [Currency & Units](https://itools.live/converters.html) — Daily reference exchange rates and measurement conversions.
 - [Everyday & Work](https://itools.live/everyday.html) — Text, data, business, budgeting and planning tools.
+
+[Arabic calculators](https://itools.live/ar/) · [Urdu calculators](https://itools.live/ur/)
 
 ## Construction tools
 

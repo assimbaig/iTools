@@ -1,0 +1,74 @@
+const fs=require('node:fs');
+const {models,calculate}=require('./project-model');
+const source=fs.readFileSync('tools/isolated-footing.html','utf8');
+const header=source.slice(source.indexOf('<body>'),source.indexOf('<main'));
+const footer=source.slice(source.indexOf('<footer'));
+const entries=Object.entries(models);
+const route=id=>'/tools/'+id+'.html';
+const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:4});
+const currencies=['SAR','PKR','AED','USD','EUR','GBP','QAR','OMR','KWD','BHD','INR'];
+for(const [id,m] of entries){
+  const currency=m.fields.some(([,unit])=>unit.includes('currency'));
+  const example=calculate(id,m.fields.map(field=>field[2]))
+    .map(q=>q.name+' '+format(q.quantity)+' '+q.unit.replace('currency','SAR')).join(' · ');
+  const fields=m.fields.map(([name,unit,value])=>
+    '<label>'+name+'<span><input type="number" inputmode="decimal" min="0" step="any" value="'+value+'" required>'+unit+'</span></label>').join('\n');
+  const description='Calculate '+m.name.toLowerCase()+' from your project inputs. Review the method and save your estimate.';
+  const related=entries.filter(([key,entry])=>key!==id&&entry.category===m.category).slice(0,2);
+  fs.writeFileSync('.'+route(id),`<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${m.name} calculator | iTools</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="https://itools.live${route(id)}">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/project.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/project-model.js"></script>
+<script defer src="/project-page.js"></script>
+</head>
+${header}
+<main class="wrap iso foundation project-tools" data-project-tool="${id}" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / ${m.category}</nav>
+<h1>${m.name}</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Inputs</h2>
+${currency?'<label class="currency-select">Currency <select id="project-currency">'+currencies.map(code=>'<option>'+code+'</option>').join('')+'</select></label>':''}
+<div class="fields">${fields}</div>
+<div class="row"><button type="button" id="reset">Reset example</button></div>
+${id==='tender-price-breakdown'?'<p id="project-source" role="status"></p><small>Use input percentages from your estimate. Example rates are illustrative.</small>':''}
+<p id="project-status" role="status"></p>
+</section>
+<div class="right">
+<section class="summary"><h2>Results</h2><ul id="results" aria-live="polite"></ul></section>
+${m.bars.length?'<section class="card model"><h2>Result comparison</h2><div id="project-chart"></div></section>':''}
+<div class="row actions"><button type="button" id="project-csv" disabled>Export CSV</button><button type="button" id="project-print" disabled>Print or save as PDF</button></div>
+</div></div>
+<section class="card rules"><h2>Calculation method</h2><p>${m.rule}</p>
+<h2>Worked example</h2><p>${m.fields.map(([name,unit,value])=>name+' '+format(value)+' '+unit.replace('currency','SAR')).join(' · ')}</p><p><strong>${example}</strong></p>
+<p>${related.map(([key,entry])=>'<a href="'+route(key)+'">'+entry.name+'</a>').join(' · ')} · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+${footer}`);
+}
+fs.writeFileSync('project-routes.json',JSON.stringify(entries.map(([id])=>route(id)),null,2)+'\n');
+function insert(file,open,close,content,target){
+  const old=fs.readFileSync(file,'utf8');
+  const block=open+'\n'+content+'\n'+close;
+  if(old.includes(open)){
+    fs.writeFileSync(file,old.slice(0,old.indexOf(open))+block+old.slice(old.indexOf(close)+close.length));
+  }else{
+    if(!old.includes(target))throw Error('Missing insertion marker in '+file);
+    fs.writeFileSync(file,old.replace(target,block+'\n'+target));
+  }
+}
+const panels=['Project management','Commercial estimating'].map(category=>'<section class="hub-panel"><h2>'+category+'</h2><ul class="hub-links">'+
+  entries.filter(([,m])=>m.category===category).map(([id,m])=>'<li><a href="'+route(id)+'">'+m.name+'</a></li>').join('')+'</ul></section>').join('\n');
+for(const f of ['engineering.html','sitemap.html'])insert(f,'<!-- project pages -->','<!-- end project pages -->',panels,'<!-- guides -->');
+insert('sitemap.xml','<!-- project pages -->','<!-- end project pages -->',entries.map(([id])=>'  <url><loc>https://itools.live'+route(id)+'</loc><lastmod>2026-12-11</lastmod></url>').join('\n'),'<!-- guides -->');
+insert('expansion.js','// project catalog','// end project catalog',entries.map(([slug,m])=>
+  'catalog.push('+JSON.stringify({slug,name:m.name,category:m.category==='Project management'?'Project management':'Business',subcategory:m.category,href:route(slug),fields:[]})+');').join('\n'),'// end of expansion');

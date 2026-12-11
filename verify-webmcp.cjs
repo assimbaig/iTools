@@ -3,9 +3,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const read = name => fs.readFileSync(__dirname + '/' + name, 'utf8');
-const catalogFiles = ['tools.js','expansion.js','document-catalog.js','currency.js','keypad.js'];
+const catalogFiles = ['tools.js','expansion.js','document-catalog.js','currency.js','keypad.js','guide-links.js'];
 const data = catalogFiles.map(read).join('\n');
-const source = read('webmcp.js');
+const source = read('tool-discovery.js')+'\n'+read('webmcp.js');
 
 async function testContext(which, withCatalog = true, failFirst = false) {
   const tools = [];
@@ -62,7 +62,7 @@ async function testContext(which, withCatalog = true, failFirst = false) {
     search.execute({query:'live currency'}), search.execute({query:'scanned pdf'})
   ]);
   assert.equal(first.matches[0].url,'https://itools.live/directory.html#live-currency-converter');
-  assert.equal(second.matches[0].url,'https://itools.live/directory.html#scanned-pdf-to-text-ocr');
+  assert.equal(second.matches[0].url,'https://itools.live/tools/scanned-pdf-to-text-ocr.html');
   assert.deepEqual(requests,catalogFiles);
   const {tools:[retry]} = await testContext('document',false,true);
   await assert.rejects(retry.execute({query:'BOQ'}), /catalog could not load/);

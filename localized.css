@@ -1,0 +1,53 @@
+.language-links{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.language-links a{display:inline-block;padding:.33rem .7rem;border-radius:999px;color:var(--green);font-weight:700;font-size:.9rem;text-decoration:none}
+.language-links a[aria-current="page"],.language-links a:hover{background:var(--active)}
+.english-language-links{display:flex;justify-content:flex-end;padding-block:6px}
+.locale-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
+.locale-skip{position:absolute;inset-inline-start:1rem;inset-block-start:.5rem;padding:.5rem;background:white;color:var(--green);transform:translateY(-200%);z-index:2}
+.locale-skip:focus{transform:none}
+.local-page{max-width:1100px;padding-block:28px 50px}
+[lang="ar"] .local-page{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+[lang="ur"] .local-page{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+.local-page h1{font-size:clamp(1.65rem,4vw,2.7rem);line-height:1.4;margin:12px 0 6px}
+.local-page h2{font-size:1.16rem;margin:0 0 11px}
+.local-page p{line-height:1.8;margin:8px 0 14px}
+.local-page a{color:var(--green);font-weight:700}
+.local-page small{display:block;color:var(--muted);line-height:1.7;margin-top:10px}
+.locale-hero{background:#dceee2;border-radius:18px;padding:22px;margin:0 0 26px}
+.local-tools{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0}
+.local-tools a{display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none;background:white;border:1px solid var(--border);border-radius:15px;padding:17px;height:100%}
+.local-tools strong{color:var(--green);font-size:1.1rem}
+.local-tools span{font-size:.93rem;color:var(--muted);font-weight:400}
+.local-tools a:hover{background:var(--active)}
+.local-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:16px;margin-block:20px}
+.local-panel{min-width:0;padding:18px;background:white;border:1px solid var(--border);border-radius:16px}
+.local-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.local-fields label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:.92rem;font-weight:700}
+.local-input{display:flex;gap:5px;align-items:center;border:1px solid var(--border);border-radius:9px;padding-inline:8px;background:#f9fbfa}
+.local-input:focus-within{outline:2px solid var(--green)}
+.local-input input{width:100%;border:0;background:transparent;margin:0;min-width:0;padding:.55rem .2rem}
+.local-input input:focus{outline:0}
+.local-input span{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.local-results{background:#104738;color:white}
+.local-results small{color:#d7eae0}
+.local-results ul{padding:0;list-style:none;margin:0 0 12px}
+.local-results li{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #ffffff40}
+.local-results li strong{unicode-bidi:isolate;overflow-wrap:anywhere}
+.local-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.local-page .local-primary{display:inline-block;border-radius:8px;padding:.55rem .8rem;background:#dcf2df;color:#123b2d}
+.local-page [hidden]{display:none!important}
+.local-currency{display:block;max-width:10rem;font-weight:700}
+.local-method,.local-schedule{margin-block-start:18px}
+.local-table{overflow:auto;max-height:440px;margin:8px 0 12px}
+.local-table table{width:100%;min-width:420px;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+.local-table td,.local-table th{padding:8px;border-bottom:1px solid var(--border)}
+#localized-layout{width:100%;display:block;margin-block:10px;max-height:190px}
+.locale-footer{display:flex;flex-wrap:wrap;gap:12px;padding-block:15px}
+@media(max-width:720px){
+ .local-page{width:calc(100% - 28px);padding-block-start:16px}
+ .local-workspace,.local-tools{grid-template-columns:minmax(0,1fr)}
+ .locale-header{width:calc(100% - 24px);gap:6px}
+ .locale-header .logo img{width:130px}
+ .language-links a{font-size:.81rem;padding:.28rem .45rem}
+ .local-fields{gap:10px}
+}

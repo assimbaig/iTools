@@ -1,0 +1,14 @@
+.finance .schedule{margin-top:18px}
+.finance .schedule h2{margin:0 0 10px}
+.finance .schedule .table-scroll{max-height:408px;overflow:auto}
+.finance table{width:100%;min-width:450px;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+.finance th,.finance td{padding:8px 10px;border-bottom:1px solid var(--border)}
+.finance th:first-child{text-align:left}
+.finance thead th{position:sticky;top:0;background:white;color:var(--green)}
+.finance #project-status:not(:empty){color:var(--muted);font-size:13px}
+@media print{
+ .finance .schedule{break-inside:auto}
+ .finance .schedule .table-scroll{max-height:none;overflow:visible}
+ .finance table{min-width:0}
+ .finance thead th{position:static}
+}

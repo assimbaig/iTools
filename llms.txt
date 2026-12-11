@@ -7,10 +7,18 @@ The homepage and topic pages can be read without JavaScript. Using the interacti
 ## Key pages
 
 - [Homepage in Markdown](https://itools.live/index.md): Overview of the tool library and frequently used tools.
+- [Tool Finder](https://itools.live/tool-finder.html) · find tools by describing your task.
 - [Tool library](https://itools.live/directory.html): Search and browse the complete interactive catalog.
 - [Construction BOQ Builder](https://itools.live/boq.html): Excavation, concrete and rebar quantities and cost with Excel and PDF exports.
 - [About iTools](https://itools.live/about.html): Scope of the free tool library.
 - [Contact](https://itools.live/contact.html): iSurvix contact for questions, bugs and suggestions.
+
+## Arabic and Urdu
+
+- [Arabic calculators](https://itools.live/ar/) · footing quantities, solar roof fit and loan repayment.
+- [Urdu calculators](https://itools.live/ur/) · footing quantities, solar roof fit and loan repayment.
+
+- [Partnerships](https://itools.live/partnerships.html) · sponsorship placements and enquiries.
 
 ## Tool collections
 

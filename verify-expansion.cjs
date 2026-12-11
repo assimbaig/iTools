@@ -1,15 +1,15 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = ['tools.js','expansion.js','documents.js','currency.js','keypad.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
-const {catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion} = vm.runInNewContext(source+'\ncatalog.push(...documentTools.values());\n({catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion})',{Blob,TextEncoder,TextDecoder,atob,btoa});
+const source = ['tools.js','expansion.js','documents.js','document-catalog.js','currency.js','keypad.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
+const {catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion} = vm.runInNewContext(source+'\n({catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion})',{Blob,TextEncoder,TextDecoder,atob,btoa,loadToolScript:async()=>{}});
 const units = expandedCalculators.filter(tool=>tool.conversion);
-assert.equal(catalog.length,1231);
+assert.equal(catalog.length,1332);
 assert.equal(new Set(catalog.map(tool=>tool.slug)).size,catalog.length);
 assert.equal(units.length,960);
 assert.equal(new Set(units.map(tool=>tool.subcategory)).size,20);
 assert.equal(formulaChecks.length,107);
-assert.equal(catalog.filter(tool=>tool.category==='Documents & OCR').length,16);
+assert.equal(catalog.filter(tool=>tool.category==='Documents & OCR').length,22);
 for (const {tool,sample,expected} of formulaChecks) {
   assert.equal(tool.fields.length,sample.length,tool.slug);
   assert.ok(Math.abs(tool.calculate(...sample)-expected)<1e-9,tool.slug);

@@ -1,0 +1,30 @@
+.partners{max-width:1120px;padding-block:34px 58px}
+.partners nav,.partners small{font-size:.9rem;color:var(--muted)}
+.partners a{font-weight:700;color:var(--green)}
+.partners .partner-hero{padding:clamp(22px,5vw,52px);background:linear-gradient(118deg,#103d2d,#21604b);color:#fff;border-radius:22px;margin-block:16px 28px}
+.partners .partner-hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.045em;max-width:18ch;margin:0 0 14px}
+.partners .partner-hero p{max-width:55ch;margin:0 0 23px;color:#e2f0e8}
+.partners .partner-button{display:inline-block;border-radius:9px;background:#e1f6d7;color:#183d2d;text-decoration:none;padding:10px 16px}
+.partners .placement-grid,.partners .contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.partners .contact-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;margin-block:26px}
+.partners article,.partners .partner-card{min-width:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px}
+.partners h2{font-size:1.35rem;margin:0 0 8px}
+.partners h3{font-size:1.05rem;margin:0 0 5px}
+.partners p{margin:6px 0 14px}
+.partners article p{min-height:3em;color:var(--muted)}
+.partners label{display:block;margin-block:12px;font-size:.9rem;font-weight:700}
+.partners textarea{min-height:108px;resize:vertical}
+.partners .partner-actions{display:flex;flex-wrap:wrap;gap:9px;margin-block:12px}
+.partners #partner-draft[hidden]{display:none}
+.partners #partner-draft textarea{min-height:175px}
+.sponsor-card[hidden]{display:none!important}
+.sponsor-card{padding:15px 19px;margin-block:16px;border:1px solid var(--border);border-radius:13px;background:#f6faf6;color:var(--ink)}
+.sponsor-card .sponsor-label{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 5px}
+.sponsor-card h2{font-size:1.05rem;margin:4px 0}
+.sponsor-card p{margin:0 0 6px}
+.sponsor-card a{font-weight:700;color:var(--green)}
+@media(max-width:720px){
+ .partners{width:calc(100% - 28px);padding-block-start:20px}
+ .partners .placement-grid,.partners .contact-grid{grid-template-columns:minmax(0,1fr)}
+ .partners article p{min-height:0}
+}

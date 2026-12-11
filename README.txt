@@ -1,8 +1,8 @@
 iTools — Free online tools
 
-The directory includes 1,231 free tools across 21 main categories, including
+The directory includes 1,332 free tools across 21 main categories, including
 107 additional formula calculators, two keypad calculators, 960 dedicated unit
-conversions, 16 document/image/OCR tools and a daily-updated currency converter.
+conversions, 22 document/image/OCR tools and a daily-updated currency converter.
 The homepage introduces five tool collections and searches the dedicated directory.
 The directory shows main categories, subcategories and results side by side on desktop.
 
@@ -21,7 +21,92 @@ Reinforcement and concrete
   Run node build-reinforcement.cjs after modifying reinforcement-model.js.
   Run node verify-reinforcement.cjs for quantity, schedule and transfer checks.
 
+Masonry, finishes and interiors
+  Run node build-finishes.cjs after modifying finishes-model.js.
+  Run node verify-finishes.cjs for quantity and transfer checks.
+
+Roads and infrastructure
+  Run node build-roads.cjs after modifying roads-model.js.
+  Run node verify-roads.cjs for quantity and transfer checks.
+
+Electrical, mechanical and solar estimates
+  Run node build-services.cjs after modifying services-model.js.
+  Run node verify-services.cjs for example, validation and transfer checks.
+
+Project management and commercial estimating
+  Run node build-project.cjs after modifying project-model.js.
+  Run node verify-project.cjs for worked examples and validation.
+  Price a fully rated BOQ as a tender to prefill direct costs and currency.
+
+Finance and business estimates
+  Run node build-finance.cjs after modifying finance-model.js.
+  Run node verify-finance.cjs for example, validation and schedule checks.
+
+PDF, OCR and document tools
+  Run node build-document-catalog.cjs and node build-document-pages.cjs
+  after editing document tool definitions. Run node verify-documents-stage.cjs.
+
+Arabic and Urdu pages
+  Run node build-locales.cjs after editing locale copy or rebuilding the
+  English footing, solar or loan pages. Publish both language folders.
+
+Partnerships
+  Run node build-partnerships.cjs after rebuilding the Engineering hub,
+  homepage, footing estimate or solar roof fit to restore sponsorship markup.
+  See PARTNERSHIPS.md for placement configuration and testing.
+
+Tool Finder
+  Run node verify-tool-discovery.cjs to check the local request matching,
+  localized workflows and case-sensitive unit searches.
+
+Tool ticker and compact site map
+  Run node build-compact-sitemap.cjs after editing sitemap.xml to refresh
+  the grouped HTML site map. Run node build-tool-ticker.cjs after rebuilding
+  English or localized pages that include the moving tool bar.
+
 Production files
+  tool-ticker.css
+  tool-ticker.js
+  compact-sitemap.css
+  compact-sitemap.js
+  tool-finder.html
+  tool-finder.js
+  tool-finder.css
+  tool-discovery.js
+  partnerships.html
+  partnerships.css
+  partner-inquiry.js
+  sponsors-config.js
+  sponsors.js
+  ar/
+  ur/
+  localized.css
+  localized-number.js
+  localized-page.js
+  document-page.js
+  pdf-organizer.js
+  documents-stage.css
+  Tool pages listed in document-routes.json
+  finance-model.js
+  finance-page.js
+  finance.css
+  New tool pages listed in finance-routes.json
+  project-model.js
+  project-page.js
+  project.css
+  New tools pages listed in project-routes.json
+  services-model.js
+  services-page.js
+  services.css
+  New tools pages listed in services-routes.json
+  roads-model.js
+  roads-page.js
+  roads.css
+  New tools pages listed in roads-routes.json
+  finishes-model.js
+  finishes-page.js
+  finishes.css
+  New tools pages listed in finishes-routes.json
   reinforcement-model.js
   reinforcement-page.js
   reinforcement-view.js

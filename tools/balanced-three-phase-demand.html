@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balanced three-phase demand estimate calculator | iTools</title>
+<meta name="description" content="Estimate balanced three-phase demand estimate using metric measurements. Review the method and transfer order quantities into a priced BOQ.">
+<link rel="canonical" href="https://itools.live/tools/balanced-three-phase-demand.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/finishes.css">
+<link rel="stylesheet" href="/services.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/services-model.js"></script>
+<script defer src="/services-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation finishes services" data-services="balanced-three-phase-demand" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Electrical estimating</nav>
+<h1>Balanced three-phase demand estimate</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Connected electrical load<span><input type="number" inputmode="decimal" min="0" step="any" value="42" required>kW</span></label>
+<label>Demand factor<span><input type="number" inputmode="decimal" min="0" step="any" value="70" required>%</span></label>
+<label>Power factor<span><input type="number" inputmode="decimal" min="0" step="any" value="0.92" required>ratio</span></label>
+<label>Line-to-line voltage<span><input type="number" inputmode="decimal" min="0" step="any" value="400" required>V</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button></div>
+<p id="service-status" role="status"></p>
+
+</section>
+<div class="right">
+
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Multiply connected input load by your demand factor, then divide by power factor for apparent demand. Derive balanced line current from apparent demand and line voltage.</p>
+<h2>Worked example</h2><p>Connected electrical load 42 kW · Demand factor 70 % · Power factor 0.92 ratio · Line-to-line voltage 400 V</p><p><strong>Demand 29.4 kW · Apparent demand 31.957 kVA · Balanced line current 46.125 A</strong></p>
+<p><a href="/tools/single-phase-current.html">Single-phase load current</a> · <a href="/tools/three-phase-current.html">Balanced three-phase load current</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

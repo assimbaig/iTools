@@ -8,10 +8,11 @@
   let pendingCatalog;
   const catalogFiles = [
     '/tools.js?v=mobile-1',
-    '/expansion.js?v=reinforcement1',
-    '/document-catalog.js?v=1',
+    '/expansion.js?v=finance1',
+    '/document-catalog.js?v=2',
     '/currency.js',
-    '/keypad.js'
+    '/keypad.js',
+    '/guide-links.js?v=1'
   ];
   let loaded = 0;
   async function toolCatalog() {
@@ -56,14 +57,10 @@
       async execute(input) {
         const query = typeof input?.query === 'string' && input.query.trim();
         if (!query || query.length > 100) throw new Error('Enter a search term of 1 to 100 characters.');
-        const terms = query.toLowerCase().split(/\s+/);
-        const matches = (await toolCatalog()).filter(tool => {
-          const content = [tool.name, tool.category, tool.subcategory, tool.help].join(' ').toLowerCase();
-          return terms.every(term => content.includes(term));
-        }).slice(0,12).map(tool => ({
+        const matches = toolDiscovery.findTools(await toolCatalog(),query,{limit:12}).map(tool => ({
           name: tool.name,
           category: tool.category,
-          url: new URL(tool.href || '/directory.html#' + tool.slug, 'https://itools.live/').href
+          url: new URL(tool.href, 'https://itools.live/').href
         }));
         return {matches};
       }

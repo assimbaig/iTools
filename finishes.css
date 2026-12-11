@@ -1,0 +1,6 @@
+.finishes #finish-status{margin:6px 0 0}
+.finishes #finish-status:not(:empty){color:#912910}
+.finishes .model svg{width:100%;max-height:220px}
+.finishes .model h2{margin-bottom:12px}
+.finishes .right .summary:only-child{min-height:174px}
+.finishes .rules strong{font-variant-numeric:tabular-nums}

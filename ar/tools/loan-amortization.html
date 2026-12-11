@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><!-- tool ticker assets -->
+<link rel="stylesheet" href="/tool-ticker.css">
+<script defer src="/tool-ticker.js"></script>
+<!-- end tool ticker assets -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة أقساط القرض ثابت الفائدة | iTools</title>
+<meta name="description" content="قدّر القسط الشهري واطّلع على توزيع الدفعات بين أصل القرض والفائدة والرصيد المتبقي.">
+<link rel="canonical" href="https://itools.live/ar/tools/loan-amortization.html">
+<link rel="alternate" hreflang="en" href="https://itools.live/tools/loan-amortization.html">
+<link rel="alternate" hreflang="ar" href="https://itools.live/ar/tools/loan-amortization.html">
+<link rel="alternate" hreflang="ur" href="https://itools.live/ur/tools/loan-amortization.html">
+<link rel="alternate" hreflang="x-default" href="https://itools.live/tools/loan-amortization.html">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/localized.css">
+<link rel="icon" href="/itools-icon.svg">
+<script defer src="/finance-model.js"></script>
+<script defer src="/localized-number.js"></script>
+<script defer src="/localized-page.js"></script>
+</head>
+<body>
+<a href="#main" class="locale-skip">انتقل إلى المحتوى</a>
+<header class="site-header"><div class="wrap locale-header">
+<a class="logo" href="/ar/" aria-label="أدوات iTools بالعربية"><img src="/itools-logo.svg" width="180" height="61" alt="iTools"></a>
+<nav class="language-links" aria-label="اختر اللغة"><a lang="en" hreflang="en" href="/tools/loan-amortization.html">English</a><a lang="ar" hreflang="ar" href="/ar/tools/loan-amortization.html" aria-current="page">العربية</a><a lang="ur" hreflang="ur" href="/ur/tools/loan-amortization.html">اردو</a></nav>
+</div></header>
+<!-- tool ticker -->
+<section class="tool-ticker" aria-label="الأدوات" data-pause="إيقاف" data-play="تشغيل" data-pause-label="إيقاف حركة أسماء الأدوات" data-play-label="تشغيل حركة أسماء الأدوات">
+<div class="wrap tool-ticker-inner">
+<span class="tool-ticker-label">الأدوات</span>
+<div class="tool-ticker-viewport"><div class="tool-ticker-track"><ul><li><a href="/ar/tools/footing-estimate.html">حاسبة كميات القاعدة الخرسانية</a></li><li><a href="/ar/tools/solar-roof-fit.html">حاسبة توزيع الألواح الشمسية على السطح</a></li><li><a href="/ar/tools/loan-amortization.html">حاسبة أقساط القرض ثابت الفائدة</a></li></ul></div></div>
+<button type="button" class="tool-ticker-toggle" hidden>إيقاف</button>
+</div>
+</section>
+<!-- end tool ticker -->
+<main class="wrap local-page" id="main">
+
+<nav class="local-crumb"><a href="/ar/">أدوات iTools بالعربية</a></nav>
+<h1>حاسبة أقساط القرض ثابت الفائدة</h1><p>قدّر القسط الشهري واطّلع على توزيع الدفعات بين أصل القرض والفائدة والرصيد المتبقي.</p>
+<div class="local-workspace">
+<section class="local-panel"><h2>المدخلات</h2>
+<label class="local-currency">العملة <select id="localized-currency"><option value="SAR" selected>SAR</option><option value="PKR">PKR</option><option value="AED">AED</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="QAR">QAR</option><option value="OMR">OMR</option><option value="KWD">KWD</option><option value="BHD">BHD</option><option value="INR">INR</option></select></label><small>العملة تسمّي المبالغ المدخلة فقط؛ لا يتم تحويلها بأسعار الصرف.</small>
+<div class="local-fields"><label><span>مبلغ القرض</span><span class="local-input"><input dir="ltr" type="text" inputmode="decimal" maxlength="32" value="100000" required><span>SAR</span></span></label>
+<label><span>نسبة الفائدة السنوية الاسمية</span><span class="local-input"><input dir="ltr" type="text" inputmode="decimal" maxlength="32" value="6" required><span>٪</span></span></label>
+<label><span>مدة السداد بالأشهر</span><span class="local-input"><input dir="ltr" type="text" inputmode="numeric" maxlength="32" value="60" required><span>شهر</span></span></label></div>
+<div class="local-actions"><button id="localized-example" type="button">تحميل المثال</button></div>
+</section>
+<section class="local-panel local-results"><h2>النتائج</h2>
+<ul id="localized-results" aria-live="polite"></ul>
+<p id="localized-status" role="status"></p>
+
+</section></div>
+<section class="local-panel local-schedule" id="localized-schedule" hidden><h2>جدول السداد الشهري</h2><div class="local-table" tabindex="0"><table><thead><tr><th scope="col">الشهر</th><th scope="col">الدفعة</th><th scope="col">أصل القرض</th><th scope="col">الفائدة</th><th scope="col">الرصيد المتبقي</th></tr></thead><tbody id="localized-months"></tbody></table></div><button type="button" id="localized-csv">تنزيل جدول السداد CSV</button></section>
+<section class="local-panel local-method"><h2>طريقة الحساب</h2><p>تُقسّم النسبة السنوية الاسمية على ١٢ لحساب المعدل الشهري. يفترض النموذج أقساطاً في نهاية كل شهر بمعدل ثابت. يُستبعد التأمين والرسوم والضرائب واختلافات التقريب لدى الممول. الحد الأقصى ٦٠٠ شهر.</p><h2>مثال محسوب</h2><p>قرض بقيمة ١٠٠٬٠٠٠ ريال سعودي بنسبة فائدة سنوية اسمية ٦٪ لمدة ٦٠ شهراً يعطي قسطاً شهرياً تقديرياً قدره ١٬٩٣٣٫٢٨ ريال سعودي.</p><small>النتائج تقديرية وتعتمد على المدخلات.</small></section>
+<script type="application/json" id="localized-config">{"id":"loan-amortization","locale":"ar-SA","values":[100000,6,60],"resultUnits":["currency","currency","currency"],"labels":["القسط الشهري التقديري","إجمالي الفائدة","إجمالي أصل القرض والفائدة"],"units":{"m":"م","mm":"مم","m³":"م³","kg":"كغ","qty":"عدد","kWp":"كيلوواط ذروة","W":"واط","%":"٪","months":"شهر"},"missing":"تحقق من الأرقام وأكمل جميع المدخلات.","invalid":"القيم لا تتوافق مع شروط الحساب. راجع الأبعاد والنطاق المذكور أدناه.","noFit":"لا يوجد لوح يناسب المساحة والأبعاد المدخلة.","scheduleCols":["الشهر","الدفعة","أصل القرض","الفائدة","الرصيد المتبقي"]}</script>
+</main>
+<footer class="wrap locale-footer"><span>iTools · من منتجات iSurvix</span><a href="/sitemap.html">خريطة الموقع</a><a href="/privacy.html">الخصوصية (بالإنجليزية)</a></footer>
+</body></html>
