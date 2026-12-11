@@ -132,3 +132,16 @@ button:disabled {opacity:.53;cursor:default}
   .category-button,.subcategory-button {min-height:42px;overflow-wrap:anywhere}
   #directory-title {scroll-margin-top:1rem}
 }
+
+.site-info-links {display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+.site-info-links a {display:inline-flex;align-items:center;min-height:32px}
+.site-guide {margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)}
+.site-guide h2,.info-page h1 {margin-bottom:.45rem}
+.site-guide p,.info-page p {line-height:1.6;color:var(--muted)}
+.site-guide-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:1rem}
+.site-guide-grid section {padding:1rem;border:1px solid var(--border);border-radius:.75rem}
+.site-guide-grid h3 {margin-top:0}
+.site-guide-grid p:last-child {margin-bottom:0}
+.site-guide a,.info-page a {color:var(--green);font-weight:700}
+.info-page {max-width:75ch;padding:2rem 0}
+.info-page h2 {margin-top:1.5rem;font-size:1.15rem}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://itools.live/.well-known/mcp/server-card.schema.json",
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "itools",
+    "title": "iTools",
+    "version": "1.0.0"
+  },
+  "description": "Read-only access to featured iTools links and a percentage calculator.",
+  "iconUrl": "https://itools.live/itools-icon.svg",
+  "documentationUrl": "https://itools.live/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://itools.live/mcp.php"
+  },
+  "capabilities": {
+    "tools": {"listChanged": false}
+  },
+  "authentication": {"required": false},
+  "tools": [
+    {
+      "name": "get_featured_itools",
+      "description": "Get links to the iTools directory, Construction BOQ Builder, currency converter and scanned PDF OCR.",
+      "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "annotations": {"readOnlyHint": true}
+    },
+    {
+      "name": "calculate_percentage",
+      "description": "Calculate a percentage of a number. For example, 15 percent of 200 is 30.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"percentage": {"type": "number"}, "value": {"type": "number"}},
+        "required": ["percentage", "value"],
+        "additionalProperties": false
+      },
+      "annotations": {"readOnlyHint": true}
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itools.live/.well-known/mcp/server-card.schema.json",
+  "title": "iTools MCP server card",
+  "description": "Describes the subset of the proposed SEP-1649 fields published by iTools.",
+  "type": "object",
+  "required": ["$schema", "version", "protocolVersion", "serverInfo", "transport", "capabilities", "tools"],
+  "properties": {
+    "$schema": {"type": "string", "format": "uri"},
+    "version": {"const": "1.0"},
+    "protocolVersion": {"type": "string"},
+    "serverInfo": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string"},
+        "title": {"type": "string"},
+        "version": {"type": "string"}
+      }
+    },
+    "transport": {
+      "type": "object",
+      "required": ["type", "endpoint"],
+      "properties": {
+        "type": {"const": "streamable-http"},
+        "endpoint": {"type": "string", "format": "uri"}
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["tools"],
+      "properties": {"tools": {"type": "object"}}
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "inputSchema"],
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "inputSchema": {"type": "object"}
+        }
+      }
+    }
+  }
+}
