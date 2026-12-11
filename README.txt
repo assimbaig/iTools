@@ -50,7 +50,17 @@ Arabic and Urdu pages
   Run node build-locales.cjs after editing locale copy or rebuilding the
   English footing, solar or loan pages. Publish both language folders.
 
+Partnerships
+  Run node build-partnerships.cjs after rebuilding the Engineering hub,
+  homepage, footing estimate or solar roof fit to restore sponsorship markup.
+  See PARTNERSHIPS.md for placement configuration and testing.
+
 Production files
+  partnerships.html
+  partnerships.css
+  partner-inquiry.js
+  sponsors-config.js
+  sponsors.js
   ar/
   ur/
   localized.css

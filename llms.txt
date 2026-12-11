@@ -17,6 +17,8 @@ The homepage and topic pages can be read without JavaScript. Using the interacti
 - [Arabic calculators](https://itools.live/ar/) · footing quantities, solar roof fit and loan repayment.
 - [Urdu calculators](https://itools.live/ur/) · footing quantities, solar roof fit and loan repayment.
 
+- [Partnerships](https://itools.live/partnerships.html) · sponsorship placements and enquiries.
+
 ## Tool collections
 
 - [Engineering & Construction](https://itools.live/engineering.html)
