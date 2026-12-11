@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const read = name => fs.readFileSync(__dirname + '/' + name, 'utf8');
-const data = ['tools.js','expansion.js','documents.js','currency.js','keypad.js'].map(read).join('\n');
+const data = ['tools.js','expansion.js','document-catalog.js','currency.js','keypad.js'].map(read).join('\n');
 const source = read('webmcp.js');
 
 async function testContext(which, withCatalog = true) {

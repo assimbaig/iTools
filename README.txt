@@ -23,6 +23,7 @@ Production files
   tools/excavation-volume.html
   tools.js
   expansion.js
+  document-catalog.js
   documents.js
   currency.js
   keypad.js
@@ -61,6 +62,10 @@ and document downloads. Then publish the files together to the serving directory
 and check the domain over HTTPS. Restore the previous files if release fails.
 
 Dependencies and file processing
+After editing documents.js, run node build-document-catalog.cjs and include
+the generated document-catalog.js with the deployment. Document processing
+code loads on the first document run. Calculator visualizations load after
+the first successful result.
 The calculator directory has no external runtime dependency. PDF tools,
 DOCX extraction and OCR load versioned libraries on demand from jsDelivr.
 OCR also downloads model assets and language files. Document and image files

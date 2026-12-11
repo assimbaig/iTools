@@ -78,6 +78,30 @@ let pendingReturnFocus;
 let run = 0;
 let downloadUrl;
 
+const loadedToolScripts = new Map();
+function loadToolScript(path) {
+  if (!loadedToolScripts.has(path)) {
+    const pending = new Promise((resolve,reject)=>{
+      const script = document.createElement('script');
+      const timer = setTimeout(()=>script.onerror(),15000);
+      script.src = path;
+      script.onload = ()=>{
+        clearTimeout(timer);
+        resolve();
+      };
+      script.onerror = ()=>{
+        clearTimeout(timer);
+        script.remove();
+        reject(new Error('This tool could not load. Check your connection and try again.'));
+      };
+      document.head.append(script);
+    });
+    loadedToolScripts.set(path,pending);
+    pending.catch(()=>loadedToolScripts.delete(path));
+  }
+  return loadedToolScripts.get(path);
+}
+
 function element(tag, text, className) {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -108,7 +132,8 @@ const searchAliases = [
 ];
 const searchTerms = value => searchAliases.reduce((query,[pattern,replacement])=>
   query.replace(pattern,replacement),value.toLowerCase().trim());
-const searchIndex = new Map(catalog.map(tool=>[tool, {
+let searchIndex;
+const buildSearchIndex = () => new Map(catalog.map(tool=>[tool, {
   name: tool.name.toLowerCase(),
   text: [tool.name,tool.category,tool.subcategory,tool.help].join(' ').toLowerCase()
 }]));
@@ -116,6 +141,8 @@ document.querySelector('.home-shortcuts').hidden = false;
 
 const subcategories = document.querySelector('#subcategories');
 let expanded = 'Everyday math';
+let navigationState;
+let searchFrame = 0;
 function chooseCategory(name, child = '') {
   selected = name;
   selectedSubcategory = child;
@@ -124,6 +151,9 @@ function chooseCategory(name, child = '') {
   renderDirectory();
 }
 function renderNavigation() {
+  const state = [selected, selectedSubcategory, expanded].join('\n');
+  if (state === navigationState) return;
+  navigationState = state;
   categories.replaceChildren();
   subcategories.replaceChildren();
   for (const name of categoryNames) {
@@ -176,20 +206,28 @@ function renderNavigation() {
 }
 
 function renderDirectory() {
+  if (searchFrame) {
+    cancelAnimationFrame(searchFrame);
+    searchFrame = 0;
+  }
   const query = searchTerms(search.value);
+  if (query) searchIndex ??= buildSearchIndex();
   const terms = query ? query.split(/\s+/) : [];
   const categoryIsFiltered = selected !== 'All tools' || Boolean(selectedSubcategory);
   resetDirectory.hidden = !query && !categoryIsFiltered;
   renderNavigation();
-  const matches = catalog.filter(tool=>query
-    ? terms.every(term=>searchIndex.get(tool).text.includes(term))
-    : (selected==='All tools'||selected===tool.category) && (!selectedSubcategory || selectedSubcategory===tool.subcategory));
+  const matches = query
+    ? catalog.filter(tool=>terms.every(term=>searchIndex.get(tool).text.includes(term)))
+    : categoryIsFiltered
+      ? catalog.filter(tool=>tool.category===selected && (!selectedSubcategory || selectedSubcategory===tool.subcategory))
+      : catalog;
   if (query) {
     const rank = tool => {
       const {name} = searchIndex.get(tool);
       return (name.includes(query) ? 100 : 0) + terms.filter(term=>name.includes(term)).length;
     };
-    matches.sort((a,b)=>rank(b)-rank(a));
+    const scores = new Map(matches.map(tool=>[tool,rank(tool)]));
+    matches.sort((a,b)=>scores.get(b)-scores.get(a));
   }
   directoryHeading.textContent = query?'Search results':selectedSubcategory||selected;
   const count = matches.length.toLocaleString()+' '+(matches.length===1?'tool':'tools');
@@ -441,9 +479,13 @@ dialog.addEventListener('close',()=>{
   requestAnimationFrame(()=>(returnFocus.isConnected ? returnFocus : search).focus({preventScroll:true}));
 });
 document.querySelector('#close').addEventListener('click',()=>dialog.close());
-search.addEventListener('input',()=>{ page = 0; renderDirectory(); });
+search.addEventListener('input',()=>{
+  page = 0;
+  if (!searchFrame) searchFrame = requestAnimationFrame(renderDirectory);
+});
 document.querySelector('#home-search').addEventListener('submit',event=>{
   event.preventDefault();
+  if (searchFrame) renderDirectory();
   showResults();
 });
 document.querySelectorAll('[data-query]').forEach(button=>button.addEventListener('click',()=>{
@@ -473,8 +515,9 @@ form.addEventListener('submit',async event=>{
       }
       return control.type==='number'?control.valueAsNumber:control.value;
     });
+    const tool = active;
     const angle = keypad.querySelector('select');
-    const value = angle ? active.calculate(...values,angle.value==='Degrees') : active.calculate(...values);
+    const value = angle ? tool.calculate(...values,angle.value==='Degrees') : tool.calculate(...values);
     if (value instanceof Promise) {
       setResultState('busy');
       feedback.textContent = 'Processing…';
@@ -491,7 +534,9 @@ form.addEventListener('submit',async event=>{
     } else {
       output.value = typeof resolved === 'number' ? number(resolved) : resolved;
       copy.disabled = output.value === '';
-      renderToolVisual(active,values,resolved);
+      loadToolScript('visuals.js?v=perf-1').then(()=>{
+        if (submitted === run) renderToolVisual(tool,values,resolved);
+      }).catch(()=>{ /* The result stays available if the optional chart cannot load. */ });
     }
     copy.hidden = copy.disabled;
     const compact = !resolved?.blob && output.value.length <= 32 && /^[+−-]?[0-9]/.test(output.value)

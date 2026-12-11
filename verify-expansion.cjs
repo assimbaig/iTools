@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = ['tools.js','expansion.js','documents.js','currency.js','keypad.js'].map(name=>fs.readFileSync(__dirname+'/'+name,'utf8')).join('\n');
-const {catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion} = vm.runInNewContext(source+'\n({catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion})',{Blob,TextEncoder,TextDecoder,atob,btoa});
+const {catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion} = vm.runInNewContext(source+'\ncatalog.push(...documentTools.values());\n({catalog,expandedCalculators,formulaChecks,readCsv,evaluateExpression,currencyConversion})',{Blob,TextEncoder,TextDecoder,atob,btoa});
 const units = expandedCalculators.filter(tool=>tool.conversion);
 assert.equal(catalog.length,1187);
 assert.equal(new Set(catalog.map(tool=>tool.slug)).size,catalog.length);
