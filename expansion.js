@@ -311,4 +311,16 @@ catalog.push({"slug":"waterproofing-membrane-rolls","name":"Waterproofing membra
 catalog.push({"slug":"joint-sealant-cartridges","name":"Joint sealant cartridges","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/joint-sealant-cartridges.html","fields":[]});
 catalog.push({"slug":"cabinet-panel-takeoff","name":"Cabinet panel takeoff","category":"Construction estimates","subcategory":"Finishes and interiors","href":"/tools/cabinet-panel-takeoff.html","fields":[]});
 // end finishes catalog
+// roads catalog
+catalog.push({"slug":"pavement-layer-takeoff","name":"Pavement layer takeoff","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/pavement-layer-takeoff.html","fields":[]});
+catalog.push({"slug":"road-shoulder-wedge","name":"Road shoulder wedge","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/road-shoulder-wedge.html","fields":[]});
+catalog.push({"slug":"road-spray-binder","name":"Road spray binder quantity","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/road-spray-binder.html","fields":[]});
+catalog.push({"slug":"precast-curb-units","name":"Precast curb units","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/precast-curb-units.html","fields":[]});
+catalog.push({"slug":"crossing-protection-slab","name":"Utility crossing protection slab","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/crossing-protection-slab.html","fields":[]});
+catalog.push({"slug":"pipe-bedding-surround","name":"Pipe bedding and surround","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/pipe-bedding-surround.html","fields":[]});
+catalog.push({"slug":"rectangular-manhole-concrete","name":"Rectangular manhole concrete","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/rectangular-manhole-concrete.html","fields":[]});
+catalog.push({"slug":"culvert-barrel-units","name":"Precast culvert barrel units","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/culvert-barrel-units.html","fields":[]});
+catalog.push({"slug":"road-marking-paint","name":"Road marking paint","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/road-marking-paint.html","fields":[]});
+catalog.push({"slug":"guardrail-layout-quantity","name":"Guardrail rail and posts","category":"Construction estimates","subcategory":"Roads and infrastructure","href":"/tools/guardrail-layout-quantity.html","fields":[]});
+// end roads catalog
 // end of expansion

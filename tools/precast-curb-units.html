@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precast curb units calculator | iTools</title>
+<meta name="description" content="Estimate precast curb units using metric measurements. Review the method and transfer order quantities into a priced BOQ.">
+<link rel="canonical" href="https://itools.live/tools/precast-curb-units.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/finishes.css">
+<link rel="stylesheet" href="/roads.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/roads-model.js"></script>
+<script defer src="/roads-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation finishes roads" data-roads="precast-curb-units" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Roads and infrastructure</nav>
+<h1>Precast curb units</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Gross curb run<span><input type="number" inputmode="decimal" min="0" step="any" value="112" required>m</span></label>
+<label>Gaps and drive crossings<span><input type="number" inputmode="decimal" min="0" step="any" value="8" required>m</span></label>
+<label>Nominal module including joint<span><input type="number" inputmode="decimal" min="0" step="any" value="0.5" required>m</span></label>
+<label>Allowance for cuts and damage<span><input type="number" inputmode="decimal" min="0" step="any" value="5" required>%</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="road-status" role="status"></p>
+<small>Transfer quantities for pricing and Excel or PDF export.</small>
+</section>
+<div class="right">
+
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Deduct all interruptions. Divide by the nominal module and round up after applying allowance. Check run-by-run fitting if offcuts cannot be reused.</p>
+<h2>Worked example</h2><p>Gross curb run 112 m · Gaps and drive crossings 8 m · Nominal module including joint 0.5 m · Allowance for cuts and damage 5 %</p><p><strong>Net curb run 104 m · Precast curb units 219 units</strong></p>
+<p><a href="/tools/pavement-layer-takeoff.html">Pavement layer takeoff</a> · <a href="/tools/road-shoulder-wedge.html">Road shoulder wedge</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>

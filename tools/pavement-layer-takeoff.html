@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavement layer takeoff calculator | iTools</title>
+<meta name="description" content="Estimate pavement layer takeoff using metric measurements. Review the method and transfer order quantities into a priced BOQ.">
+<link rel="canonical" href="https://itools.live/tools/pavement-layer-takeoff.html">
+<link rel="icon" href="/itools-icon.svg">
+<link rel="stylesheet" href="/style.css?v=ticker-1">
+<link rel="stylesheet" href="/palette.css?v=1">
+<link rel="stylesheet" href="/isolated.css">
+<link rel="stylesheet" href="/foundation.css">
+<link rel="stylesheet" href="/finishes.css">
+<link rel="stylesheet" href="/roads.css">
+<script src="/palette.js?v=1"></script>
+<script defer src="/roads-model.js"></script>
+<script defer src="/roads-page.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="iTools home"><img src="/itools-logo.svg" width="180" height="61" alt=""></a>
+    <nav aria-label="Main navigation"><a href="/directory.html" class="header-link">All Tools</a></nav>
+  </div>
+</header>
+
+
+
+<main class="wrap iso foundation finishes roads" data-roads="pavement-layer-takeoff" id="main">
+<nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering and construction</a> / Roads and infrastructure</nav>
+<h1>Pavement layer takeoff</h1>
+<div class="workspace">
+<section class="card left inputs" aria-labelledby="input-title">
+<h2 id="input-title">Measurements</h2><div class="fields"><label>Paved length<span><input type="number" inputmode="decimal" min="0" step="any" value="150" required>m</span></label>
+<label>Uniform paved width<span><input type="number" inputmode="decimal" min="0" step="any" value="6" required>m</span></label>
+<label>Asphalt thickness<span><input type="number" inputmode="decimal" min="0" step="any" value="50" required>mm</span></label>
+<label>Asphalt density<span><input type="number" inputmode="decimal" min="0" step="any" value="2400" required>kg/m³</span></label>
+<label>Base thickness<span><input type="number" inputmode="decimal" min="0" step="any" value="150" required>mm</span></label>
+<label>Base density<span><input type="number" inputmode="decimal" min="0" step="any" value="2100" required>kg/m³</span></label>
+<label>Subbase thickness<span><input type="number" inputmode="decimal" min="0" step="any" value="200" required>mm</span></label>
+<label>Subbase density<span><input type="number" inputmode="decimal" min="0" step="any" value="1900" required>kg/m³</span></label></div>
+<div class="row"><button type="button" id="reset">Reset example</button><button type="button" id="add" disabled>Add to BOQ →</button></div>
+<p id="road-status" role="status"></p>
+<small>Transfer quantities for pricing and Excel or PDF export.</small>
+</section>
+<div class="right">
+<section class="card model"><h2>Measurement sketch</h2><svg id="road-drawing" viewBox="0 0 440 200" role="img" aria-label="Pavement layer takeoff schematic"></svg><small>Schematic · dimensions and allowances follow the entered detail.</small></section>
+<section class="summary"><h2>Calculated quantities</h2><ul id="results" aria-live="polite"></ul></section>
+</div></div>
+<section class="card rules"><h2>Measurement method</h2><p>Multiply each compacted thickness by the paved area and its specified compacted density. The three rows transfer as material tonnes. Estimate shoulders, tapers and waste separately.</p>
+<h2>Worked example</h2><p>Paved length 150 m · Uniform paved width 6 m · Asphalt thickness 50 mm · Asphalt density 2,400 kg/m³ · Base thickness 150 mm · Base density 2,100 kg/m³ · Subbase thickness 200 mm · Subbase density 1,900 kg/m³</p><p><strong>Asphalt material 108 t · Base course material 283.5 t · Subbase material 342 t</strong></p>
+<p><a href="/tools/road-shoulder-wedge.html">Road shoulder wedge</a> · <a href="/tools/road-spray-binder.html">Road spray binder quantity</a> · <a href="/boq.html">BOQ builder</a></p>
+</section></main>
+<footer class="wrap">
+  <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
+  <nav class="site-info-links" aria-label="Site information">
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/sitemap.html">Site Map</a>
+  </nav>
+</footer>
+</body>
+</html>
