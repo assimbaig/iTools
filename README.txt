@@ -59,7 +59,16 @@ Tool Finder
   Run node verify-tool-discovery.cjs to check the local request matching,
   localized workflows and case-sensitive unit searches.
 
+Tool ticker and compact site map
+  Run node build-compact-sitemap.cjs after editing sitemap.xml to refresh
+  the grouped HTML site map. Run node build-tool-ticker.cjs after rebuilding
+  English or localized pages that include the moving tool bar.
+
 Production files
+  tool-ticker.css
+  tool-ticker.js
+  compact-sitemap.css
+  compact-sitemap.js
   tool-finder.html
   tool-finder.js
   tool-finder.css

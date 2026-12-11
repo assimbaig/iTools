@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- tool ticker assets -->
+<link rel="stylesheet" href="/tool-ticker.css">
+<script defer src="/tool-ticker.js"></script>
+<!-- end tool ticker assets -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Tools | iTools</title>
 <meta name="description" content="Search and filter 1,332 free calculators, converters, engineering estimators, OCR and document tools.">
@@ -32,6 +36,15 @@
     <nav aria-label="Main navigation"><a href="/directory.html" aria-current="page" class="header-link">All Tools</a></nav>
   </div>
 </header>
+<!-- tool ticker -->
+<section class="tool-ticker" aria-label="Tools" data-pause="Pause" data-play="Play" data-pause-label="Pause moving tool names" data-play-label="Play moving tool names">
+<div class="wrap tool-ticker-inner">
+<span class="tool-ticker-label">Tools</span>
+<div class="tool-ticker-viewport"><div class="tool-ticker-track"><ul><li><a href="/tools/rebar-weight.html">Rebar Weight</a></li><li><a href="/tools/footing-estimate.html">Footing Estimate</a></li><li><a href="/tools/room-finishes.html">Room Finishes</a></li><li><a href="/tools/solar-roof-fit.html">Solar Roof Fit</a></li><li><a href="/tools/loan-amortization.html">Loan Amortization</a></li><li><a href="/tools/pdf-page-organizer.html">PDF Page Organizer</a></li><li><a href="/tools/scanned-pdf-to-text-ocr.html">Scanned PDF OCR</a></li><li><a href="/boq.html">BOQ Builder</a></li></ul></div></div>
+<button type="button" class="tool-ticker-toggle" hidden>Pause</button>
+</div>
+</section>
+<!-- end tool ticker -->
 <main class="wrap" id="main">
   <section class="home-intro compact-intro" aria-labelledby="all-tools-title">
     <div><h1 id="all-tools-title">All Tools</h1><p><a href="/tool-finder.html">Describe your task to find a tool</a></p><p class="home-summary">Search 1,332 free tools or browse by category.</p></div>
