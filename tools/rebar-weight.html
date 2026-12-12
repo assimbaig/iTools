@@ -3,17 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebar Weight Calculator | iTools</title>
-<meta name="description" content="Estimate the theoretical weight of reinforcing steel in kilograms from bar diameter, cut length and bar count.">
+<title>Rebar Weight Calculator in kg | iTools</title>
+<meta name="description" content="Calculate rebar weight in kg from bar diameter, cut length and quantity. Check steel bar weights per metre and send your estimate to the BOQ builder.">
 <link rel="canonical" href="https://itools.live/tools/rebar-weight.html">
 <link rel="icon" href="/itools-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=ticker-1">
-<link rel="stylesheet" href="/estimate-pages.css?v=2">
+<link rel="stylesheet" href="/estimate-pages.css?v=3">
 <link rel="stylesheet" href="/palette.css?v=1">
 <script src="/palette.js?v=1"></script>
 <script defer src="/tools.js?v=mobile-1"></script>
 <script defer src="/boq-handoff.js?v=1"></script>
 <script defer src="/estimate-pages.js?v=2"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://itools.live/tools/rebar-weight.html#application",
+  "url": "https://itools.live/tools/rebar-weight.html",
+  "name": "Rebar Weight Calculator",
+  "description": "Calculate rebar weight in kg from bar diameter, cut length and quantity. Check steel bar weights per metre and send your estimate to the BOQ builder.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any operating system with a supported web browser",
+  "isPartOf": {"@id": "https://itools.live/#website"},
+  "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -28,7 +42,7 @@
   <section class="estimate-intro" aria-labelledby="estimate-title">
     <p class="estimate-kicker">Construction calculator</p>
     <h1 id="estimate-title">Rebar Weight Calculator</h1>
-    <p>Estimate the theoretical weight of reinforcing steel in kilograms from bar diameter, cut length and bar count.</p>
+    <p>Calculate the theoretical weight of reinforcing steel in kilograms. Enter the bar diameter in millimetres, the cut length per bar in metres, and the number of bars.</p>
   </section>
   <div class="estimate-grid">
     <form class="estimate-card" id="estimate-form" data-tool="rebar-weight-calculator" aria-labelledby="estimate-inputs">
@@ -66,18 +80,30 @@
     </section>
   </div>
   <div class="estimate-notes">
-    <section class="estimate-card"><h2>Formula and worked example</h2>
+    <section class="estimate-card"><h2>How to calculate rebar weight</h2>
       <p class="estimate-formula">Weight = π × (diameter in metres ÷ 2)² × length per bar × bar count × 7,850 kg/m³</p>
-      <p>Ten 12 mm bars, each 8 m long, weigh approximately <strong>71.03 kg</strong> using a steel density of 7,850 kg/m³.</p>
+      <p>A 12 mm bar weighs about 0.888 kg per metre. Ten bars cut to 8 m each have a combined length of 80 m and weigh approximately <strong>71.03 kg</strong> before any additional allowance. The calculator uses the unrounded weight per metre.</p>
     </section>
-    <section class="estimate-card"><h2>What the result includes</h2>
-      <ul><li>Uses theoretical steel density. Supplier weights and manufacturing tolerances can differ.</li><li>Use the full cut length if your estimate includes hooks or bends. Add laps, waste and allowances separately when they are outside the cut length.</li></ul>
+    <section class="estimate-card"><h2>Rebar weight per metre</h2>
+      <table aria-label="Theoretical rebar weights by diameter">
+        <thead><tr><th scope="col">Bar diameter (mm)</th><th scope="col">Weight (kg/m)</th></tr></thead>
+        <tbody>
+          <tr><td>8</td><td>0.395</td></tr>
+          <tr><td>10</td><td>0.617</td></tr>
+          <tr><td>12</td><td>0.888</td></tr>
+          <tr><td>16</td><td>1.578</td></tr>
+          <tr><td>20</td><td>2.466</td></tr>
+          <tr><td>25</td><td>3.853</td></tr>
+        </tbody>
+      </table>
+      <p>These theoretical weights use a steel density of 7,850 kg/m³. Check supplier weights when ordering. Include hooks and bends in the cut length, and account for laps and waste separately if they are outside that length.</p>
     </section>
   </div>
   <section class="estimate-related" aria-labelledby="estimate-related-title">
     <h2 id="estimate-related-title">Continue your estimate</h2>
     <p>Use the <a href="/boq.html">Construction BOQ Builder</a> to price your estimate and export an Excel workbook or PDF. Use Send to BOQ to carry the calculator inputs into the worksheet.</p>
     <nav aria-label="Related construction calculators">
+      <a href="/tools/footing-estimate.html">Concrete Footing Calculator</a>
       <a href="/tools/concrete-volume.html">Concrete Volume Calculator</a>
       <a href="/tools/excavation-volume.html">Excavation Volume Calculator</a>
     </nav>

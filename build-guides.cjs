@@ -12,6 +12,8 @@ const header=source.slice(source.indexOf('<body>'),source.indexOf('<main'));
 const footer=source.slice(source.indexOf('<footer'));
 const url=id=>'/tools/'+id+'.html';
 const title=id=>model(id).item.name.replace('Ohm law','Ohm’s law');
+const footingTitle='Concrete Footing Calculator';
+const footingDescription='Calculate concrete volume, excavation volume and rebar weight for a rectangular footing. Send quantities to the BOQ builder to add rates and export Excel or PDF.';
 const groups=new Map();
 for(const [id] of guides){
  const {item}=model(id);
@@ -28,15 +30,23 @@ for(const [id,unit,formula,b,description,note] of guides){
  const units=footing?['m³','m³','kg']:[unit];
  const section=[...groups.keys()].find(k=>groups.get(k).includes(id));
  const related=groups.get(section).filter(s=>s!==id).slice(0,3);
- const schema={'@context':'https://schema.org','@graph':[{'@type':'WebApplication',name:title(id),url:'https://itools.live'+url(id),description,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:0,priceCurrency:'USD'}}]};
+ const pageTitle=footing?footingTitle:title(id);
+ const pageDescription=footing?footingDescription:description;
+ const canonical='https://itools.live'+url(id);
+ const application={'@type':'WebApplication',name:pageTitle,url:canonical,description:pageDescription,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:0,priceCurrency:'USD'}};
+ if(footing){
+   application['@id']=canonical+'#application';
+   application.isPartOf={'@id':'https://itools.live/#website'};
+ }
+ const schema={'@context':'https://schema.org','@graph':[application]};
  const config={id,units,cases,boq:isQuantity(id)};
  const visualMember=['slab-concrete','beam-concrete','column-concrete'].includes(id);
  const html=`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title(id)} calculator | iTools</title>
-<meta name="description" content="${description}">
-<link rel="canonical" href="https://itools.live${url(id)}">
+<title>${footing?footingTitle+' for Volume &amp; Rebar':pageTitle+' calculator'} | iTools</title>
+<meta name="description" content="${pageDescription}">
+<link rel="canonical" href="${canonical}">
 <link rel="icon" href="/itools-icon.svg">
 <link rel="stylesheet" href="/style.css?v=ticker-1">
 <link rel="stylesheet" href="/palette.css?v=1">
@@ -49,7 +59,7 @@ ${['tools','expansion','guide-model','guides'].map(name=>'<script defer src="/'+
 ${header}
 <main class="wrap guide" id="main">
 <nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering &amp; construction</a> &nbsp; / &nbsp; ${section}</nav>
-<h1>${title(id)}</h1><p>${description}</p>
+<h1>${pageTitle}</h1><p>${pageDescription}</p>
 <div class="panes"><section class="sheet">
 <div class="bar"><h2>Inputs</h2><select aria-label="Unit system" id="system"><option>Metric</option><option>US customary</option></select></div>
 <div class="inputs">${fields.map((label,i)=>'<label><span>'+label+'</span><input type="number" required inputmode="decimal" step="any" value="'+a[i]+'"></label>').join('')}</div>
@@ -61,7 +71,7 @@ ${header}
 ${config.boq?'<small>Enter rates and export Excel or PDF in the BOQ.</small>':''}
 </section></div>
 <noscript>Enable JavaScript for live results. Both worked examples are available below.</noscript>
-<section class="method"><h2>How it works</h2><p class="equation">${footing?'Excavation = ':''}${formula} ${footing?'<br>Concrete = length × width × thickness ÷ 1,000<br>Steel = π × (diameter ÷ 2,000)² × 7,850 × length per bar × bars':''}</p>
+<section class="method"><h2>${footing?'How to calculate concrete for a footing':'How it works'}</h2><p class="equation">${footing?'Excavation (m³) = ':''}${formula} ${footing?'<br>Concrete (m³) = length × width × thickness in mm ÷ 1,000<br>Rebar (kg) = π × (diameter in mm ÷ 2,000)² × 7,850 × length per bar × bar count':''}</p>${footing?'\n<p>Measure length, width and excavation depth in metres. The first example uses a 4 m × 3 m footing, 200 mm thick, so the pour is 4 × 3 × 0.2 = 2.400 m³. The excavation uses its own depth of 1.5 m and comes to 18.000 m³.</p>':''}
 <small>Formulas and examples use metric inputs. Quantities are for estimating only.</small></section>
 <h2>Worked examples</h2><div class="panes">${cases.map((v,i)=>{
  const answers=solve(v);
@@ -71,7 +81,7 @@ ${config.boq?'<small>Enter rates and export Excel or PDF in the BOQ.</small>':''
 <h2>Common questions</h2>
 <details><summary>What should I check before using this result?</summary><p>${note}</p></details>
 <details><summary>${config.boq?'How can I price this quantity?':'Can I save this calculation?'}</summary><p>${config.boq?'Choose Add to BOQ. Review the metric quantities and enter your own unit rates. The BOQ keeps existing lines in this tab and exports Excel and PDF.':'Choose Print / PDF and select Save as PDF in your browser, or copy the result to your notes.'}</p></details>
-<h2>Related tools</h2><nav class="related">${related.map(link).join(' ')} <a href="/boq.html">BOQ builder</a></nav>
+<h2>Related tools</h2><nav class="related">${related.map(link).join(' ')} ${footing?'<a href="/tools/rebar-weight.html">Rebar weight calculator</a> <a href="/boq.html">Construction BOQ builder</a>':'<a href="/boq.html">BOQ builder</a>'}</nav>
 <aside id="sponsor" hidden aria-label="Sponsored placement"></aside></main>
 ${footer}`;
  write('tools/'+id+'.html',html);
@@ -89,7 +99,7 @@ function replace(file,marker,content,end){
 }
 const hubs=[...groups].map(([k,list])=>'<section class="hub-panel"><h2>'+k+'</h2><ul class="hub-links">'+list.map(id=>'<li>'+link(id)+'</li>').join('')+'</ul></section>').join('\n');
 for(const file of ['engineering.html','sitemap.html'])replace(file,'guides','<div class="hub-details">'+hubs+'</div>','</main>');
-replace('sitemap.xml','guides',guides.map(([id])=>'  <url><loc>https://itools.live'+url(id)+'</loc><lastmod>2026-12-11</lastmod></url>').join('\n'),'</urlset>');
+replace('sitemap.xml','guides',guides.map(([id])=>'  <url><loc>https://itools.live'+url(id)+'</loc><lastmod>'+(id==='footing-estimate'?'2026-12-12':'2026-12-11')+'</lastmod></url>').join('\n'),'</urlset>');
 write('takeoff.js',read('takeoff.js').replace(/const takeoffUnits = .*;/,'const takeoffUnits = '+JSON.stringify(Object.fromEntries(guides.filter(([id])=>isQuantity(id)).map(([id,u])=>[id,u])))+';'));
 write('guide-links.js','const guideSlugs = new Set('+JSON.stringify(guides.map(([id])=>id))+');\nfor(const tool of catalog)if(guideSlugs.has(tool.slug))tool.href="/tools/"+tool.slug+".html";\n');
 write('guide-routes.json',JSON.stringify(guides.map(([id])=>url(id)),null,2)+'\n');

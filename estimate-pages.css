@@ -19,6 +19,9 @@
 #estimate-copy:not([hidden]) {margin-top:.7rem}
 .estimate-notes li+li {margin-top:.5rem}
 .estimate-notes ul {margin:0;padding-left:1.2rem}
+.estimate-notes table {width:100%;border-collapse:collapse;margin-bottom:.65rem;font-variant-numeric:tabular-nums}
+.estimate-notes th,.estimate-notes td {text-align:start;padding:.35rem .45rem;border-bottom:1px solid var(--border)}
+.estimate-notes th {background:#edf5ec}
 .estimate-formula {margin-bottom:.65rem;border-left:3px solid #4a8a5d;background:#edf5ec;padding:.55rem .7rem;overflow-wrap:anywhere}
 .estimate-related {margin-top:1.25rem}
 .estimate-related nav {display:flex;flex-wrap:wrap;gap:.6rem 1.15rem;margin-top:.55rem}
