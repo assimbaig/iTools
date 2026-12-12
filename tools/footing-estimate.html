@@ -5,15 +5,15 @@
 <script defer src="/tool-ticker.js"></script>
 <!-- end tool ticker assets -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Footing estimate calculator | iTools</title>
-<meta name="description" content="Prepare excavation, concrete and reinforcing quantities for one rectangular footing.">
+<title>Concrete Footing Calculator for Volume &amp; Rebar | iTools</title>
+<meta name="description" content="Calculate concrete volume, excavation volume and rebar weight for a rectangular footing. Send quantities to the BOQ builder to add rates and export Excel or PDF.">
 <link rel="canonical" href="https://itools.live/tools/footing-estimate.html">
 <link rel="icon" href="/itools-icon.svg">
 <link rel="stylesheet" href="/style.css?v=ticker-1">
 <link rel="stylesheet" href="/palette.css?v=1">
 <link rel="stylesheet" href="/guides.css?v=1">
 <script src="/palette.js?v=1"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Footing estimate","url":"https://itools.live/tools/footing-estimate.html","description":"Prepare excavation, concrete and reinforcing quantities for one rectangular footing.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Concrete Footing Calculator","url":"https://itools.live/tools/footing-estimate.html","description":"Calculate concrete volume, excavation volume and rebar weight for a rectangular footing. Send quantities to the BOQ builder to add rates and export Excel or PDF.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"@id":"https://itools.live/tools/footing-estimate.html#application","isPartOf":{"@id":"https://itools.live/#website"}}]}</script>
 <script type="application/json" id="guide-config">{"id":"footing-estimate","units":["m³","m³","kg"],"cases":[[4,3,1.5,200,12,8,10],[3,2,1,300,16,5,12]],"boq":true}</script>
 <script defer src="/tools.js?v=stage2"></script>
 <script defer src="/expansion.js?v=stage2"></script>
@@ -57,7 +57,7 @@
 <!-- end language navigation -->
 <main class="wrap guide" id="main">
 <nav aria-label="Breadcrumb"><a href="/engineering.html">Engineering &amp; construction</a> &nbsp; / &nbsp; Construction estimates</nav>
-<h1>Footing estimate</h1><p>Prepare excavation, concrete and reinforcing quantities for one rectangular footing.</p>
+<h1>Concrete Footing Calculator</h1><p>Calculate concrete volume, excavation volume and rebar weight for a rectangular footing. Send quantities to the BOQ builder to add rates and export Excel or PDF.</p>
 <div class="panes"><section class="sheet">
 <div class="bar"><h2>Inputs</h2><select aria-label="Unit system" id="system"><option>Metric</option><option>US customary</option></select></div>
 <div class="inputs"><label><span>Length (m)</span><input type="number" required inputmode="decimal" step="any" value="4"></label><label><span>Width (m)</span><input type="number" required inputmode="decimal" step="any" value="3"></label><label><span>Excavation depth (m)</span><input type="number" required inputmode="decimal" step="any" value="1.5"></label><label><span>Pour thickness (mm)</span><input type="number" required inputmode="decimal" step="any" value="200"></label><label><span>Bar diameter (mm)</span><input type="number" required inputmode="decimal" step="any" value="12"></label><label><span>Length per bar (m)</span><input type="number" required inputmode="decimal" step="any" value="8"></label><label><span>Bars</span><input type="number" required inputmode="decimal" step="any" value="10"></label></div>
@@ -69,13 +69,14 @@
 <small>Enter rates and export Excel or PDF in the BOQ.</small>
 </section></div>
 <noscript>Enable JavaScript for live results. Both worked examples are available below.</noscript>
-<section class="method"><h2>How it works</h2><p class="equation">Excavation = Length × width × excavation depth <br>Concrete = length × width × thickness ÷ 1,000<br>Steel = π × (diameter ÷ 2,000)² × 7,850 × length per bar × bars</p>
+<section class="method"><h2>How to calculate concrete for a footing</h2><p class="equation">Excavation (m³) = Length × width × excavation depth <br>Concrete (m³) = length × width × thickness in mm ÷ 1,000<br>Rebar (kg) = π × (diameter in mm ÷ 2,000)² × 7,850 × length per bar × bar count</p>
+<p>Measure length, width and excavation depth in metres. The first example uses a 4 m × 3 m footing, 200 mm thick, so the pour is 4 × 3 × 0.2 = 2.400 m³. The excavation uses its own depth of 1.5 m and comes to 18.000 m³.</p>
 <small>Formulas and examples use metric inputs. Quantities are for estimating only.</small></section>
 <h2>Worked examples</h2><div class="panes"><article class="sheet"><div class="bar"><strong>Example 1</strong><button data-case="0">Load inputs ↗</button></div><p>Length (m) = 4 · Width (m) = 3 · Excavation depth (m) = 1.5 · Pour thickness (mm) = 200 · Bar diameter (mm) = 12 · Length per bar (m) = 8 · Bars = 10</p><b>Excavation 18.000 m³ · Concrete 2.400 m³ · Rebar 71.025 kg</b></article><article class="sheet"><div class="bar"><strong>Example 2</strong><button data-case="1">Load inputs ↗</button></div><p>Length (m) = 3 · Width (m) = 2 · Excavation depth (m) = 1 · Pour thickness (mm) = 300 · Bar diameter (mm) = 16 · Length per bar (m) = 5 · Bars = 12</p><b>Excavation 6.000 m³ · Concrete 1.800 m³ · Rebar 94.700 kg</b></article></div>
 <h2>Common questions</h2>
 <details><summary>What should I check before using this result?</summary><p>Use the same plan area for the excavation and pour. For working space or blinding, edit the imported rows separately. Bar lengths and count must come from your schedule.</p></details>
 <details><summary>How can I price this quantity?</summary><p>Choose Add to BOQ. Review the metric quantities and enter your own unit rates. The BOQ keeps existing lines in this tab and exports Excel and PDF.</p></details>
-<h2>Related tools</h2><nav class="related"><a href="/tools/slab-concrete.html">Slab concrete</a> <a href="/tools/beam-concrete.html">Beam concrete</a> <a href="/tools/column-concrete.html">Column concrete</a> <a href="/boq.html">BOQ builder</a></nav>
+<h2>Related tools</h2><nav class="related"><a href="/tools/slab-concrete.html">Slab concrete</a> <a href="/tools/beam-concrete.html">Beam concrete</a> <a href="/tools/column-concrete.html">Column concrete</a> <a href="/tools/rebar-weight.html">Rebar weight calculator</a> <a href="/boq.html">Construction BOQ builder</a></nav>
 <!-- sponsorship placement -->
 <aside class="sponsor-card" data-sponsor-zone="footing" aria-label="Paid sponsorship" hidden></aside>
 <!-- end sponsorship placement -->

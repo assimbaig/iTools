@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Construction BOQ Builder | iTools</title>
-<meta name="description" content="Build an excavation, concrete and rebar quantity and cost estimate. Download Excel or PDF.">
+<title>Construction BOQ Builder with Excel &amp; PDF Export | iTools</title>
+<meta name="description" content="Create a construction bill of quantities for excavation, concrete and rebar. Enter unit rates, total the costs and download an editable Excel file or PDF.">
 <link rel="canonical" href="https://itools.live/boq.html">
 <link rel="icon" href="./itools-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css?v=agent-1">
-<link rel="stylesheet" href="./boq.css?v=handoff-1">
+<link rel="stylesheet" href="./boq.css?v=estimating-guide-1">
 <link rel="stylesheet" href="/palette.css?v=1">
 <script src="/palette.js?v=1"></script>
 <script defer src="./boq-handoff.js?v=1"></script>
@@ -33,7 +33,7 @@
       "@id": "https://itools.live/boq.html#application",
       "url": "https://itools.live/boq.html",
       "name": "Construction BOQ Builder",
-      "description": "Estimate excavation, concrete and rebar quantities and costs using your project rates. Download an Excel workbook or a PDF report.",
+      "description": "Create a construction bill of quantities for excavation, concrete and rebar. Enter unit rates, total the costs and download an editable Excel file or PDF.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any operating system with a supported web browser",
       "isPartOf": {
@@ -57,15 +57,15 @@
 </div></header>
 <main class="wrap" id="main">
   <section class="workbench-title boq-heading">
-    <div><a class="boq-breadcrumb" href="/directory.html">Tool library</a><h1>Construction BOQ builder</h1><p>Measure excavation, concrete, and rebar, then price each line using your project rates.</p></div>
+    <div><a class="boq-breadcrumb" href="/directory.html">Tool library</a><h1>Construction BOQ Builder</h1><p>Create a bill of quantities for excavation, concrete and rebar. Add project unit rates, then download an editable Excel workbook or a PDF report.</p></div>
     <button type="button" id="sample">Load example</button>
   </section>
   <div class="boq-layout">
     <section class="boq-editor" aria-label="BOQ worksheet">
-      <p class="boq-calculator-links"><a href="/tools/solar-roof-fit.html">Solar roof fit</a> · <a href="/tools/pavement-layer-takeoff.html">Pavement layer takeoff</a> · <a href="/tools/room-finishes.html">Room finishes takeoff</a> · <a href="/tools/bar-bending-schedule.html">Bar bending schedule</a> · Use a calculator <a href="/tools/isolated-footing.html">Isolated footing</a> <a href="/tools/footing-estimate.html">Footing estimate</a>
+      <p class="boq-calculator-links"><a href="/tools/solar-roof-fit.html">Solar roof fit</a> · <a href="/tools/pavement-layer-takeoff.html">Pavement layer takeoff</a> · <a href="/tools/room-finishes.html">Room finishes takeoff</a> · <a href="/tools/bar-bending-schedule.html">Bar bending schedule</a> · Use a calculator <a href="/tools/isolated-footing.html">Isolated footing</a> <a href="/tools/footing-estimate.html">Concrete footing calculator</a>
         <a href="/tools/excavation-volume.html">Excavation</a>
         <a href="/tools/concrete-volume.html">Concrete</a>
-        <a href="/tools/rebar-weight.html">Rebar</a>
+        <a href="/tools/rebar-weight.html">Rebar weight calculator</a>
       </p>
       <p id="boq-import-status" role="status"></p>
       <div class="boq-meta">
@@ -88,6 +88,16 @@
       <p class="boq-scope">Rates are user-entered. Taxes, waste, and allowances are excluded unless included in your rate or dimensions.</p>
     </aside>
   </div>
+  <section class="boq-guide" aria-labelledby="boq-guide-title">
+    <h2 id="boq-guide-title">How to prepare a construction bill of quantities</h2>
+    <ol>
+      <li>Enter excavation and concrete volumes in m³ and reinforcement weight in kg. Enter dimensions in the worksheet or transfer them from the <a href="/tools/footing-estimate.html">concrete footing calculator</a> or <a href="/tools/rebar-weight.html">rebar weight calculator</a>.</li>
+      <li>Select your currency, then enter a unit rate for each line. The worksheet multiplies quantity by rate and totals the priced lines.</li>
+      <li>Download the Excel BOQ to edit quantities and rates in a workbook with formulas, or download the PDF to share the priced estimate.</li>
+    </ol>
+    <h3>Worked example for foundation works</h3>
+    <p><strong>Load example</strong> above to try 46.08 m³ of excavation at SAR 42/m³, 11.52 m³ of concrete at SAR 310/m³, and about 454.561 kg of rebar at SAR 3.20/kg. The priced BOQ totals <strong>SAR 6,961.15</strong>. Replace the sample rates with your project rates.</p>
+  </section>
 </main>
 <footer class="wrap">
   <span>© 2026 iTools · Part of the <a href="https://isurvix.com/">iSurvix</a> product family</span>
